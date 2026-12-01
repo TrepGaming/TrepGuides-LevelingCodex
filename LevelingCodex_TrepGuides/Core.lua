@@ -1,0 +1,129 @@
+-- TrepGuides for Leveling Codex.
+-- Guide files append compact guide tables to ns.G; Register.lua filters them for this character
+-- and your chosen route and hands them to LevelingCodexAPI.RegisterGuidePack; AutoNext.lua chains
+-- them; Settings.lua is the /tgc panel.
+local addonName, ns = ...
+ns.G = {}
+ns.status = "guide files did not finish loading"
+ns.problems = {}
+ns.nextOf = {}      -- Codex section id -> next section id
+ns.nextByMode = {}  -- shared "All Guides" section id -> { speed = id, dung = id }
+ns.titles = {}      -- section id -> guide title
+ns.modeOf = {}      -- section id -> "dung" / "speed" / "aoe"
+ns.levelsOf = {}    -- section id -> { min, max } level range
+ns.advOf = {}       -- section id -> true for the ADV Mage AoE route
+ns.loaded = {}      -- route and dungeon picks as registered this session (Register.lua)
+
+ns.ROUTES = { dung = "Dungeon Leveling", speed = "Speed Leveling", aoe = "Mage AoE" }
+ns.ROUTE_ORDER = { "dung", "speed", "aoe" }
+
+function ns.say(msg) print("|cff00ccffTrepGuides:|r " .. msg) end
+
+function ns.db()
+    LevelingCodexTGDB = LevelingCodexTGDB or {}
+    return LevelingCodexTGDB
+end
+
+function ns.charDB()
+    LevelingCodexTGCharDB = LevelingCodexTGCharDB or {}
+    LevelingCodexTGCharDB.dungeons = LevelingCodexTGCharDB.dungeons or {}
+    return LevelingCodexTGCharDB
+end
+
+function ns.isMage()
+    local _, class = UnitClass("player")
+    return class == "MAGE"
+end
+
+function ns.autoNextOn() return ns.db().autoNext ~= false end
+function ns.setAutoNext(on) ns.db().autoNext = on and true or false end
+
+-- The leveling route this character follows. Default: Dungeon Leveling.
+function ns.routeMode()
+    local m = ns.charDB().route
+    if m == "aoe" and not ns.isMage() then m = nil end
+    if m ~= "dung" and m ~= "speed" and m ~= "aoe" then m = "dung" end
+    return m
+end
+
+function ns.setRouteMode(mode)
+    if not ns.ROUTES[mode] or (mode == "aoe" and not ns.isMage()) then return false end
+    ns.charDB().route = mode
+    return true
+end
+
+function ns.dungeonOn(tag) return ns.charDB().dungeons[tag] ~= false end
+
+function ns.setDungeon(tag, on)
+    local faction = UnitFactionGroup("player")
+    for _, d in ipairs((ns.dungeonList and ns.dungeonList[faction]) or {}) do
+        if d.tag == tag then
+            ns.charDB().dungeons[tag] = on and true or false
+            return d
+        end
+    end
+end
+
+-- Route and dungeon choices only take effect when Codex reads the guides, i.e. after a reload.
+function ns.needsReload()
+    if not ns.loaded.route then return false end
+    if ns.routeMode() ~= ns.loaded.route then return true end
+    local faction = UnitFactionGroup("player")
+    for _, d in ipairs((ns.dungeonList and ns.dungeonList[faction]) or {}) do
+        if ns.dungeonOn(d.tag) ~= (ns.loaded.dungeons[d.tag] ~= false) then return true end
+    end
+    return false
+end
+
+local function loaded(name)
+    if C_AddOns and C_AddOns.IsAddOnLoaded then return C_AddOns.IsAddOnLoaded(name) end
+    return IsAddOnLoaded and IsAddOnLoaded(name)
+end
+
+local function printStatus()
+    ns.say(ns.status)
+    ns.say("Route: " .. ns.ROUTES[ns.routeMode()] .. (ns.needsReload() and " (reload to apply)" or "")
+        .. " | Auto next guide: " .. (ns.autoNextOn() and "on" or "off"))
+    local api = LevelingCodexAPI
+    ns.say("Leveling Codex guide pack API: " .. (api and ("found (v" .. tostring(api.GUIDE_PACK_API_VERSION) .. ")") or "NOT found - update Leveling Codex to 0.35.0+"))
+    ns.say("Leveling Codex: Quest Guide loaded: " .. (loaded("LevelingCodex_QuestGuide") and "yes" or "NO - enable it in the AddOns list (it shows the Special guide list)"))
+    for _, m in ipairs(ns.problems) do ns.say("|cffff7f00" .. m .. "|r") end
+end
+
+SLASH_TREPGUIDESCODEX1 = "/tgc"
+SlashCmdList.TREPGUIDESCODEX = function(msg)
+    msg = (msg or ""):lower():match("^%s*(.-)%s*$")
+    if msg == "" then
+        if ns.openSettings then ns.openSettings("General") end
+    elseif msg == "dungeons" then
+        if ns.openSettings then ns.openSettings("Dungeons") end
+    elseif msg == "status" then
+        printStatus()
+    elseif msg == "auto" or msg == "auto on" or msg == "auto off" then
+        if msg == "auto" then ns.setAutoNext(not ns.autoNextOn()) else ns.setAutoNext(msg == "auto on") end
+        ns.say("Start the next guide automatically: " .. (ns.autoNextOn() and "ON" or "OFF"))
+    elseif msg:match("^route") then
+        local r = msg:match("^route%s+(%S+)$")
+        local mode = (r == "dungeon" or r == "dung") and "dung" or (r == "speed" or r == "speedrun") and "speed"
+            or (r == "aoe" or r == "mage") and "aoe" or nil
+        if mode and ns.setRouteMode(mode) then
+            ns.say("Route: " .. ns.ROUTES[mode] .. "." .. (ns.needsReload() and " Type /reload to apply." or ""))
+        else
+            ns.say("Use /tgc route dungeon, /tgc route speed" .. (ns.isMage() and " or /tgc route aoe" or "") .. ".")
+        end
+    elseif msg == "dungeons list" then
+        local faction = UnitFactionGroup("player")
+        ns.say("Dungeons in Dungeon Leveling (/tgc dungeon <TAG> on|off):")
+        for _, d in ipairs((ns.dungeonList and ns.dungeonList[faction]) or {}) do
+            print(string.format("   %s %s (%s)", ns.dungeonOn(d.tag) and "|cff40ff40[on]|r " or "|cffff5050[off]|r", d.name, d.tag))
+        end
+    elseif msg:match("^dungeon%s") then
+        local tag, state = msg:match("^dungeon%s+(%S+)%s+(%S+)$")
+        local d = tag and (state == "on" or state == "off") and ns.setDungeon(tag:upper(), state == "on")
+        if d then ns.say(d.name .. " " .. state:upper() .. "." .. (ns.needsReload() and " Type /reload to apply." or ""))
+        else ns.say("Use /tgc dungeon <TAG> on|off. /tgc dungeons list shows the tags.") end
+    else
+        ns.say("/tgc (settings), /tgc dungeons, /tgc status, /tgc route dungeon|speed" .. (ns.isMage() and "|aoe" or "")
+            .. ", /tgc auto, /tgc dungeon <TAG> on|off")
+    end
+end

@@ -1,0 +1,276 @@
+-- /tgc: TrepGuides settings panel (General and Dungeons tabs), drawn in Leveling Codex's current
+-- theme: its Forever or Codex colours, or the external skin (Ellesmere UI) when Codex uses that.
+-- It repaints itself when Codex's theme changes. Route and dungeon choices take effect when Codex
+-- reads the guides, so the Save button turns into Reload while such a change is pending.
+local addonName, ns = ...
+local core = LevelingCodexCore
+
+local FALLBACK = { -- Codex's Forever palette, for the rare case its theme isn't available yet
+    bg = { 0.03, 0.08, 0.12, 0.97 }, panel = { 0.05, 0.13, 0.19, 1 }, gold = { 0.45, 0.85, 0.95 },
+    edge = { 0.2, 0.73, 0.84, 1 }, edgeSoft = { 0.13, 0.4, 0.52, 1 }, light = { 0.88, 0.94, 0.97 },
+    dim = { 0.58, 0.7, 0.77 }, accent = { 0.2, 0.73, 0.84 }, btnOn = { 0.13, 0.55, 0.69, 1 },
+    btnOnInk = { 0.96, 0.99, 1 }, btnOff = { 0.04, 0.11, 0.16, 1 },
+}
+local function C(key)
+    local pal = core and core.C
+    local v = pal and pal[key] or FALLBACK[key] or FALLBACK.light
+    return v[1], v[2], v[3], v[4] or 1
+end
+local function skin() return core and core.skinSupport end
+local function euiOn()
+    local E = skin()
+    return E and E.on and E.on() or false
+end
+local function headFont()
+    if core and core.headFont then
+        local ok, f = pcall(core.headFont)
+        if ok and f then return f end
+    end
+    return "Fonts\\MORPHEUS.TTF"
+end
+
+local W, H = 460, 440
+local panel, painted, activeTab
+local paint = {}   -- { obj, colorKey, how }
+
+local function remember(obj, key, how) paint[#paint + 1] = { obj, key, how } end
+local function tex(parent, layer, key)
+    local t = parent:CreateTexture(nil, layer)
+    t:SetColorTexture(C(key))
+    remember(t, key, "tex")
+    return t
+end
+local function text(parent, template, key, size)
+    local fs = parent:CreateFontString(nil, "OVERLAY", template or "GameFontHighlight")
+    fs:SetTextColor(C(key or "light"))
+    remember(fs, key or "light", "font")
+    if size then
+        local f, _, flags = fs:GetFont()
+        fs:SetFont(f, size, flags)
+    end
+    return fs
+end
+local function border(f, key)
+    local t = {}
+    for i, p in ipairs({ { "TOPLEFT", "TOPRIGHT", nil, 1 }, { "BOTTOMLEFT", "BOTTOMRIGHT", nil, 1 },
+                         { "TOPLEFT", "BOTTOMLEFT", 1, nil }, { "TOPRIGHT", "BOTTOMRIGHT", 1, nil } }) do
+        local e = tex(f, "BORDER", key)
+        e:SetPoint(p[1]); e:SetPoint(p[2])
+        if p[3] then e:SetWidth(p[3]) else e:SetHeight(p[4]) end
+        t[i] = e
+    end
+    return t
+end
+
+-- A flat button in the theme's colours (Codex draws its own buttons the same way).
+local function button(parent, label, w, onClick)
+    local b = CreateFrame("Button", nil, parent)
+    b:SetSize(w, 24)
+    b.bg = tex(b, "BACKGROUND", "btnOff"); b.bg:SetAllPoints()
+    border(b, "edgeSoft")
+    b.label = text(b, "GameFontHighlight", "light")
+    b.label:SetPoint("CENTER")
+    b.label:SetText(label)
+    local hl = b:CreateTexture(nil, "HIGHLIGHT")
+    hl:SetAllPoints(); hl:SetColorTexture(1, 1, 1, 0.08)
+    b:SetScript("OnClick", onClick)
+    function b:SetActive(on)
+        self.active = on
+        self.bg:SetColorTexture(C(on and "btnOn" or "btnOff"))
+        self.label:SetTextColor(C(on and "btnOnInk" or "light"))
+    end
+    return b
+end
+
+-- A flat checkbox / radio row: box, label and an optional dim description.
+local function option(parent, label, desc, radio, onClick)
+    local b = CreateFrame("Button", nil, parent)
+    b:SetSize(W - 60, desc and 36 or 22)
+    local box = CreateFrame("Frame", nil, b)
+    box:SetSize(16, 16); box:SetPoint("TOPLEFT", 0, -2)
+    tex(box, "BACKGROUND", "btnOff"):SetAllPoints()
+    border(box, "edge")
+    b.mark = tex(box, "ARTWORK", "accent")
+    b.mark:SetPoint("TOPLEFT", radio and 4 or 3, radio and -4 or -3)
+    b.mark:SetPoint("BOTTOMRIGHT", radio and -4 or -3, radio and 4 or 3)
+    b.label = text(b, "GameFontHighlight", "light")
+    b.label:SetPoint("TOPLEFT", box, "TOPRIGHT", 8, -1)
+    b.label:SetText(label)
+    if desc then
+        b.desc = text(b, "GameFontHighlightSmall", "dim")
+        b.desc:SetPoint("TOPLEFT", b.label, "BOTTOMLEFT", 0, -3)
+        b.desc:SetWidth(W - 90); b.desc:SetJustifyH("LEFT")
+        b.desc:SetText(desc)
+    end
+    local hl = b:CreateTexture(nil, "HIGHLIGHT")
+    hl:SetPoint("TOPLEFT", -4, 2); hl:SetPoint("BOTTOMRIGHT", 0, -2); hl:SetColorTexture(1, 1, 1, 0.05)
+    b:SetScript("OnClick", onClick)
+    function b:SetChecked(on) self.mark:SetShown(on and true or false) end
+    return b
+end
+
+local function heading(parent, label, x, y)
+    local fs = text(parent, "GameFontNormal", "gold")
+    fs:SetPoint("TOPLEFT", x, y)
+    fs:SetText(label)
+    return fs
+end
+
+local function refresh()
+    if not panel then return end
+    local route = ns.routeMode()
+    for mode, b in pairs(panel.routeButtons) do b:SetChecked(route == mode) end
+    panel.auto:SetChecked(ns.autoNextOn())
+    for _, b in ipairs(panel.dungeonBoxes) do b:SetChecked(ns.dungeonOn(b.tag)) end
+    panel.dungeonNote:SetText(route == "dung" and "Ticked dungeons are part of the Dungeon Leveling route: their quests and the run itself."
+        or "These only change the Dungeon Leveling route. You're on " .. ns.ROUTES[route] .. ".")
+    local reload = ns.needsReload()
+    panel.save.label:SetText(reload and "Reload" or "Save")
+    panel.save:SetActive(reload)
+    panel.status:SetText(reload and "Reload to apply your changes - Codex reads the guides when the game loads." or "")
+    for name, b in pairs(panel.tabs) do b:SetActive(name == activeTab) end
+    for name, page in pairs(panel.pages) do page:SetShown(name == activeTab) end
+end
+
+local function repaint()
+    local version = core and core.themeVersion or 0
+    local eui = euiOn()
+    if painted == tostring(version) .. tostring(eui) then return end
+    painted = tostring(version) .. tostring(eui)
+    for _, p in ipairs(paint) do
+        if p[3] == "tex" then p[1]:SetColorTexture(C(p[2])) else p[1]:SetTextColor(C(p[2])) end
+    end
+    -- Ellesmere UI: its window shell behind the panel (our own fill and border step aside)
+    local E = skin()
+    local shell = E and E.backing and E.backing(panel, "Shell")   -- shows with the skin on, hides with it off
+    panel.fill:SetShown(not shell)
+    for _, e in ipairs(panel.edges) do e:SetShown(not shell) end
+    panel.title:SetFont(headFont(), 18, "")
+    if E and E.fonts then pcall(E.fonts, panel) end
+    if eui and E and E.call and panel.close.euiDone == nil then
+        panel.close.euiDone = E.call("CloseButton", panel.close)
+    end
+    refresh()
+end
+
+local function build()
+    local f = CreateFrame("Frame", "TrepGuidesSettingsPanel", UIParent)
+    panel = f
+    f:SetSize(W, H)
+    f:SetPoint("CENTER")
+    f:SetFrameStrata("DIALOG")
+    f:SetToplevel(true)
+    f:EnableMouse(true)
+    f:SetMovable(true)
+    f:SetClampedToScreen(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", f.StartMoving)
+    f:SetScript("OnDragStop", f.StopMovingOrSizing)
+    tinsert(UISpecialFrames, "TrepGuidesSettingsPanel")   -- Escape closes it
+
+    f.fill = tex(f, "BACKGROUND", "bg"); f.fill:SetAllPoints()
+    f.edges = border(f, "edge")
+
+    f.title = text(f, "GameFontNormalLarge", "gold")
+    f.title:SetPoint("TOPLEFT", 18, -14)
+    f.title:SetText("TrepGuides")
+    local sub = text(f, "GameFontHighlightSmall", "dim")
+    sub:SetPoint("LEFT", f.title, "RIGHT", 10, -1)
+    sub:SetText("for Leveling Codex")
+
+    f.close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+    f.close:SetPoint("TOPRIGHT", -4, -4)
+
+    -- tabs
+    f.tabs, f.pages = {}, {}
+    local x = 18
+    for _, name in ipairs({ "General", "Dungeons" }) do
+        local b = button(f, name, 100, function() activeTab = name; refresh() end)
+        b:SetPoint("TOPLEFT", x, -46)
+        f.tabs[name] = b
+        x = x + 106
+        local page = CreateFrame("Frame", nil, f)
+        page:SetPoint("TOPLEFT", 18, -82)
+        page:SetPoint("BOTTOMRIGHT", -18, 56)
+        f.pages[name] = page
+    end
+    local rule = tex(f, "ARTWORK", "edgeSoft")
+    rule:SetPoint("TOPLEFT", 18, -74); rule:SetPoint("TOPRIGHT", -18, -74); rule:SetHeight(1)
+
+    -- General
+    local g = f.pages.General
+    heading(g, "LEVELING ROUTE", 0, 0)
+    f.routeButtons = {}
+    local y = -24
+    local routes = {
+        { "dung", "Dungeon Leveling", "Questing routes that include dungeons and their quests (DungLeveling)." },
+        { "speed", "Speed Leveling", "The fastest questing routes, without dungeons (SpeedRun)." },
+    }
+    if ns.isMage() then
+        routes[#routes + 1] = { "aoe", "Mage AoE", "AoE grinding routes for Mages (MageAoE)." }
+    end
+    for _, r in ipairs(routes) do
+        local b = option(g, r[2], r[3], true, function()
+            ns.setRouteMode(r[1]); refresh()
+        end)
+        b:SetPoint("TOPLEFT", 4, y)
+        f.routeButtons[r[1]] = b
+        y = y - 42
+    end
+    local note = text(g, "GameFontHighlightSmall", "dim")
+    note:SetPoint("TOPLEFT", 4, y + 4); note:SetWidth(W - 50); note:SetJustifyH("LEFT")
+    note:SetText("The routes you don't pick are hidden from Codex's guide list. Dungeon Quests and Riverglades always show.")
+    y = y - 40
+    heading(g, "GUIDES", 0, y)
+    f.auto = option(g, "Start the next guide automatically", "When you finish a guide, the next one on your route starts by itself.",
+        false, function() ns.setAutoNext(not ns.autoNextOn()); refresh() end)
+    f.auto:SetPoint("TOPLEFT", 4, y - 24)
+
+    -- Dungeons
+    local d = f.pages.Dungeons
+    heading(d, "DUNGEONS IN DUNGEON LEVELING", 0, 0)
+    f.dungeonNote = text(d, "GameFontHighlightSmall", "dim")
+    f.dungeonNote:SetPoint("TOPLEFT", 4, -20); f.dungeonNote:SetWidth(W - 50); f.dungeonNote:SetJustifyH("LEFT")
+    f.dungeonBoxes = {}
+    local faction = UnitFactionGroup("player")
+    local list = (ns.dungeonList and ns.dungeonList[faction]) or {}
+    local half = math.ceil(#list / 2)
+    for i, dg in ipairs(list) do
+        local col, row = (i <= half) and 0 or 1, (i <= half) and (i - 1) or (i - half - 1)
+        local b = option(d, dg.name, nil, false, function(self)
+            ns.setDungeon(dg.tag, not ns.dungeonOn(dg.tag)); refresh()
+        end)
+        b:SetWidth((W - 60) / 2)
+        b:SetPoint("TOPLEFT", 4 + col * ((W - 40) / 2), -48 - row * 26)
+        b.tag = dg.tag
+        f.dungeonBoxes[#f.dungeonBoxes + 1] = b
+    end
+    if #list == 0 then
+        local none = text(d, "GameFontHighlightSmall", "dim")
+        none:SetPoint("TOPLEFT", 4, -48); none:SetText("No dungeon choices for this faction's routes.")
+    end
+    local all = button(d, "All", 70, function() for _, x in ipairs(list) do ns.setDungeon(x.tag, true) end refresh() end)
+    all:SetPoint("BOTTOMLEFT", 4, 4)
+    local none = button(d, "None", 70, function() for _, x in ipairs(list) do ns.setDungeon(x.tag, false) end refresh() end)
+    none:SetPoint("LEFT", all, "RIGHT", 6, 0)
+
+    -- footer: status and Save / Reload
+    f.status = text(f, "GameFontHighlightSmall", "gold")
+    f.status:SetPoint("BOTTOMLEFT", 18, 22); f.status:SetWidth(W - 170); f.status:SetJustifyH("LEFT")
+    f.save = button(f, "Save", 120, function()
+        if ns.needsReload() then ReloadUI() else f:Hide() end
+    end)
+    f.save:SetPoint("BOTTOMRIGHT", -18, 16)
+
+    f:SetScript("OnShow", repaint)
+    f:Hide()
+end
+
+-- Settings are saved as you click; Save just closes, Reload applies route/dungeon changes.
+function ns.openSettings(tab)
+    if not panel then build() end
+    activeTab = tab or activeTab or "General"
+    panel:Show()
+    repaint()
+    refresh()
+end

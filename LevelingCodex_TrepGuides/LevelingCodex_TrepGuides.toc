@@ -1,0 +1,39 @@
+## Interface: 16001
+## Title: Leveling Codex - TrepGuides
+## Notes: TrepGuides leveling routes for Leveling Codex (Quests > Routes > Special). /tgc for settings.
+## Author: TrepGuides
+## Version: 2.2.0
+## Dependencies: LevelingCodex
+## OptionalDeps: EllesmereUI
+## SavedVariables: LevelingCodexTGDB
+## SavedVariablesPerCharacter: LevelingCodexTGCharDB
+
+Core.lua
+Guides\TrepGuides-Skyborne.lua
+Guides\Alliance-1-10-NightElf.lua
+Guides\Alliance-1-13-Human.lua
+Guides\Alliance-1-14-DwarfGnome.lua
+Guides\Alliance-11-20.lua
+Guides\Horde-01-12-Durotar.lua
+Guides\Horde-01-14-Undead.lua
+Guides\Horde-1-12-Mulgore.lua
+Guides\Horde-12-22-Barrens.lua
+Guides\Alliance-Mage-1-12.lua
+Guides\Alliance-Mage-12-21.lua
+Guides\Horde-Mage-12-21.lua
+Guides\Alliance-ADV-AoE-Mage-1-22.lua
+Guides\TrepGuides-Skyborne-dungeon.lua
+Guides\Alliance-1-10-NightElf-dungeon.lua
+Guides\Alliance-1-13-Human-dungeon.lua
+Guides\Alliance-1-14-DwarfGnome-dungeon.lua
+Guides\Alliance-11-20-dungeon.lua
+Guides\Horde-01-12-Durotar-dungeon.lua
+Guides\Horde-01-14-Undead-dungeon.lua
+Guides\Horde-1-12-Mulgore-dungeon.lua
+Guides\Horde-12-22-Barrens-dungeon.lua
+Guides\update-Era.lua
+Guides\update-Forever.lua
+DungeonData.lua
+Register.lua
+AutoNext.lua
+Settings.lua
