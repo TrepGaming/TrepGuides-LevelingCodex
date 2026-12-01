@@ -2,7 +2,7 @@
 ## Title: Leveling Codex - TrepGuides
 ## Notes: TrepGuides leveling routes for Leveling Codex (Quests > Routes > Special). /tgc for settings.
 ## Author: TrepGuides
-## Version: 2.3.1
+## Version: 2.4.0
 ## Dependencies: LevelingCodex
 ## OptionalDeps: EllesmereUI
 ## SavedVariables: LevelingCodexTGDB
@@ -31,6 +31,8 @@ Guides\Horde-01-12-Durotar-dungeon.lua
 Guides\Horde-01-14-Undead-dungeon.lua
 Guides\Horde-1-12-Mulgore-dungeon.lua
 Guides\Horde-12-22-Barrens-dungeon.lua
+Guides\Classic-Attunements.lua
+Guides\Classic-0-5.lua
 Guides\update-Era.lua
 Guides\update-Forever.lua
 DungeonData.lua

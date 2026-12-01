@@ -39,6 +39,7 @@ Guides are named `<type> - <levels> - <zone(s)>`:
 | `MageAoE` | Mage AoE routes |
 | `DungQuests` | One dungeon's quests |
 | `Riverglades` | The standalone Riverglades guides |
+| `60Prep` | Level 60 prep: Onyxia, Molten Core, Blackwing Lair and Naxxramas attunements, dungeon keys, and your class's Tier 0.5 set quests |
 
 The starting zones appear in both lists, as `SpeedRun - 1-6 - Durotar` and `DungLeveling - 1-6 - Durotar`, so each route reads top to bottom on its own. The two copies have the same steps.
 

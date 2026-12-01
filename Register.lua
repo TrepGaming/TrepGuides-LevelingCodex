@@ -88,7 +88,17 @@ local function register()
     end
 
     local function toStep(e)
-        local s = { kind = e.k, text = e.t }
+        local text = e.t
+        if e.tl then -- lines for one class only ('[Mage] ...'): keep the shared ones and yours
+            local keep = {}
+            for _, l in ipairs(e.tl) do
+                local mine = not playerClass
+                    or ((not l.c or has(l.c, playerClass)) and not (l.cn and has(l.cn, playerClass)))
+                if mine then keep[#keep + 1] = l.t end
+            end
+            if #keep > 0 then text = table.concat(keep, " ") end
+        end
+        local s = { kind = e.k, text = text }
         if e.q then s.questID, s.title = e.q, e.n
         elseif e.n then s.title = e.n end
         if e.m then s.mapID, s.x, s.y = e.m, e.x, e.y end
