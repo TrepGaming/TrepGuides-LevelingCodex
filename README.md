@@ -46,11 +46,15 @@ The starting zones appear in both lists, as `SpeedRun - 1-6 - Durotar` and `Dung
 
 Class quests are steps inside the zone guides that are marked for one class. When the game loads, the pack keeps your class's quests and trainer visits and leaves out the other classes'. For example, a Shaman gets Call of Earth and Call of Fire, and a Warrior never sees them. Class-only guides work the same way: the Mage AoE routes only appear for Mages, and the Hunter Wetlands guide only for Hunters.
 
+## Progress and status
+
+Codex checks your quest history, not which guide you followed. Steps for quests you've already done (on any route, or with no guide at all) are passed automatically, and so are the notes and travel steps before them. Steps that only apply in some cases ("only if you have X", "skip if you finished Y", "skip above level Z") are shown only when they apply, so they don't hold up the guide or its percentage. In the guide list, a guide shows **Complete** when everything in it that applies to you is done, and **Outleveled** once you're past its top level.
+
 ## Limits
 
 - Codex tracks progress by quest, not by objective. Trainer, flight, hearthstone and vendor steps are notes you mark done yourself.
 - Codex only allows 250 steps per guide, so longer guides are split into parts, e.g. `(1/2)`.
-- Auto-next uses Codex's internal quest engine. If a future Codex update breaks it, the guides still work but won't chain, and `/tgc status` says so.
+- Auto-next, the step conditions and the Outleveled status use Codex's internal quest engine. If a future Codex update breaks it, the guides still work but won't chain, and `/tgc status` says so.
 
 ## Credits and license
 

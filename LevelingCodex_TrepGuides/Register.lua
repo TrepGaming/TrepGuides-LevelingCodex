@@ -102,16 +102,22 @@ local function register()
     local order, byPack, packTitle = {}, {}, {}
     for _, g in ipairs(ns.G) do
         if forMe(g) and onRoute(g) then
-            local steps = {}
+            local steps, gates = {}, {}
             for _, e in ipairs(g.steps) do
-                if applies(e.w) and dungeonsAllow(e.d) then steps[#steps + 1] = toStep(e) end
+                if applies(e.w) and dungeonsAllow(e.d) then
+                    steps[#steps + 1] = toStep(e)
+                    gates[#steps] = e.f
+                end
             end
             if #steps > 0 then
                 local pk = g.pk or g.pack
                 local parts = math.ceil(#steps / MAX_STEPS)
                 for p = 1, parts do
-                    local chunk = {}
-                    for i = (p - 1) * MAX_STEPS + 1, math.min(p * MAX_STEPS, #steps) do chunk[#chunk + 1] = steps[i] end
+                    local chunk, chunkGates = {}, {}
+                    for i = (p - 1) * MAX_STEPS + 1, math.min(p * MAX_STEPS, #steps) do
+                        chunk[#chunk + 1] = steps[i]
+                        chunkGates[#chunk] = gates[i]
+                    end
                     local guide = {
                         id = parts > 1 and (g.id:sub(1, 58) .. "-p" .. p) or g.id,
                         title = parts > 1 and (g.title .. " (" .. p .. "/" .. parts .. ")") or g.title,
@@ -120,6 +126,7 @@ local function register()
                     }
                     guide._ref, guide._nx, guide._nxm, guide._mode, guide._lr = pk .. "/" .. g.id, g.nx, g.nxm, g.mode, g.lr
                     guide._adv = pk:find("ADV") ~= nil
+                    guide._gates = chunkGates
                     if not byPack[pk] then byPack[pk] = {}; order[#order + 1] = pk; packTitle[pk] = g.pack end
                     table.insert(byPack[pk], guide)
                 end
@@ -128,6 +135,7 @@ local function register()
     end
 
     local registered, failed = 0, 0
+    local tuneLater = {}
     local chains, packOrder = {}, {}
     for _, pk in ipairs(order) do
         local list = byPack[pk]
@@ -153,6 +161,7 @@ local function register()
                     if guide._mode then ns.modeOf[sid] = guide._mode end
                     if guide._lr then ns.levelsOf[sid] = guide._lr end
                     if guide._adv then ns.advOf[sid] = true end
+                    tuneLater[sid] = guide
                     if not chains[guide._ref] then
                         chains[guide._ref] = { nx = guide._nx, nxm = guide._nxm }
                         packOrder[#packOrder + 1] = guide._ref
@@ -165,6 +174,32 @@ local function register()
             end
         end
     end
+
+    -- Codex copies a pack guide's steps as they are, without the original's conditions, and lists every
+    -- pack guide as going up to level 60. Its own route steps can carry quest and level conditions, so
+    -- add them to our registered steps (a step only for those on a quest, or who finished one, or below
+    -- a level) and give each guide its real top level. Codex then skips steps you've done or that
+    -- don't apply, counts the guide Complete when it is, and shows Outleveled once you're past it.
+    -- Leveling Codex internals: if a future version changes them, the guides still load as they are.
+    pcall(function()
+        local core = LevelingCodexCore
+        local list = core and core.guidePacks and core.guidePacks.sections and core.guidePacks.sections(UnitFactionGroup("player"))
+        for _, section in ipairs(list or {}) do
+            local guide = tuneLater[section.id]
+            if guide and type(section.steps) == "table" then
+                local lr = guide._lr
+                if lr and type(section.levels) == "table" and lr[2] and lr[2] >= (section.levels[1] or 1) then
+                    section.levels[2] = lr[2]
+                end
+                for i, gate in pairs(guide._gates or {}) do
+                    local step = section.steps[i]
+                    if step then
+                        step.ifOnQuest, step.ifDone, step.unlessDone, step.maxLevel = gate.o, gate.d, gate.u, gate.x
+                    end
+                end
+            end
+        end
+    end)
 
     -- Next guide for every registered section: the next part of the same guide, then the guide's
     -- own next guide (when it is on your route). After a shared guide, the next guide of your route.
