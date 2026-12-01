@@ -97,6 +97,9 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if ns.openSettings then ns.openSettings("General") end
     elseif msg == "dungeons" then
         if ns.openSettings then ns.openSettings("Dungeons") end
+    elseif msg == "debug" then
+        if not ns.trace or #ns.trace == 0 then ns.say("Auto-next has nothing to report yet.") end
+        for _, line in ipairs(ns.trace or {}) do ns.say(line) end
     elseif msg == "status" then
         printStatus()
     elseif msg == "auto" or msg == "auto on" or msg == "auto off" then

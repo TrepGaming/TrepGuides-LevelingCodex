@@ -14,6 +14,14 @@ local pickedAway, ownJump -- you picked another guide yourself since the last ch
 
 -- Codex jumps to a guide when you pick one (guide list, dungeon, quest log, party). Codex moving on
 -- from a guide whose steps ran out is not a jump, so a jump away means you left on purpose.
+-- The last few auto-next decisions, for /tgc debug.
+ns.trace = {}
+local function trace(text)
+    local t = ns.trace
+    t[#t + 1] = date and date("%H:%M:%S ") .. text or text
+    if #t > 12 then table.remove(t, 1) end
+end
+
 local wrapped
 local function watchJumps(Q)
     if wrapped == Q.jump then return end
@@ -76,35 +84,51 @@ local function tick()
     -- A TrepGuides guide just ended: did Codex move on by itself (finished, or Next past its end)?
     if last and cur ~= last then
         local prev = find(sections, last)
-        if prev and not (current and current.pack) and (finished(Q, prev) or not pickedAway) then
+        local endedBy = not prev and "guide not found" or (current and current.pack) and "you picked another TrepGuides guide"
+            or (pickedAway and not finished(Q, prev)) and "you picked another guide" or nil
+        if endedBy then
+            trace("left " .. tostring(ns.titles[last]) .. " - no auto-next: " .. endedBy)
+        else
             local target = nextFor(Q, sections, level, last)
+            trace("ended " .. tostring(ns.titles[last]) .. " -> next: " .. tostring(target and ns.titles[target] or "none"))
             if target then pending, waitingSaid = target, nil end
         end
     end
     -- The player picked another guide themselves: drop the pending start.
     if pending and current and current.pack and cur ~= pending then pending = nil end
 
-    if pending then
+    -- Start the pending guide. If Codex doesn't stay on it, it has nothing left for you (all done, or
+    -- every quest in it is too low for your level): skip it and try the guide after it.
+    local hops = 0
+    while pending and hops < 20 do
+        hops = hops + 1
         local nxt = find(sections, pending)
         if not nxt or cur == pending then
             pending = nil
         else
+            local name = ns.titles[pending] or nxt.title or "?"
             local minimum = Q.guideMinimum and Q.guideMinimum(nxt)
             if minimum then
                 if not waitingSaid then
-                    ns.say("Next guide: " .. (ns.titles[pending] or nxt.title or "?") .. " - it starts automatically at level " .. minimum .. ".")
+                    ns.say("Next guide: " .. name .. " - it starts automatically at level " .. minimum .. ".")
                     waitingSaid = true
                 end
+                break
+            end
+            ownJump = true
+            local jumped, err = pcall(Q.jump, nxt)
+            ownJump = false
+            if not jumped then error(err, 0) end
+            local _, _, _, _, now = Q.rows()
+            if now and now.id == pending then
+                ns.say("Starting the next guide: " .. name)
+                trace("started " .. name)
+                pending = nil
             else
-                ownJump = true
-                local jumped, err = pcall(Q.jump, nxt)
-                ownJump = false
-                if not jumped then error(err, 0) end
-                local _, _, _, _, now = Q.rows()
-                if now and now.id == pending then
-                    ns.say("Starting the next guide: " .. (ns.titles[pending] or nxt.title or "?"))
-                    pending = nil
-                end
+                local after = nextFor(Q, sections, level, pending)
+                ns.say("Skipping " .. name .. ": nothing left to do in it for you.")
+                trace("skipped " .. name .. " (Codex stayed on " .. tostring(now and (now.title or now.id)) .. ")")
+                pending, waitingSaid = after, nil
             end
         end
     end
