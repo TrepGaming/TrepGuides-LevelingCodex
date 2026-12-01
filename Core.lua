@@ -36,6 +36,19 @@ function ns.isMage()
 end
 
 function ns.autoNextOn() return ns.db().autoNext ~= false end
+
+-- The key that holds back auto-accept, auto turn-in and auto-fly in TrepGuides guides (default Shift).
+ns.HOLD_KEYS = { "Shift", "Ctrl", "Alt" }
+function ns.holdKey()
+    local k = ns.db().holdKey
+    return (k == "Ctrl" or k == "Alt") and k or "Shift"
+end
+function ns.setHoldKey(k) ns.db().holdKey = (k == "Ctrl" or k == "Alt") and k or nil end
+function ns.holdKeyDown()
+    local fn = ({ Shift = IsShiftKeyDown, Ctrl = IsControlKeyDown, Alt = IsAltKeyDown })[ns.holdKey()]
+    local ok, down = pcall(fn or function() end)
+    return ok and down and true or false
+end
 function ns.setAutoNext(on) ns.db().autoNext = on and true or false end
 
 -- The leveling route this character follows. Default: Dungeon Leveling.

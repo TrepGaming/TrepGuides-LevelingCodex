@@ -1,11 +1,14 @@
 # Changelog
 
+## 2.5.4
+- Hold **Shift** (not Alt) to stop auto-accept, auto turn-in and auto-fly for a moment in TrepGuides guides. You can pick Shift, Ctrl or Alt in `/tgc` > General.
+
 ## 2.5.3
 - Auto-fly now works in TrepGuides guides too, following your Codex "Auto-fly" setting like Codex does: on a flight step it opens the flight map at the flight master and takes the guide's flight, on a flight path step it opens the map so you learn it, and on a bind step it picks "Make this inn your home" at that step's inn. The bind's confirmation stays yours. Hold Alt to pick your own flight.
 - `/tgc status` shows whether auto-fly is on.
 
 ## 2.5.2
-- Auto-accept and auto turn-in work again in TrepGuides guides. Leveling Codex switches its own quest automation off while a guide pack's guide is open, so TrepGuides now does it for its guides, following your Codex settings (Auto-accept, Auto turn-in), the same way Codex does: only the step's quest, never in combat, hold Alt to stop it, and a reward choice or a cost is left to you.
+- Auto-accept and auto turn-in work again in TrepGuides guides. Leveling Codex switches its own quest automation off while a guide pack's guide is open, so TrepGuides now does it for its guides, following your Codex settings (Auto-accept, Auto turn-in), the same way Codex does: only the step's quest, never in combat, hold Shift to stop it, and a reward choice or a cost is left to you.
 
 ## 2.5.1
 - `/tgc status` shows the version in chat and opens the new About tab (version, Leveling Codex version, guides registered, route, link for updates).

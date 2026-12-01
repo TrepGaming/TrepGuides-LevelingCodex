@@ -29,7 +29,7 @@ local function headFont()
     return "Fonts\\MORPHEUS.TTF"
 end
 
-local W, H = 460, 440
+local W, H = 460, 480
 local panel, painted, activeTab
 local paint = {}   -- { obj, colorKey, how }
 
@@ -121,6 +121,7 @@ local function refresh()
     local route = ns.routeMode()
     for mode, b in pairs(panel.routeButtons) do b:SetChecked(route == mode) end
     panel.auto:SetChecked(ns.autoNextOn())
+    for k, b in pairs(panel.holdButtons) do b:SetActive(k == ns.holdKey()) end
     for _, b in ipairs(panel.dungeonBoxes) do b:SetChecked(ns.dungeonOn(b.tag)) end
     panel.dungeonNote:SetText(route == "dung" and "Ticked dungeons are part of the Dungeon Leveling route: their quests and the run itself."
         or "These only change the Dungeon Leveling route. You're on " .. ns.ROUTES[route] .. ".")
@@ -234,6 +235,17 @@ local function build()
     f.auto = option(g, "Start the next guide automatically", "When you finish a guide, the next one on your route starts by itself.",
         false, function() ns.setAutoNext(not ns.autoNextOn()); refresh() end)
     f.auto:SetPoint("TOPLEFT", 4, y - 24)
+    local hold = text(g, "GameFontHighlight", "light")
+    hold:SetPoint("TOPLEFT", 4, y - 70)
+    hold:SetText("Hold to skip auto-accept, turn-in and fly:")
+    f.holdButtons = {}
+    local hx = 0
+    for _, k in ipairs(ns.HOLD_KEYS) do
+        local b = button(g, k, 56, function() ns.setHoldKey(k); refresh() end)
+        b:SetPoint("LEFT", hold, "RIGHT", 10 + hx, 0)
+        hx = hx + 60
+        f.holdButtons[k] = b
+    end
 
     -- Dungeons
     local d = f.pages.Dungeons

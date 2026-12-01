@@ -2,7 +2,7 @@
 -- Leveling Codex switches its quest automation off while any guide pack's guide is open, so with a
 -- TrepGuides guide your Codex settings "Auto-accept", "Auto turn-in" and "Auto-fly" did nothing. This file does
 -- the same job for our guides only, following those same Codex settings, the way Codex does it:
--- only the quest the guide's current step names, never in combat, Alt (or your quest tracker's
+-- only the quest the guide's current step names, never in combat, Shift (your choice in /tgc; or your quest tracker's
 -- hold-back key) holds it back, and a turn-in with a reward to choose or money to pay is left to you.
 -- If a Codex version handles pack guides itself, this steps aside.
 local _, ns = ...
@@ -37,7 +37,7 @@ local function settings()
 end
 
 local function heldBack()
-    if try(IsAltKeyDown) then return true end
+    if ns.holdKeyDown() then return true end
     local qs = core and core.questSupport
     return qs and qs.modifierHeld and try(qs.modifierHeld) or false
 end
@@ -142,7 +142,7 @@ local function travelStep()
     local tv = s and ns.travelOf and ns.travelOf[s]
     if not tv then return end
     local db = core and core.db and try(core.db) or {}
-    if not db.questAutoTravel or try(InCombatLockdown) ~= false or try(IsAltKeyDown) then return end
+    if not db.questAutoTravel or try(InCombatLockdown) ~= false or ns.holdKeyDown() then return end
     return s, tv
 end
 
@@ -178,7 +178,7 @@ function takeFlight()
             if try(TaxiNodeGetType, i) == "REACHABLE" then
                 local button = _G["TaxiButton" .. i]
                 if button and type(TaxiNodeOnButtonEnter) == "function" then try(TaxiNodeOnButtonEnter, button) end
-                ns.say("Flying to " .. (try(TaxiNodeName, i) or tv.fly) .. ". Hold Alt at the flight master to pick your own flight.")
+                ns.say("Flying to " .. (try(TaxiNodeName, i) or tv.fly) .. ". Hold " .. ns.holdKey() .. " at the flight master to pick your own flight.")
                 try(TakeTaxiNode, i)
             end
             return
