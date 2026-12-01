@@ -96,40 +96,6 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g002-onyxia-attun
   {k="turnin",t="Talk to Rexxar. Rexxar patrols North to South through Desolace. His patrol path is marked on the map. Follow the waypoint arrow to ensure you cover his entire patrol path. He despawns once he reaches The Twin Colossals in Feralas. After a 5 minute timer he respawns at the Stonetalon/Desolace border. (Only if you have blood of the black dragon champion)",q=6602,n="Blood of the Black Dragon Champion",m=1443,x=55.5,y=0.5,f={o=6602}},
 }}
 
-G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g003-molten-core-attunement",title="60Prep - Molten Core Attunement",mapID=1415,minLevel=53,summary="TrepGuides: Molten Core Attunement",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="accept",t="Talk to Lothos Riftwaker.",q=7848,n="Attunement to the Core",m=1415,x=48.41,y=63.82},
-  {k="goto",t="Take a right before entering the The Lyceum and loot the Core Fragment on the ground outside the Molten Core instance portal. The fastest way to get here is by doing the 'Lava skip'. This starts from the platform of Lord Incendius.",n="Attunement to the Core",m=1415,x=48.07,y=62.42,w={Hardcore=false}},
-  {k="complete",t="Take a right before entering the The Lyceum and loot the Core Fragment on the ground outside the Molten Core instance portal.",q=7848,n="Attunement to the Core",w={Hardcore=true}},
-  {k="turnin",t="Talk to Lothos Riftwaker. (Only if you have attunement to the core)",q=7848,n="Attunement to the Core",m=1415,x=48.41,y=63.82,f={o=7848}},
-}}
-
-G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g004-molten-core-attunement",title="60Prep - Molten Core Attunement",mapID=1415,minLevel=53,summary="TrepGuides: Molten Core Attunement",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="accept",t="Talk to Lothos Riftwaker.",q=7848,n="Attunement to the Core",m=1415,x=48.41,y=63.82},
-  {k="goto",t="Take a right before entering the The Lyceum and loot the Core Fragment on the ground outside the Molten Core instance portal. The fastest way to get here is by doing the 'Lava skip'. This starts from the platform of Lord Incendius.",n="Attunement to the Core",m=1415,x=48.07,y=62.42,w={Hardcore=false}},
-  {k="complete",t="Take a right before entering the The Lyceum and loot the Core Fragment on the ground outside the Molten Core instance portal.",q=7848,n="Attunement to the Core",w={Hardcore=true}},
-  {k="turnin",t="Talk to Lothos Riftwaker. (Only if you have attunement to the core)",q=7848,n="Attunement to the Core",m=1415,x=48.41,y=63.82,f={o=7848}},
-}}
-
-G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g005-blackwing-lair-attunement",title="60Prep - Blackwing Lair Attunement",mapID=1415,minLevel=53,summary="TrepGuides: Blackwing Lair Attunement",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Kill the Scarshield Quartermaster. Loot him for [Blackhand's Command]. Use it to accept the quest. This is a strong level 55 elite. Do this with a group for safety. He is located in the hallway to the right of the Blackrock Spire instance portal.",m=1415,x=49.12,y=64.09,w={Hardcore=true}},
-  {k="note",t="Collect the listed items.",n="Collect items",m=1415,x=49.12,y=64.09,w={Hardcore=true}},
-  {k="accept",t="Accept Blackhand's Command.",q=7761,n="Blackhand's Command",m=1415,x=49.12,y=64.09,w={Hardcore=true}},
-  {k="note",t="Kill the Scarshield Quartermaster. Loot him for [Blackhand's Command]. Use it to accept the quest. He is located in the hallway to the right of the Blackrock Spire instance portal.",m=1415,x=49.12,y=64.09,w={Hardcore=false}},
-  {k="note",t="Collect the listed items.",n="Collect items",m=1415,x=49.12,y=64.09,w={Hardcore=false}},
-  {k="accept",t="Accept Blackhand's Command.",q=7761,n="Blackhand's Command",m=1415,x=49.12,y=64.09,w={Hardcore=false}},
-  {k="turnin",t="Click Drakkisath's Brand in the final room of Upper Blackrock Spire behind General Drakkisath.",q=7761,n="Blackhand's Command"},
-}}
-
-G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g006-blackwing-lair-attunement",title="60Prep - Blackwing Lair Attunement",mapID=1415,minLevel=53,summary="TrepGuides: Blackwing Lair Attunement",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Kill the Scarshield Quartermaster. Loot him for [Blackhand's Command]. Use it to accept the quest. This is a strong level 55 elite. Do this with a group for safety. He is located in the hallway to the right of the Blackrock Spire instance portal.",m=1415,x=49.12,y=64.09,w={Hardcore=true}},
-  {k="note",t="Collect the listed items.",n="Collect items",m=1415,x=49.12,y=64.09,w={Hardcore=true}},
-  {k="accept",t="Accept Blackhand's Command.",q=7761,n="Blackhand's Command",m=1415,x=49.12,y=64.09,w={Hardcore=true}},
-  {k="note",t="Kill the Scarshield Quartermaster. Loot him for [Blackhand's Command]. Use it to accept the quest. He is located in the hallway to the right of the Blackrock Spire instance portal.",m=1415,x=49.12,y=64.09,w={Hardcore=false}},
-  {k="note",t="Collect the listed items.",n="Collect items",m=1415,x=49.12,y=64.09,w={Hardcore=false}},
-  {k="accept",t="Accept Blackhand's Command.",q=7761,n="Blackhand's Command",m=1415,x=49.12,y=64.09,w={Hardcore=false}},
-  {k="turnin",t="Click Drakkisath's Brand in the final room of Upper Blackrock Spire behind General Drakkisath.",q=7761,n="Blackhand's Command"},
-}}
-
 G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g007-upper-blackrock-spire-key",title="60Prep - Upper Blackrock Spire Key",mapID=1415,minLevel=53,summary="TrepGuides: Upper Blackrock Spire Key",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
   {k="note",t="Kill all types of mobs in Blackrock Spire until you loot an [Unadorned Seal of Ascension].",n="Collect items",m=1415,x=48.07,y=62.42},
   {k="accept",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4742,n="Seal of Ascension"},
@@ -262,26 +228,4 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g013-dire-maul
 
 G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g014-dire-maul-key",title="60Prep - Dire Maul Key",mapID=1414,minLevel=53,summary="TrepGuides: Dire Maul Key",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
   {k="note",t="Kill Pusillin once he becomes hostile. Loot him for the [Crescent Key].",n="Collect items",m=1414,x=43.84,y=67.41},
-}}
-
-G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g015-naxxramas-attunement",title="60Prep - Naxxramas Attunement",mapID=1423,minLevel=53,summary="TrepGuides: Naxxramas Attunement",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Collect the following items:. Five [Arcane Crystals]. Two [Nexus Crystals]. One [Righteous Orb]. Buy them from the auction house if possible. (Skip if you already finished the dread citadel - naxxramas)",n="Vendor",f={u=9121}},
-  {k="note",t="Collect the following items:. Two [Arcane Crystals]. One [Nexus Crystal]. Buy them from the auction house if possible. You will need them to turn in the quest that attunes you to Naxxramas. Reaching higher reputation thresholds with the Argent Dawn makes it cost less materials and gold! (Skip if you already finished the dread citadel - naxxramas)",n="Vendor",f={u=9122}},
-  {k="accept",t="Talk to Archmage Angela Dosantos. Your reputation must be Honored to accept this quest. You will also need to pay 60 gold to turn in the quest. (Skip if you already finished the dread citadel - naxxramas)",q=9121,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9121}},
-  {k="turnin",t="Turn in The Dread Citadel - Naxxramas. (Skip if you already finished the dread citadel - naxxramas)",q=9121,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9121}},
-  {k="accept",t="Talk to Archmage Angela Dosantos. Your reputation must be Revered to accept this quest. You will also need to pay 30 gold to turn in the quest. (Skip if you already finished the dread citadel - naxxramas)",q=9122,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9122}},
-  {k="turnin",t="Turn in The Dread Citadel - Naxxramas. (Skip if you already finished the dread citadel - naxxramas)",q=9122,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9122}},
-  {k="accept",t="Talk to Archmage Angela Dosantos. Your reputation must be Exalted to accept this quest. (Skip if you already finished the dread citadel - naxxramas)",q=9123,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9123}},
-  {k="turnin",t="Grind Undead mobs in EPL/WPL or do dungeons with your [Argent Dawn Commission] equipped for to collect and turn in [Scourgestones]. (Skip if you already finished the dread citadel - naxxramas)",q=9123,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9123}},
-}}
-
-G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g016-naxxramas-attunement",title="60Prep - Naxxramas Attunement",mapID=1423,minLevel=53,summary="TrepGuides: Naxxramas Attunement",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Collect the following items:. Five [Arcane Crystals]. Two [Nexus Crystals]. One [Righteous Orb]. Buy them from the auction house if possible. (Skip if you already finished the dread citadel - naxxramas)",n="Vendor",f={u=9121}},
-  {k="note",t="Collect the following items:. Two [Arcane Crystals]. One [Nexus Crystal]. Buy them from the auction house if possible. You will need them to turn in the quest that attunes you to Naxxramas. Reaching higher reputation thresholds with the Argent Dawn makes it cost less materials and gold! (Skip if you already finished the dread citadel - naxxramas)",n="Vendor",f={u=9122}},
-  {k="accept",t="Talk to Archmage Angela Dosantos. Your reputation must be Honored to accept this quest. You will also need to pay 60 gold to turn in the quest. (Skip if you already finished the dread citadel - naxxramas)",q=9121,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9121}},
-  {k="turnin",t="Turn in The Dread Citadel - Naxxramas. (Skip if you already finished the dread citadel - naxxramas)",q=9121,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9121}},
-  {k="accept",t="Talk to Archmage Angela Dosantos. Your reputation must be Revered to accept this quest. You will also need to pay 30 gold to turn in the quest. (Skip if you already finished the dread citadel - naxxramas)",q=9122,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9122}},
-  {k="turnin",t="Turn in The Dread Citadel - Naxxramas. (Skip if you already finished the dread citadel - naxxramas)",q=9122,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9122}},
-  {k="accept",t="Talk to Archmage Angela Dosantos. Your reputation must be Exalted to accept this quest. (Skip if you already finished the dread citadel - naxxramas)",q=9123,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9123}},
-  {k="turnin",t="Grind Undead mobs in EPL/WPL or do dungeons with your [Argent Dawn Commission] equipped for to collect and turn in [Scourgestones]. (Skip if you already finished the dread citadel - naxxramas)",q=9123,n="The Dread Citadel - Naxxramas",m=1423,x=81.52,y=58.27,f={u=9123}},
 }}
