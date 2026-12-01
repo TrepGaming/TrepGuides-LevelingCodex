@@ -2,12 +2,28 @@
 -- TrepGuides guide instead: the next part of a split guide, then the guide's own next guide. After a
 -- shared "All Guides" guide (optional build) it continues on your route. On the Mage AoE route, a guide
 -- whose next guide isn't an AoE guide hands over to the AoE guide for your level.
--- Only fires when the guide was completed; leaving a guide early is left alone.
+-- It fires whenever Codex moves on from a TrepGuides guide by itself: you finished it, or clicked
+-- Next through its last steps. Picking another guide yourself (the guide list, a dungeon, a quest)
+-- is left alone.
 local addonName, ns = ...
 local core = LevelingCodexCore
 if not (core and C_Timer and C_Timer.NewTicker) then return end
 
 local last, pending, waitingSaid
+local pickedAway, ownJump -- you picked another guide yourself since the last check; our own jump
+
+-- Codex jumps to a guide when you pick one (guide list, dungeon, quest log, party). Codex moving on
+-- from a guide whose steps ran out is not a jump, so a jump away means you left on purpose.
+local wrapped
+local function watchJumps(Q)
+    if wrapped == Q.jump then return end
+    local original = Q.jump
+    Q.jump = function(section, ...)
+        if not ownJump and last and not (section and section.id == last) then pickedAway = true end
+        return original(section, ...)
+    end
+    wrapped = Q.jump
+end
 
 local function find(sections, id)
     for _, s in ipairs(sections) do if s.id == id then return s end end
@@ -56,10 +72,11 @@ local function tick()
     local cur = current and current.id
     level = tonumber(level) or UnitLevel("player") or 1
 
-    -- A TrepGuides guide just ended: was it finished?
+    watchJumps(Q)
+    -- A TrepGuides guide just ended: did Codex move on by itself (finished, or Next past its end)?
     if last and cur ~= last then
         local prev = find(sections, last)
-        if prev and not (current and current.pack) and finished(Q, prev) then
+        if prev and not (current and current.pack) and (finished(Q, prev) or not pickedAway) then
             local target = nextFor(Q, sections, level, last)
             if target then pending, waitingSaid = target, nil end
         end
@@ -79,7 +96,10 @@ local function tick()
                     waitingSaid = true
                 end
             else
-                Q.jump(nxt)
+                ownJump = true
+                local jumped, err = pcall(Q.jump, nxt)
+                ownJump = false
+                if not jumped then error(err, 0) end
                 local _, _, _, _, now = Q.rows()
                 if now and now.id == pending then
                     ns.say("Starting the next guide: " .. (ns.titles[pending] or nxt.title or "?"))
@@ -89,6 +109,7 @@ local function tick()
         end
     end
 
+    if cur ~= last then pickedAway = false end
     last = (cur and ns.titles[cur]) and cur or nil
 end
 

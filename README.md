@@ -19,7 +19,7 @@ Older versions are under [Releases](https://github.com/TrepGaming/TrepGuides-Lev
 **General**
 - **Leveling route.** Choose **Dungeon Leveling**, **Speed Leveling**, or **Mage AoE** (Mage AoE only appears for Mages). Only the route you pick is listed in Codex; the others are hidden. Dungeon Quests and Riverglades always show.
   - Mage AoE: Horde AoE starts at 12, and Alliance Night Elf and Skyborne AoE at 10. Those mages keep the starting-zone SpeedRun guides up to that level, and then hand over to the AoE guide for their level.
-- **Start the next guide automatically.** When you finish a guide, the next one on your route starts by itself. If it needs a higher level, it starts when you reach that level. This applies at once, with no reload.
+- **Start the next guide automatically.** When a guide ends, whether you finished it or clicked Next through its last steps, the next one on your route starts by itself. Picking a different guide yourself never triggers it. If it needs a higher level, it starts when you reach that level. This applies at once, with no reload.
 
 **Dungeons**
 - Tick the dungeons the Dungeon Leveling route should include: their quests and the run itself. If you untick a dungeon, its steps are removed, and the route's replacement steps for skipping it are used instead.
