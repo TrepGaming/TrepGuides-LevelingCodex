@@ -1,0 +1,7 @@
+# CurseForge packager: the repository root is the addon folder.
+package-as: LevelingCodex_TrepGuides
+
+ignore:
+  - README.md
+  - .github
+  - .gitignore
