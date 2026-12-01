@@ -1,9 +1,11 @@
-# Builds the download zip when a version tag (e.g. v2.2.0) is pushed, and publishes it as a
-# GitHub Release. The zip is never stored in the repository itself.
+# Publishes a GitHub Release with the download zip whenever the version in the .toc changes.
+# The zip is built here and attached to the Release; it is never stored in the repository.
+# To release a new version: bump "## Version:" in LevelingCodex_TrepGuides.toc and push to main.
 name: Release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,9 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build zip
-        run: zip -r TrepGuides_LevelingCodex.zip LevelingCodex_TrepGuides README.md NOTICE LICENSE
-      - name: Publish release
+      - name: Read version
+        id: v
+        run: echo "tag=v$(grep -m1 '^## Version:' LevelingCodex_TrepGuides/LevelingCodex_TrepGuides.toc | awk '{print $3}' | tr -d '\r')" >> "$GITHUB_OUTPUT"
+      - name: Build and publish (skipped if this version is already released)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" TrepGuides_LevelingCodex.zip --title "TrepGuides for Leveling Codex $GITHUB_REF_NAME" --generate-notes
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already released"; exit 0; fi
+          zip -r TrepGuides_LevelingCodex.zip LevelingCodex_TrepGuides README.md NOTICE LICENSE
+          gh release create "$TAG" TrepGuides_LevelingCodex.zip --target "$GITHUB_SHA" \
+            --title "TrepGuides for Leveling Codex $TAG" --generate-notes
