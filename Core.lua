@@ -130,3 +130,7 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
             .. ", /tgc auto, /tgc dungeon <TAG> on|off")
     end
 end
+
+-- The level 60 prep guides the route goes on into after its last leveling guide, in order.
+ns.PREP_ORDER = { "Blackrock Depths Key", "Dire Maul Key", "Upper Blackrock Spire Key", "Scholomance Key",
+                  "Onyxia Attunement", "Tier 0.5 Set Part 1: Bracers" }

@@ -230,6 +230,34 @@ local function register()
             elseif speed or dung then ns.nextByMode[last] = { speed = speed, dung = dung } end
         end
     end
+    -- At 60 the leveling route goes on into the level 60 prep guides, in this order: the dungeon
+    -- keys, then Onyxia, then the Tier 0.5 set (its parts already lead from one to the next).
+    -- A prep guide with nothing left for you is skipped by AutoNext.
+    local prep, seq = {}, {}
+    for _, ref in ipairs(packOrder) do
+        local title = ns.titles[chains[ref][1]]
+        local name = title and title:match("^60Prep %- (.+)$")
+        if name then prep[(name:gsub(" %(%d+/%d+%)$", ""))] = ref end
+    end
+    for _, name in ipairs(ns.PREP_ORDER) do
+        if prep[name] then seq[#seq + 1] = prep[name] end
+    end
+    for i = 1, #seq - 1 do
+        local parts = chains[seq[i]]
+        local last = parts[#parts]
+        if not ns.nextOf[last] then ns.nextOf[last] = chains[seq[i + 1]][1] end
+    end
+    if seq[1] then
+        for _, ref in ipairs(packOrder) do
+            local parts = chains[ref]
+            local last = parts[#parts]
+            local lr = ns.levelsOf[last]
+            if ns.modeOf[last] and lr and lr[2] >= 60 and not ns.nextOf[last] and not ns.nextByMode[last] then
+                ns.nextOf[last] = chains[seq[1]][1]
+            end
+        end
+    end
+
     ns.activeRoute = route
     ns.status = registered .. " guides registered for this " .. tostring(playerFaction) .. " " .. tostring(playerClass)
         .. " (" .. ns.ROUTES[ns.loaded.route] .. ")"
