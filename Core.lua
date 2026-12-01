@@ -80,7 +80,20 @@ local function loaded(name)
     return IsAddOnLoaded and IsAddOnLoaded(name)
 end
 
+-- Versions from the .toc files (C_AddOns on newer clients, the old global otherwise).
+local function addonMeta(name, field)
+    local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    if not get then return nil end
+    local ok, v = pcall(get, name, field)
+    return ok and v or nil
+end
+function ns.version() return addonMeta(addonName, "Version") or "?" end
+function ns.codexVersion() return addonMeta("LevelingCodex", "Version") end
+ns.WEBSITE = "https://github.com/TrepGaming/TrepGuides-LevelingCodex"
+
 local function printStatus()
+    local codex = ns.codexVersion()
+    ns.say("TrepGuides for Leveling Codex v" .. ns.version() .. (codex and (" | Leveling Codex v" .. codex) or ""))
     ns.say(ns.status)
     ns.say("Route: " .. ns.ROUTES[ns.routeMode()] .. (ns.needsReload() and " (reload to apply)" or "")
         .. " | Auto next guide: " .. (ns.autoNextOn() and "on" or "off"))
@@ -100,8 +113,9 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
     elseif msg == "debug" then
         if not ns.trace or #ns.trace == 0 then ns.say("Auto-next has nothing to report yet.") end
         for _, line in ipairs(ns.trace or {}) do ns.say(line) end
-    elseif msg == "status" then
+    elseif msg == "status" or msg == "about" or msg == "version" then
         printStatus()
+        if ns.openSettings then ns.openSettings("About") end
     elseif msg == "auto" or msg == "auto on" or msg == "auto off" then
         if msg == "auto" then ns.setAutoNext(not ns.autoNextOn()) else ns.setAutoNext(msg == "auto on") end
         ns.say("Start the next guide automatically: " .. (ns.autoNextOn() and "ON" or "OFF"))
@@ -126,7 +140,7 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if d then ns.say(d.name .. " " .. state:upper() .. "." .. (ns.needsReload() and " Type /reload to apply." or ""))
         else ns.say("Use /tgc dungeon <TAG> on|off. /tgc dungeons list shows the tags.") end
     else
-        ns.say("/tgc (settings), /tgc dungeons, /tgc status, /tgc route dungeon|speed" .. (ns.isMage() and "|aoe" or "")
+        ns.say("/tgc (settings), /tgc dungeons, /tgc status (version and about), /tgc route dungeon|speed" .. (ns.isMage() and "|aoe" or "")
             .. ", /tgc auto, /tgc dungeon <TAG> on|off")
     end
 end

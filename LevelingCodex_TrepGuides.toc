@@ -1,8 +1,9 @@
 ## Interface: 16001
 ## Title: Leveling Codex - TrepGuides
 ## Notes: TrepGuides leveling routes for Leveling Codex (Quests > Routes > Special). /tgc for settings.
-## Author: TrepGuides
-## Version: 2.5.0
+## Author: TrepGaming
+## Version: 2.5.1
+## X-Website: https://github.com/TrepGaming/TrepGuides-LevelingCodex
 ## Dependencies: LevelingCodex
 ## OptionalDeps: EllesmereUI
 ## SavedVariables: LevelingCodexTGDB

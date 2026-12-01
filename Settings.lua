@@ -1,4 +1,4 @@
--- /tgc: TrepGuides settings panel (General and Dungeons tabs), drawn in Leveling Codex's current
+-- /tgc: TrepGuides settings panel (General, Dungeons and About tabs), drawn in Leveling Codex's current
 -- theme: its Forever or Codex colours, or the external skin (Ellesmere UI) when Codex uses that.
 -- It repaints itself when Codex's theme changes. Route and dungeon choices take effect when Codex
 -- reads the guides, so the Save button turns into Reload while such a change is pending.
@@ -128,6 +128,15 @@ local function refresh()
     panel.save.label:SetText(reload and "Reload" or "Save")
     panel.save:SetActive(reload)
     panel.status:SetText(reload and "Reload to apply your changes - Codex reads the guides when the game loads." or "")
+    local codex = ns.codexVersion()
+    panel.aboutVersion:SetText("TrepGuides " .. ns.version())
+    panel.aboutCodex:SetText("Leveling Codex " .. (codex or "not found") .. "  -  guide pack API "
+        .. (LevelingCodexAPI and ("v" .. tostring(LevelingCodexAPI.GUIDE_PACK_API_VERSION)) or "not found"))
+    local lines = { tostring(ns.status or "Guides not registered yet."),
+        "Route: " .. ns.ROUTES[route] .. (reload and " (reload to apply)" or "")
+            .. "   -   Next guide automatically: " .. (ns.autoNextOn() and "on" or "off") }
+    for _, m in ipairs(ns.problems or {}) do lines[#lines + 1] = "|cffff7f00" .. m .. "|r" end
+    panel.aboutStatus:SetText(table.concat(lines, "\n"))
     for name, b in pairs(panel.tabs) do b:SetActive(name == activeTab) end
     for name, page in pairs(panel.pages) do page:SetShown(name == activeTab) end
 end
@@ -176,7 +185,7 @@ local function build()
     f.title:SetText("TrepGuides")
     local sub = text(f, "GameFontHighlightSmall", "dim")
     sub:SetPoint("LEFT", f.title, "RIGHT", 10, -1)
-    sub:SetText("for Leveling Codex")
+    sub:SetText("for Leveling Codex  -  v" .. ns.version())
 
     f.close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
     f.close:SetPoint("TOPRIGHT", -4, -4)
@@ -184,7 +193,7 @@ local function build()
     -- tabs
     f.tabs, f.pages = {}, {}
     local x = 18
-    for _, name in ipairs({ "General", "Dungeons" }) do
+    for _, name in ipairs({ "General", "Dungeons", "About" }) do
         local b = button(f, name, 100, function() activeTab = name; refresh() end)
         b:SetPoint("TOPLEFT", x, -46)
         f.tabs[name] = b
@@ -253,6 +262,38 @@ local function build()
     all:SetPoint("BOTTOMLEFT", 4, 4)
     local none = button(d, "None", 70, function() for _, x in ipairs(list) do ns.setDungeon(x.tag, false) end refresh() end)
     none:SetPoint("LEFT", all, "RIGHT", 6, 0)
+
+    -- About
+    local a = f.pages.About
+    heading(a, "VERSION", 0, 0)
+    f.aboutVersion = text(a, "GameFontNormalLarge", "gold")
+    f.aboutVersion:SetPoint("TOPLEFT", 4, -22)
+    f.aboutCodex = text(a, "GameFontHighlightSmall", "dim")
+    f.aboutCodex:SetPoint("TOPLEFT", 4, -46); f.aboutCodex:SetWidth(W - 50); f.aboutCodex:SetJustifyH("LEFT")
+    heading(a, "THIS CHARACTER", 0, -78)
+    f.aboutStatus = text(a, "GameFontHighlightSmall", "light")
+    f.aboutStatus:SetPoint("TOPLEFT", 4, -98); f.aboutStatus:SetWidth(W - 50); f.aboutStatus:SetJustifyH("LEFT")
+    f.aboutStatus:SetSpacing(3)
+    heading(a, "UPDATES AND HELP", 0, -168)
+    local web = text(a, "GameFontHighlightSmall", "dim")
+    web:SetPoint("TOPLEFT", 4, -188); web:SetWidth(W - 50); web:SetJustifyH("LEFT")
+    web:SetText("New versions, the change list and questions: click the link, then press Ctrl+C to copy it.")
+    local box = CreateFrame("EditBox", nil, a)
+    box:SetSize(W - 50, 22); box:SetPoint("TOPLEFT", 4, -208)
+    box:SetAutoFocus(false); box:SetFontObject("GameFontHighlightSmall"); box:SetTextInsets(6, 6, 0, 0)
+    tex(box, "BACKGROUND", "btnOff"):SetAllPoints()
+    border(box, "edgeSoft")
+    local function fill(self) self:SetText(ns.WEBSITE); self:HighlightText() end
+    box:SetScript("OnEditFocusGained", fill)
+    box:SetScript("OnTextChanged", function(self, user) if user then fill(self) end end)
+    box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    box:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+    box:SetText(ns.WEBSITE); box:SetCursorPosition(0)
+    f.aboutLink = box
+    local credit = text(a, "GameFontHighlightSmall", "dim")
+    credit:SetPoint("TOPLEFT", 4, -242); credit:SetWidth(W - 50); credit:SetJustifyH("LEFT")
+    credit:SetText("Free to use and share under CC BY-NC-SA 4.0. Credits are in the NOTICE file. "
+        .. "Not affiliated with Leveling Codex. Commands: /tgc, /tgc dungeons, /tgc status, /tgc debug.")
 
     -- footer: status and Save / Reload
     f.status = text(f, "GameFontHighlightSmall", "gold")

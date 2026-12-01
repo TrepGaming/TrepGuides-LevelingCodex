@@ -19,7 +19,7 @@ Older versions are under [Releases](https://github.com/TrepGaming/TrepGuides-Lev
 **General**
 - **Leveling route.** Choose **Dungeon Leveling**, **Speed Leveling**, or **Mage AoE** (Mage AoE only appears for Mages). Only the route you pick is listed in Codex; the others are hidden. Dungeon Quests and Riverglades always show.
   - Mage AoE: Horde AoE starts at 12, and Alliance Night Elf and Skyborne AoE at 10. Those mages keep the starting-zone SpeedRun guides up to that level, and then hand over to the AoE guide for their level.
-- **Start the next guide automatically.** When a guide ends, whether you finished it or clicked Next through its last steps, the next one on your route starts by itself. Picking a different guide yourself never triggers it. If the next guide has nothing left for you (you already did it), it is skipped and the one after it starts. `/tgc debug` shows the last few auto-next decisions. At the end of your route (Mount Hyjal, or the last Mage AoE guide) it goes on into the `60Prep` guides: the Blackrock Depths, Dire Maul, Upper Blackrock Spire and Scholomance keys, then the Onyxia attunement, then your Tier 0.5 set. The parts you already did while leveling are passed, and a guide you've finished is skipped. If it needs a higher level, it starts when you reach that level. This applies at once, with no reload.
+- **Start the next guide automatically.** When a guide ends, whether you finished it or clicked Next through its last steps, the next one on your route starts by itself. Picking a different guide yourself never triggers it. If the next guide has nothing left for you (you already did it), it is skipped and the one after it starts. `/tgc debug` shows the last few auto-next decisions. `/tgc status` shows your version. At the end of your route (Mount Hyjal, or the last Mage AoE guide) it goes on into the `60Prep` guides: the Blackrock Depths, Dire Maul, Upper Blackrock Spire and Scholomance keys, then the Onyxia attunement, then your Tier 0.5 set. The parts you already did while leveling are passed, and a guide you've finished is skipped. If it needs a higher level, it starts when you reach that level. This applies at once, with no reload.
 
 **Dungeons**
 - Tick the dungeons the Dungeon Leveling route should include: their quests and the run itself. If you untick a dungeon, its steps are removed, and the route's replacement steps for skipping it are used instead.
@@ -56,6 +56,16 @@ Codex checks your quest history, not which guide you followed. Steps for quests 
 - Codex tracks progress by quest, not by objective. Trainer, flight, hearthstone and vendor steps are notes you mark done yourself.
 - Codex only allows 250 steps per guide, so longer guides are split into parts, e.g. `(1/2)`.
 - Auto-next, the step conditions and the Outleveled status use Codex's internal quest engine. If a future Codex update breaks it, the guides still work but won't chain, and `/tgc status` says so.
+
+## Version numbers
+
+Versions read `major.minor.patch`, for example 2.5.1:
+
+- **patch** (2.5.0 to 2.5.1): small fixes and tweaks
+- **minor** (2.5 to 2.6): a notable new feature or change
+- **major** (2 to 3): a big change, such as a new guide source or a change that resets your settings
+
+`/tgc status` shows the version you have, in chat and on the About tab. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits and license
 
