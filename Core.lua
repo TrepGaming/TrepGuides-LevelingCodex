@@ -97,6 +97,7 @@ local function printStatus()
     ns.say(ns.status)
     ns.say("Route: " .. ns.ROUTES[ns.routeMode()] .. (ns.needsReload() and " (reload to apply)" or "")
         .. " | Auto next guide: " .. (ns.autoNextOn() and "on" or "off"))
+    if ns.autoQuestLine then ns.say(ns.autoQuestLine()) end
     local api = LevelingCodexAPI
     ns.say("Leveling Codex guide pack API: " .. (api and ("found (v" .. tostring(api.GUIDE_PACK_API_VERSION) .. ")") or "NOT found - update Leveling Codex to 0.35.0+"))
     ns.say("Leveling Codex: Quest Guide loaded: " .. (loaded("LevelingCodex_QuestGuide") and "yes" or "NO - enable it in the AddOns list (it shows the Special guide list)"))

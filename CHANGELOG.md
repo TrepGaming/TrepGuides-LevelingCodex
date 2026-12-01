@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.2
+- Auto-accept and auto turn-in work again in TrepGuides guides. Leveling Codex switches its own quest automation off while a guide pack's guide is open, so TrepGuides now does it for its guides, following your Codex settings (Auto-accept, Auto turn-in), the same way Codex does: only the step's quest, never in combat, hold Alt to stop it, and a reward choice or a cost is left to you.
+
 ## 2.5.1
 - `/tgc status` shows the version in chat and opens the new About tab (version, Leveling Codex version, guides registered, route, link for updates).
 - The settings window's title shows the version.
