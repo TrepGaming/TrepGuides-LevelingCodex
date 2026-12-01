@@ -121,6 +121,8 @@ local function tick()
             if not jumped then error(err, 0) end
             local _, _, _, _, now = Q.rows()
             if now and now.id == pending then
+                -- Redraw Codex's step window (its header names the guide), as Codex's guide list does
+                if type(core.questRefresh) == "function" then pcall(core.questRefresh) end
                 ns.say("Starting the next guide: " .. name)
                 trace("started " .. name)
                 pending = nil
