@@ -116,9 +116,9 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g006-6-11-teldr
   {k="note",t="Talk to Shalomon. Buy and equip a [Stiletto] if you can afford it (4s 1c), if not skip this step. (Only if you can afford it; only if it is an upgrade)",n="Vendor",m=1438,x=56.31,y=59.49,w={Class="ROGUE"}},
   {k="note",t="Talk to Shalomon. Buy and equip a [Walking Stick] if you can afford it (5s 4c), if not skip this step. (Only if it is an upgrade)",n="Vendor",m=1438,x=56.31,y=59.49,w={Class="DRUID"}},
   {k="turnin",t="Talk to Innkeeper Keldamyr. [Priest] Buy 10 Ice Cold Milk or as much as you can afford.",tl={{t="Talk to Innkeeper Keldamyr."},{c="PRIEST",t="Buy 10 Ice Cold Milk or as much as you can afford."}},q=2159,n="Dolanaar Delivery",m=1438,x=55.62,y=59.79,w={Class="HUNTER",Not={ClassNot="HUNTER"}}},
-  {k="note",t="Set your Hearthstone at the innkeeper.",n="Set Hearthstone",m=1438,x=55.62,y=59.79,w={Class="HUNTER",Not={ClassNot="HUNTER"}}},
+  {k="note",t="Set your Hearthstone at the innkeeper.",n="Set Hearthstone",m=1438,x=55.62,y=59.79,w={Class="HUNTER",Not={ClassNot="HUNTER"}},f={bind=true}},
   {k="turnin",t="Talk to Innkeeper Keldamyr. [Priest] Buy 10 Ice Cold Milk or as much as you can afford.",tl={{t="Talk to Innkeeper Keldamyr."},{c="PRIEST",t="Buy 10 Ice Cold Milk or as much as you can afford."}},q=2159,n="Dolanaar Delivery",m=1438,x=55.62,y=59.79,w={ClassNot="HUNTER"}},
-  {k="note",t="Set your Hearthstone at the innkeeper.",n="Set Hearthstone",m=1438,x=55.62,y=59.79,w={ClassNot="HUNTER"}},
+  {k="note",t="Set your Hearthstone at the innkeeper.",n="Set Hearthstone",m=1438,x=55.62,y=59.79,w={ClassNot="HUNTER"},f={bind=true}},
   {k="goto",t="Talk to Dazalar.",n="Travel",m=1438,x=56.68,y=59.49,w={Class="HUNTER"}},
   {k="goto",t="Talk to Kal. Skip training [Wrath] if you can't afford it. Prioritize [Thorns]. Train your class spells.",n="Travel",m=1438,x=55.94,y=61.57,w={Class="DRUID"}},
   {k="turnin",t="Talk to Corithras Moonrage.",q=928,n="Crown of the Earth",m=1438,x=56.14,y=61.71},
@@ -379,5 +379,5 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g006-6-11-teldr
   {k="turnin",t="Talk to Nessa Shadowsong. (Only if you have return to nessa)",q=6343,n="Return to Nessa",m=1438,x=56.25,y=92.44,f={o=6343}},
   {k="turnin",t="Talk to Vesprystus.",q=6341,n="The Bounty of Teldrassil",m=1438,x=58.4,y=94.02},
   {k="accept",t="Accept Flight to Auberdine.",q=6342,n="Flight to Auberdine",m=1438,x=58.4,y=94.02},
-  {k="note",t="Fly to Auberdine. Talk to Vesprystus.",n="Flight",m=1438,x=58.4,y=94.02},
+  {k="note",t="Fly to Auberdine. Talk to Vesprystus.",n="Flight",m=1438,x=58.4,y=94.02,f={fly="Auberdine, Darkshore"}},
 }}

@@ -1,6 +1,6 @@
--- Auto-accept and auto turn-in for TrepGuides guides.
+-- Auto-accept, auto turn-in and auto-fly for TrepGuides guides.
 -- Leveling Codex switches its quest automation off while any guide pack's guide is open, so with a
--- TrepGuides guide your Codex settings "Auto-accept" and "Auto turn-in" did nothing. This file does
+-- TrepGuides guide your Codex settings "Auto-accept", "Auto turn-in" and "Auto-fly" did nothing. This file does
 -- the same job for our guides only, following those same Codex settings, the way Codex does it:
 -- only the quest the guide's current step names, never in combat, Alt (or your quest tracker's
 -- hold-back key) holds it back, and a turn-in with a reward to choose or money to pay is left to you.
@@ -15,7 +15,9 @@ local function try(fn, ...)
 end
 
 -- The current step when it belongs to one of our guides and Codex isn't automating it itself.
-local function ourStep()
+local travelGossip, takeFlight -- defined with the travel code below
+
+local function ourStep(anyKind)
     local Q = core and core.quests
     if not (Q and Q.autoStep and Q.rows) then return end
     if Q.guidanceMode and Q.guidanceMode() ~= "normal" then return end
@@ -23,7 +25,7 @@ local function ourStep()
     local ok, _, _, _, _, current = pcall(Q.rows)
     if not ok or not (current and current.id and ns.titles and ns.titles[current.id]) then return end
     local s = try(Q.autoStep)
-    if type(s) == "table" and s.quest then return s end
+    if type(s) == "table" and (s.quest or anyKind) then return s end
 end
 
 local function settings()
@@ -69,6 +71,8 @@ local function pickFromList(event, s, accept)
 end
 
 local function onEvent(_, event)
+    if event == "TAXIMAP_OPENED" then return takeFlight() end
+    if event == "GOSSIP_SHOW" then travelGossip() end
     local s = ourStep()
     if not s or try(InCombatLockdown) ~= false or heldBack() then return end
     local autoAccept, autoTurnin = settings()
@@ -90,8 +94,100 @@ local function onEvent(_, event)
     end
 end
 
+-- Travel (Codex's "Auto-fly: take the guide's flights and binds"): at a flight master on a Fly or
+-- flight path step, open the flight map; on a Fly step, take that flight; at the step's own inn on
+-- a bind step, pick "Make this inn your home" (its confirmation popup stays yours, as in Codex).
+local GOSSIP = {
+    taxi = { icon = "TaxiGossipIcon", words = { "where i can fly", "i need a ride" } },
+    binder = { icon = "BinderGossipIcon", words = { "inn your home", "make this inn" } },
+}
+
+local function gossipIs(option, kind)
+    local want = GOSSIP[kind]
+    if option.type == kind then return true end
+    local icon = option.icon
+    if type(icon) == "string" and icon:find(want.icon, 1, true) then return true end
+    if type(icon) == "number" and icon == try(GetFileIDFromPath, "Interface\\GossipFrame\\" .. want.icon) then return true end
+    local name = type(option.name) == "string" and option.name:lower() or ""
+    for _, word in ipairs(want.words) do
+        if name:find(word, 1, true) then return true end
+    end
+    return false
+end
+
+local function pickGossip(kind)
+    local G = C_GossipInfo
+    local options = type(G) == "table" and try(G.GetOptions)
+    if type(options) == "table" then
+        for _, option in ipairs(options) do
+            if type(option) == "table" and option.gossipOptionID and gossipIs(option, kind) then
+                try(G.SelectOption, option.gossipOptionID)
+                return true
+            end
+        end
+        return false
+    end
+    local list = { try(GetGossipOptions) }   -- classic: text, type pairs
+    for i = 1, #list, 2 do
+        if gossipIs({ name = list[i], type = list[i + 1] }, kind) then
+            try(SelectGossipOption, (i + 1) / 2)
+            return true
+        end
+    end
+    return false
+end
+
+local function travelStep()
+    local s = ourStep and ourStep(true)
+    local tv = s and ns.travelOf and ns.travelOf[s]
+    if not tv then return end
+    local db = core and core.db and try(core.db) or {}
+    if not db.questAutoTravel or try(InCombatLockdown) ~= false or try(IsAltKeyDown) then return end
+    return s, tv
+end
+
+-- A bind only happens at the step's own inn: within twice Codex's arrival distance of the step.
+local function nearStep(s)
+    local Q = core and core.quests
+    if not (Q and Q.vector and Q.position) then return false end
+    local _, yards = try(Q.vector, s, try(Q.position))
+    local near = (tonumber(Q.arrived and try(Q.arrived)) or 15) * 2
+    return yards and yards <= near or false
+end
+
+function travelGossip()
+    local s, tv = travelStep()
+    if not s then return end
+    if tv.fly or tv.fp then
+        pickGossip("taxi")
+    elseif tv.bind and nearStep(s) then
+        pickGossip("binder")
+    end
+end
+
+local function plainName(n) return type(n) == "string" and n:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):lower() or "" end
+
+function takeFlight()
+    local s, tv = travelStep()
+    if not (s and tv.fly) then return end
+    local want = plainName(tv.fly)
+    local wantTown = want:match("^([^,]+)")
+    for i = 1, tonumber(try(NumTaxiNodes)) or 0 do
+        local name = plainName(try(TaxiNodeName, i))
+        if name == want or (wantTown and name:match("^([^,]+)") == wantTown) then
+            if try(TaxiNodeGetType, i) == "REACHABLE" then
+                local button = _G["TaxiButton" .. i]
+                if button and type(TaxiNodeOnButtonEnter) == "function" then try(TaxiNodeOnButtonEnter, button) end
+                ns.say("Flying to " .. (try(TaxiNodeName, i) or tv.fly) .. ". Hold Alt at the flight master to pick your own flight.")
+                try(TakeTaxiNode, i)
+            end
+            return
+        end
+    end
+end
+
 local frame = CreateFrame("Frame")
-for _, e in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE" }) do
+for _, e in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "TAXIMAP_OPENED" }) do
     pcall(frame.RegisterEvent, frame, e)
 end
 frame:SetScript("OnEvent", onEvent)
@@ -99,6 +195,8 @@ frame:SetScript("OnEvent", onEvent)
 -- /tgc status: what quest automation is doing
 function ns.autoQuestLine()
     local a, t = settings()
+    local db = core and core.db and try(core.db) or {}
     return "Auto-accept " .. (a and "on" or "off") .. ", auto turn-in " .. (t and "on" or "off")
+        .. ", auto-fly " .. (db.questAutoTravel and "on" or "off")
         .. " (Leveling Codex settings; TrepGuides applies them to its own guides)"
 end

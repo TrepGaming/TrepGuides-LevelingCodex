@@ -146,6 +146,7 @@ local function register()
 
     local registered, failed = 0, 0
     local tuneLater = {}
+    ns.travelOf = setmetatable({}, { __mode = "k" })
     local chains, packOrder = {}, {}
     for _, pk in ipairs(order) do
         local list = byPack[pk]
@@ -205,6 +206,9 @@ local function register()
                     local step = section.steps[i]
                     if step then
                         step.ifOnQuest, step.ifDone, step.unlessDone, step.maxLevel = gate.o, gate.d, gate.u, gate.x
+                        if gate.fly or gate.fp or gate.bind then   -- for AutoQuest.lua's travel automation
+                            ns.travelOf[step] = { fly = gate.fly, fp = gate.fp, bind = gate.bind }
+                        end
                     end
                 end
             end
