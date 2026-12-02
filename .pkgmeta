@@ -8,5 +8,6 @@ manual-changelog:
 
 ignore:
   - README.md
+  - HISTORY.md
   - .github
   - .gitignore

@@ -65,7 +65,7 @@ Versions read `major.minor.patch`, for example 2.5.1:
 - **minor** (2.5 to 2.6): a notable new feature or change
 - **major** (2 to 3): a big change, such as a new guide source or a change that resets your settings
 
-`/tgc status` shows the version you have, in chat and on the About tab. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+`/tgc status` shows the version you have, in chat and on the About tab. What changed in each version is in [HISTORY.md](HISTORY.md); [CHANGELOG.md](CHANGELOG.md) holds the newest version's changes.
 
 ## Credits and license
 
