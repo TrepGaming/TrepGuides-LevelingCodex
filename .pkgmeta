@@ -1,6 +1,11 @@
 # CurseForge packager: the repository root is the addon folder.
 package-as: LevelingCodex_TrepGuides
 
+# Use our own changelog for each file's notes, not the git log.
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
 ignore:
   - README.md
   - .github

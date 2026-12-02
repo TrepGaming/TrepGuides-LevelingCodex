@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.5
+- CurseForge file notes now come from this changelog instead of the git commit log.
+
 ## 2.5.4
 - Hold **Shift** (not Alt) to stop auto-accept, auto turn-in and auto-fly for a moment in TrepGuides guides. You can pick Shift, Ctrl or Alt in `/tgc` > General.
 
