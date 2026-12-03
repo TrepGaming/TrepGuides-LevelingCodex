@@ -1,5 +1,9 @@
 # Version history
 
+## 2.5.7
+- Quest pickups that follow a turn-in at the same quest giver now only show if you finished the earlier quest. Before, a step like "Accept Return to Fel'Zerul" in The Hinterlands showed even if you never did The Atal'ai Exile, so the quest wasn't there to accept.
+- Some quest objectives that have a separate Hardcore version (for example placing The Final Message to the Wildhammer in The Hinterlands, Silver Heart, Aquementas) were shown as a plain waypoint for non-Hardcore players, so the guide could move past them. They are now proper objective steps for that quest.
+
 ## 2.5.6
 - Each version's notes now list only what changed in the addon.
 

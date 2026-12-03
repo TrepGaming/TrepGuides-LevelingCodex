@@ -268,7 +268,7 @@ G[#G+1] = {pack="TrepGuides Mage AoE (A)",faction="Alliance",id="g002-1-10-dun-m
   {k="note",t="Grind to 9. Grind until level 9.",n="Level up"},
   {k="goto",t="Enter the cave.",n="Travel",m=1426,x=24.5,y=50.8},
   {k="goto",t="Kill Headhunters inside the cave.",n="Frostmane Hold",m=1426,x=21.3,y=52.9},
-  {k="goto",t="Carefully grind down into this nook in the cave.",n="Frostmane Hold",m=1426,x=23,y=52.2,w={Hardcore=true}},
+  {k="complete",t="Carefully grind down into this nook in the cave.",q=287,n="Frostmane Hold",m=1426,x=23,y=52.2,w={Hardcore=true}},
   {k="goto",t="Go back up the cave.",n="Travel",m=1426,x=23.4,y=51.5,w={Hardcore=false}},
   {k="complete",t="Jump down, you die after.",q=287,n="Frostmane Hold",m=1426,x=23,y=52.2,w={Hardcore=false}},
   {k="note",t="Die and respawn at the Spirit Healer.",n="Death skip",w={Hardcore=false}},
