@@ -1,5 +1,9 @@
 # Version history
 
+## 2.7.1
+- Bag advice reads QuestieDB (installed alongside from CurseForge) to recognise quest items the guides don't name, such as items a quest giver hands you and items that start a quest, so they show KEEP or BANK instead of DESTROY. Without QuestieDB everything else works as before.
+- The Crystals of Power step in Un'Goro now lists the four crystal colours and says you pick up the quest from J.D. Collie at Marshal's Refuge.
+
 ## 2.7.0
 - Steps move on by themselves once the game shows they're done, instead of waiting for you to click Next: destroying, banking or taking out items, collecting or buying items, training spells, reaching a level, abandoning quests, equipping an item, landing from a flight, using or setting your hearthstone, a death skip and reaching a zone. Turn it off in `/tgc` > General or with `/tgc steps`; Next still works as before.
 - "Destroy items" steps that listed several items are one step now. Before, the extra items made a second, vaguer "Destroy the listed items" step (for example in Un'Goro Crater after It's a Secret to Everybody).

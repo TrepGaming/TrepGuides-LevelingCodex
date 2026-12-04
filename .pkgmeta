@@ -11,3 +11,6 @@ ignore:
   - HISTORY.md
   - .github
   - .gitignore
+
+required-dependencies:
+  - questiedb

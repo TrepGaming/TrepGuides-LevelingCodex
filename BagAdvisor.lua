@@ -428,6 +428,31 @@ function ns.questAdvice(id, info)
             end
         end
     end
+    -- QuestieDB (installed alongside, read in your game, never copied): quests a Quest-class item is
+    -- related to or starts, for items the guides never name (items quest givers hand you, quest starters)
+    if (info.classID == QUEST_CLASS or info.bind == BIND_QUEST) and ItemDB then
+        local qs = {}
+        local ok, rel = pcall(function() return ItemDB.relatedQuests(id) end)
+        if ok and type(rel) == "table" then for _, q in pairs(rel) do qs[#qs + 1] = q end end
+        local ok2, sq = pcall(function() return ItemDB.startQuest(id) end)
+        if ok2 and type(sq) == "number" and sq ~= 0 then qs[#qs + 1] = sq end
+        for _, q in ipairs(qs) do
+            if type(q) == "number" and not seen[q] then
+                seen[q] = true
+                local r = routeQuest[q]
+                if log.byID[q] then
+                    res.needs[#res.needs + 1] = { q = q, name = log.byID[q].title, need = 0, where = "log", level = log.byID[q].level }
+                elseif questDone(q) then
+                    res.done[#res.done + 1] = q
+                elseif r then
+                    res.needs[#res.needs + 1] = { q = q, name = questName(q), need = 0, where = "route",
+                                                  min = r.min, max = r.max, guide = r.title }
+                else
+                    res.other[#res.other + 1] = q
+                end
+            end
+        end
+    end
     local lvl = playerLevel()
     local total, counted, soonest, inLog, behind = 0, true, nil, false, false
     for _, nd in ipairs(res.needs) do
