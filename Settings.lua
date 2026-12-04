@@ -144,7 +144,7 @@ local function refresh()
     for k, b in pairs(panel.sourceButtons) do b:SetActive(ns.priceSourcePref and k == ns.priceSourcePref()) end
     local src = ns.priceSourceName and ns.priceSourceName()
     panel.bagSource:SetText(src and ("Auction prices from: " .. src .. ". Scan the auction house now and then to keep them fresh.")
-        or "|cffff7f00No auction price addon found.|r Install Auctionator (or TradeSkillMaster) and scan the auction house; until then only vendor prices are shown.")
+        or "|cffff7f00No auction price addon found.|r Install Goldwright or Auctionator (or TradeSkillMaster); until then only vendor prices are shown.")
     for name, b in pairs(panel.tabs) do b:SetActive(name == activeTab) end
     for name, page in pairs(panel.pages) do page:SetShown(name == activeTab) end
 end
@@ -296,10 +296,10 @@ local function build()
     srcl:SetPoint("TOPLEFT", 4, -136); srcl:SetText("Prices from:")
     f.sourceButtons = {}
     local hx2 = 0
-    for _, p in ipairs({ { "auto", "Auto" }, { "auctionator", "Auctionator" }, { "tsm", "TSM" } }) do
-        local b = button(bg, p[2], 86, function() ns.setPriceSourcePref(p[1]); refresh() end)
-        b:SetPoint("LEFT", srcl, "RIGHT", 10 + hx2, 0)
-        hx2 = hx2 + 92
+    for _, p in ipairs({ { "auto", "Auto" }, { "goldwright", "Goldwright" }, { "auctionator", "Auctionator" }, { "tsm", "TSM" } }) do
+        local b = button(bg, p[2], p[1] == "tsm" and 50 or 80, function() ns.setPriceSourcePref(p[1]); refresh() end)
+        b:SetPoint("LEFT", srcl, "RIGHT", 8 + hx2, 0)
+        hx2 = hx2 + (p[1] == "tsm" and 54 or 84)
         f.sourceButtons[p[1]] = b
     end
     f.bagSource = text(bg, "GameFontHighlightSmall", "dim")
@@ -309,9 +309,9 @@ local function build()
     f.bagDE:SetPoint("TOPLEFT", 4, -198)
     local bnote = text(bg, "GameFontHighlightSmall", "dim")
     bnote:SetPoint("TOPLEFT", 4, -242); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
-    bnote:SetText("Auction prices are shown for your faction's house (5% cut) and Blackwater (15% cut), after the cut. "
-        .. "Auctionator keeps one price list for both, so TrepGuides files each scan under the house you visited that day: "
-        .. "scan at both to compare them. Quest items are checked against your quest log and the guides on your route; "
+    bnote:SetText("Auction prices are shown for your faction's house (5% cut) and Blackwater (15% cut), after the cut; "
+        .. "the one to sell at is in gold. Goldwright knows each house's price. Auctionator keeps one list for both, so "
+        .. "TrepGuides files each scan under the house you visited that day: scan at both to compare them. Quest items are checked against your quest log and the guides on your route; "
         .. "an item for a quest more than 3 levels away, or a dungeon key, is marked Bank it.")
 
     -- About

@@ -25,16 +25,18 @@ local BIND_PICKUP, BIND_QUEST = 1, 4
 
 -- settings (account-wide, in LevelingCodexTGDB) ------------------------------------------------------
 ns.HOUSES = { faction = "Faction AH", neutral = "Blackwater" }
-ns.PRICE_SOURCES = { "auto", "auctionator", "tsm" }
+ns.PRICE_SOURCES = { "auto", "goldwright", "auctionator", "tsm" }
 function ns.bagAdviceOn() return ns.db().bagAdvice ~= false end
 function ns.setBagAdvice(on) ns.db().bagAdvice = on and true or false end
 function ns.bagOwnedOnly() return ns.db().bagOwnedOnly ~= false end
 function ns.setBagOwnedOnly(on) ns.db().bagOwnedOnly = on and true or false end
 function ns.priceSourcePref()
     local p = ns.db().priceSource
-    return (p == "auctionator" or p == "tsm") and p or "auto"
+    return (p == "goldwright" or p == "auctionator" or p == "tsm") and p or "auto"
 end
-function ns.setPriceSourcePref(p) ns.db().priceSource = (p == "auctionator" or p == "tsm") and p or nil end
+function ns.setPriceSourcePref(p)
+    ns.db().priceSource = (p == "goldwright" or p == "auctionator" or p == "tsm") and p or nil
+end
 function ns.deWithoutSkill() return ns.db().deAnyway == true end
 function ns.setDeWithoutSkill(on) ns.db().deAnyway = on and true or nil end
 
@@ -159,7 +161,44 @@ local function itemCount(id, bank)
     return ok and n or 0
 end
 
--- auction prices: Auctionator API v1 or TradeSkillMaster's TSM_API ------------------------------------
+-- auction prices: Goldwright (per house), Auctionator API v1 or TradeSkillMaster's TSM_API -------------
+-- Goldwright (Goldwright 0.7.13 source, read 4 Dec 2026): _G.Goldwright, GW.ItemData(key) -> per-house tables
+-- ("A", "H", "N" = Blackwater) with mv (market value) and min; key = item ID, or "id:bonus" for suffix gear
+-- (GW.LinkVariant); GW.CUT[side] = the cut it measured from your sale invoices; GW.DisenchantValue(id, side).
+local function goldwrightPrices(id, link)
+    local GW = Goldwright
+    if not (GW and GW.ItemData) then return nil end
+    if GW.Pack and not GW.Pack() and GW.LoadPack then pcall(GW.LoadPack) end
+    local data
+    local ok, variant = pcall(GW.LinkVariant or function() end, link)
+    if ok and variant and variant ~= "" then
+        local ok2, d = pcall(GW.ItemData, id .. ":" .. variant)
+        if ok2 then data = d end
+    end
+    if not data then
+        local ok3, d = pcall(GW.ItemData, id)
+        if ok3 then data = d end
+    end
+    local side = UnitFactionGroup("player") == "Horde" and "H" or "A"
+    local out = { source = "Goldwright", perHouse = true, cut = { faction = CUT.faction, neutral = CUT.neutral } }
+    if type(GW.CUT) == "table" then
+        out.cut.faction = tonumber(GW.CUT[side]) or out.cut.faction
+        out.cut.neutral = tonumber(GW.CUT.N) or out.cut.neutral
+    end
+    local function price(d) local v = d and (d.mv or d.min); return (type(v) == "number" and v > 0) and v or nil end
+    if data then out.fac, out.neu = price(data[side]), price(data.N) end
+    out.ah = out.fac or out.neu
+    if GW.DisenchantValue then
+        local ok4, dv = pcall(GW.DisenchantValue, id, side)
+        if ok4 and dv and type(dv.value) == "number" and dv.value > 0 then out.de = math.floor(dv.value) end
+    end
+    if GW.PackAgeDays then
+        local ok5, age = pcall(GW.PackAgeDays)
+        if ok5 and type(age) == "number" then out.age = math.floor(age) end
+    end
+    return out
+end
+
 local function auctionatorPrices(link)
     local api = Auctionator and Auctionator.API and Auctionator.API.v1
     if not (api and api.GetAuctionPriceByItemLink) then return nil end
@@ -194,20 +233,26 @@ end
 
 function ns.priceSourceName()
     local pref = ns.priceSourcePref()
+    local g = Goldwright and Goldwright.ItemData and "Goldwright"
     local a = Auctionator and Auctionator.API and Auctionator.API.v1 and "Auctionator"
     local t = TSM_API and TSM_API.GetCustomPriceValue and "TradeSkillMaster"
+    if pref == "goldwright" then return g end
     if pref == "auctionator" then return a end
     if pref == "tsm" then return t end
-    return a or t
+    return g or a or t
 end
 
-local function prices(link)
+-- Auto: Goldwright first (it knows each house's own price), then Auctionator, then TSM.
+local function prices(id, link)
     local pref = ns.priceSourcePref()
+    if pref == "goldwright" then return goldwrightPrices(id, link) end
     if pref == "auctionator" then return auctionatorPrices(link) end
     if pref == "tsm" then return tsmPrices(link) end
+    local g = goldwrightPrices(id, link)
+    if g and (g.ah or g.de) then return g end
     local a = auctionatorPrices(link)
     if a and (a.ah or a.de) then return a end
-    return tsmPrices(link) or a
+    return tsmPrices(link) or a or g
 end
 
 -- which auction house: faction or Blackwater -----------------------------------------------------------
@@ -365,9 +410,14 @@ end
 function ns.valueAdvice(id, info, soulbound)
     local v = { vendor = info.sell or 0 }
     local tradable = not soulbound and info.bind ~= BIND_PICKUP and info.bind ~= BIND_QUEST
-    local p = info.link and prices(info.link)
+    local p = info.link and prices(id, info.link)
     v.source, v.age, v.tradable = p and p.source, p and p.age, tradable
-    if p and p.ah and tradable then
+    if p and p.perHouse and tradable then        -- Goldwright: each house's own price and measured cut
+        if p.fac then v.fac = math.floor(p.fac * (1 - p.cut.faction)) end
+        if p.neu then v.neu = math.floor(p.neu * (1 - p.cut.neutral)) end
+        if v.fac and (not v.neu or v.fac >= v.neu) then v.ah, v.house = v.fac, "faction"
+        elseif v.neu then v.ah, v.house = v.neu, "neutral" end
+    elseif p and p.ah and tradable then
         local hp = housePrices(id, p)
         v.shared = hp.shared
         if hp.faction then v.fac = math.floor(hp.faction * (1 - CUT.faction)) end
@@ -376,7 +426,7 @@ function ns.valueAdvice(id, info, soulbound)
         elseif v.neu then v.ah, v.house = v.neu, "neutral" end
     end
     if p and p.de then   -- materials go to the auction house: the faction house's cut
-        v.de = math.floor(p.de * (1 - CUT.faction))
+        v.de = math.floor(p.de * (1 - ((p.cut and p.cut.faction) or CUT.faction)))
         v.deOK = hasEnchanting() or ns.deWithoutSkill()
     end
     local best, bestV = "vendor", v.vendor
@@ -388,14 +438,15 @@ function ns.valueAdvice(id, info, soulbound)
 end
 
 -- tooltip lines ----------------------------------------------------------------------------------------
-local function money(c)
+local function money(c, plain)
     c = math.floor(c or 0)
     if c <= 0 then return "0c" end
     local g, s, cp = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
+    local function col(code, t) return plain and t or (code .. t .. "|r") end
     local t = {}
-    if g > 0 then t[#t + 1] = "|cffffd700" .. g .. "g|r" end
-    if s > 0 then t[#t + 1] = "|cffc7c7cf" .. s .. "s|r" end
-    if cp > 0 and g == 0 then t[#t + 1] = "|cffeda55f" .. cp .. "c|r" end
+    if g > 0 then t[#t + 1] = col("|cffffd700", g .. "g") end
+    if s > 0 then t[#t + 1] = col("|cffc7c7cf", s .. "s") end
+    if cp > 0 and g == 0 then t[#t + 1] = col("|cffeda55f", cp .. "c") end
     return table.concat(t, " ")
 end
 ns.money = money
@@ -422,20 +473,16 @@ local function valueLines(add, v, n)
     if v.de then parts[#parts + 1] = "Disenchant " .. money(v.de) .. (v.deOK and "" or " (needs an enchanter)") end
     if #parts > 0 then add(GREY .. "   " .. table.concat(parts, "  |  ") .. "|r") end
     if v.fac or v.neu then
+        -- both houses side by side; the one to sell at is highlighted in gold
         local age = (v.age and v.age > 2) and (", scan " .. v.age .. " days old") or ""
-        add(GREY .. "   Faction AH " .. (v.fac and money(v.fac) or "not scanned") .. "  |  Blackwater "
-            .. (v.neu and money(v.neu) or "not scanned") .. "  (each, after the cut" .. age .. ")|r")
-        local better
-        if v.fac and v.neu and v.fac ~= v.neu then
-            local hi, lo = math.max(v.fac, v.neu), math.min(v.fac, v.neu)
-            better = (v.fac > v.neu and "Faction AH" or "Blackwater") .. " pays " .. money(hi - lo) .. " more each"
-                .. (v.shared and " (same price at both until you scan each house; the cut decides)" or "")
-        elseif v.fac and v.neu then
-            better = "Both pay the same"
-        else
-            better = (v.fac and "Faction AH" or "Blackwater") .. " (the other house hasn't been scanned)"
+        local function house(key, label, value)
+            if value and v.house == key and not (v.fac and v.neu and v.fac == v.neu) then
+                return "|r" .. COLOR.ah .. label .. " " .. money(value, true) .. "|r" .. GREY
+            end
+            return label .. " " .. (value and money(value) or "not scanned")
         end
-        add(GREY .. "   Better: " .. better .. "|r")
+        add(GREY .. "   " .. house("faction", "Faction AH", v.fac) .. "  |  " .. house("neutral", "Blackwater", v.neu)
+            .. "  (each, after the cut" .. age .. ")|r")
     end
     if n and n > 1 and v.bestValue > 0 then add(GREY .. "   " .. n .. " of them: " .. money(v.bestValue * n) .. "|r") end
 end
