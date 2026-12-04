@@ -83,21 +83,22 @@ ns.routeBank = routeBank
 
 -- What the route's bank steps say about an item at your level: "bank" (the route takes it out of the
 -- bank in a guide above your level), "destroy" (a guide at or below your level says to destroy it and
--- nothing later takes it out), or nil. Returns the verdict and the event it rests on.
+-- nothing later takes it out), "keep" (the last step at or below your level took it out), or nil. Returns the verdict and the event it rests on.
 function ns.routePlan(id, lvl)
     local list = routeBank[id]
     if not list then return nil end
-    local nextUp, lastDestroy, laterWithdraw
+    local nextUp, lastDown, laterWithdraw
     for _, ev in ipairs(list) do
         if ev.min > lvl then
             if not nextUp or ev.min < nextUp.min or (ev.min == nextUp.min and ev.n < nextUp.n) then nextUp = ev end
             if ev.kind == "withdraw" then laterWithdraw = true end
-        elseif ev.kind == "destroy" and (not lastDestroy or ev.min > lastDestroy.min) then
-            lastDestroy = ev
+        elseif not lastDown or ev.min > lastDown.min or (ev.min == lastDown.min and ev.n > lastDown.n) then
+            lastDown = ev
         end
     end
     if nextUp and nextUp.kind == "withdraw" then return "bank", nextUp end
-    if lastDestroy and not laterWithdraw then return "destroy", lastDestroy end
+    if lastDown and lastDown.kind == "destroy" and not laterWithdraw then return "destroy", lastDown end
+    if lastDown and lastDown.kind == "withdraw" then return "keep", lastDown end   -- taken out for what comes next
     return nil
 end
 
@@ -580,7 +581,10 @@ function ns.adviceLines(id, soulbound)
     local lines = {}
     local function add(s) lines[#lines + 1] = s end
     local dungeon = DUNGEON_ITEMS[id]
-    local plan, ev = ns.routePlan(id, playerLevel())
+    local plan, ev
+    if not (#qa.done > 0 and #qa.needs == 0) then   -- its quests are all turned in: that wins over the bank steps
+        plan, ev = ns.routePlan(id, playerLevel())
+    end
 
     -- the route banks it now and takes it out later: follow the route, even while its quest is in your log
     if plan == "bank" then
@@ -591,6 +595,12 @@ function ns.adviceLines(id, soulbound)
             for i = 1, math.min(#qa.needs, 3) do more[#more + 1] = questLabel(qa.needs[i]) end
             note(add, "For: " .. table.concat(more, ", "))
         end
+        return lines
+    end
+
+    if plan == "keep" and #qa.needs == 0 and #qa.done == 0 then
+        add(HEAD .. verdict("keep"))
+        note(add, "Your route took it out of the bank for what comes next (" .. ev.title .. ").")
         return lines
     end
 

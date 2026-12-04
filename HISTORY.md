@@ -1,11 +1,14 @@
 # Version history
 
-## 2.6.0
-- New Bags tab and item tooltip advice. Hover an item in your bags to see what to do with it in one colour-coded word: KEEP (green) for a quest in your log or later on your route, BANK (orange) for a quest further ahead or a dungeon key or boss summon such as the Mallet of Zul'Farrak (KEEP while you're in that dungeon), or the best payout: AUCTION (gold), VENDOR (blue), DISENCHANT (purple) or DESTROY (grey). Quest items whose quest is done, or that nothing on your route uses, say so, and it tells you how many you have beyond what the quests need.
-- Underneath, the vendor price, your faction's auction house and Blackwater (each after its cut, 5% and 15%) and the disenchant value each get a row, with the one to use highlighted. Prices come from Goldwright, Auctionator or TradeSkillMaster; without any, vendor prices only. `/tgc bags` opens the settings.
+## 2.7.0
 - Steps move on by themselves once the game shows they're done, instead of waiting for you to click Next: destroying, banking or taking out items, collecting or buying items, training spells, reaching a level, abandoning quests, equipping an item, landing from a flight, using or setting your hearthstone, a death skip and reaching a zone. Turn it off in `/tgc` > General or with `/tgc steps`; Next still works as before.
 - "Destroy items" steps that listed several items are one step now. Before, the extra items made a second, vaguer "Destroy the listed items" step (for example in Un'Goro Crater after It's a Secret to Everybody).
 - About 200 empty "Use the item" steps are gone; the quest step they sat next to already says which item to use. Quests you start from an item no longer show "Complete the objectives" before "Accept" (for example Williden's Journal).
+- Bag advice follows your route's own bank steps: an item the route puts in the bank (for example Linken's Training Sword) shows BANK with the level and guide where the route takes it back out, instead of DESTROY, and KEEP once it's been taken out. Items your route tells you to get rid of say so.
+
+## 2.6.0
+- New Bags tab and item tooltip advice. Hover an item in your bags to see what to do with it in one colour-coded word: KEEP (green) for a quest in your log or later on your route, BANK (orange) for a quest further ahead or a dungeon key or boss summon such as the Mallet of Zul'Farrak (KEEP while you're in that dungeon), or the best payout: AUCTION (gold), VENDOR (blue), DISENCHANT (purple) or DESTROY (grey). Quest items whose quest is done, or that nothing on your route uses, say so, and it tells you how many you have beyond what the quests need.
+- Underneath, the vendor price, your faction's auction house and Blackwater (each after its cut, 5% and 15%) and the disenchant value each get a row, with the one to use highlighted. Prices come from Goldwright, Auctionator or TradeSkillMaster; without any, vendor prices only. `/tgc bags` opens the settings.
 
 ## 2.5.7
 - Quest pickups that follow a turn-in at the same quest giver now only show if you finished the earlier quest. Before, a step like "Accept Return to Fel'Zerul" in The Hinterlands showed even if you never did The Atal'ai Exile, so the quest wasn't there to accept.
