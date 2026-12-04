@@ -2,6 +2,8 @@
 
 Leveling routes for WoW Forever, delivered as guide packs for [Leveling Codex](https://www.curseforge.com/wow/addons/leveling-codex). Requires Leveling Codex 0.35.0 or newer, with its **Core** and **Quest Guide** modules turned on.
 
+**Also installs [QuestieDB](https://www.curseforge.com/wow/addons/questiedb)** (by Lawgon), a quest database. The CurseForge app adds it automatically. TrepGuides doesn't include any of its data: an upcoming update will read QuestieDB in your game to recognise more quest items in the bag advice (items quest givers hand you, items that start quests). Everything else works without it.
+
 ## Install
 
 **[⬇ Download the latest version](https://github.com/TrepGaming/TrepGuides-LevelingCodex/releases/latest/download/TrepGuides_LevelingCodex.zip)**
