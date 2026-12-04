@@ -141,7 +141,6 @@ local function refresh()
     panel.bagOn:SetChecked(ns.bagAdviceOn and ns.bagAdviceOn())
     panel.bagOwned:SetChecked(ns.bagOwnedOnly and ns.bagOwnedOnly())
     panel.bagDE:SetChecked(ns.deWithoutSkill and ns.deWithoutSkill())
-    for k, b in pairs(panel.houseButtons) do b:SetActive(ns.ahHouse and k == ns.ahHouse()) end
     for k, b in pairs(panel.sourceButtons) do b:SetActive(ns.priceSourcePref and k == ns.priceSourcePref()) end
     local src = ns.priceSourceName and ns.priceSourceName()
     panel.bagSource:SetText(src and ("Auction prices from: " .. src .. ". Scan the auction house now and then to keep them fresh.")
@@ -293,20 +292,10 @@ local function build()
         false, function() ns.setBagOwnedOnly(not ns.bagOwnedOnly()); refresh() end)
     f.bagOwned:SetPoint("TOPLEFT", 4, -66)
     heading(bg, "AUCTION HOUSE", 0, -112)
-    local house = text(bg, "GameFontHighlight", "light")
-    house:SetPoint("TOPLEFT", 4, -136); house:SetText("You sell at:")
-    f.houseButtons = {}
-    local hx2 = 0
-    for _, h in ipairs({ { "faction", "Faction (5%)" }, { "neutral", "Blackwater (15%)" } }) do
-        local b = button(bg, h[2], 130, function() ns.setAhHouse(h[1]); refresh() end)
-        b:SetPoint("LEFT", house, "RIGHT", 10 + hx2, 0)
-        hx2 = hx2 + 136
-        f.houseButtons[h[1]] = b
-    end
     local srcl = text(bg, "GameFontHighlight", "light")
-    srcl:SetPoint("TOPLEFT", 4, -170); srcl:SetText("Prices from:")
+    srcl:SetPoint("TOPLEFT", 4, -136); srcl:SetText("Prices from:")
     f.sourceButtons = {}
-    hx2 = 0
+    local hx2 = 0
     for _, p in ipairs({ { "auto", "Auto" }, { "auctionator", "Auctionator" }, { "tsm", "TSM" } }) do
         local b = button(bg, p[2], 86, function() ns.setPriceSourcePref(p[1]); refresh() end)
         b:SetPoint("LEFT", srcl, "RIGHT", 10 + hx2, 0)
@@ -314,14 +303,16 @@ local function build()
         f.sourceButtons[p[1]] = b
     end
     f.bagSource = text(bg, "GameFontHighlightSmall", "dim")
-    f.bagSource:SetPoint("TOPLEFT", 4, -196); f.bagSource:SetWidth(W - 50); f.bagSource:SetJustifyH("LEFT")
+    f.bagSource:SetPoint("TOPLEFT", 4, -162); f.bagSource:SetWidth(W - 50); f.bagSource:SetJustifyH("LEFT")
     f.bagDE = option(bg, "Suggest disenchanting even without Enchanting", "For when an alt or a friend disenchants for you. Off: only when this character has Enchanting.",
         false, function() ns.setDeWithoutSkill(not ns.deWithoutSkill()); refresh() end)
-    f.bagDE:SetPoint("TOPLEFT", 4, -232)
+    f.bagDE:SetPoint("TOPLEFT", 4, -198)
     local bnote = text(bg, "GameFontHighlightSmall", "dim")
-    bnote:SetPoint("TOPLEFT", 4, -276); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
-    bnote:SetText("Auction and disenchant values are after the auction house cut. Quest items are checked against your quest log "
-        .. "and the guides on your route; an item for a quest more than 3 levels away is marked Bank it.")
+    bnote:SetPoint("TOPLEFT", 4, -242); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
+    bnote:SetText("Auction prices are shown for your faction's house (5% cut) and Blackwater (15% cut), after the cut. "
+        .. "Auctionator keeps one price list for both, so TrepGuides files each scan under the house you visited that day: "
+        .. "scan at both to compare them. Quest items are checked against your quest log and the guides on your route; "
+        .. "an item for a quest more than 3 levels away, or a dungeon key, is marked Bank it.")
 
     -- About
     local a = f.pages.About

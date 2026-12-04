@@ -5,10 +5,13 @@
 --    items the guides tie to quests). If that quest is a few levels away, it says to bank it. Items whose
 --    quests you've turned in, and quest items nothing on your route uses, are marked as safe to sell
 --    or destroy. When you have more than the quests need, it says how many are extra.
--- 2. Otherwise the best payout: vendor, auction house (after the auction house cut: 5% at your faction's
---    house, 15% at the neutral Blackwater house) or disenchanting (materials sold at the auction house,
---    after the same cut). Auction prices come from Auctionator's scan data or TradeSkillMaster; without
---    either, only the vendor price is known.
+--    Dungeon keys and boss-summoning items (DUNGEON_ITEMS) say Bank it, or Keep while you're inside
+--    that dungeon.
+-- 2. Otherwise the best payout: vendor, auction house or disenchanting. The auction price is shown for
+--    both houses after their cut (5% at your faction's house, 15% at the neutral Blackwater house), with
+--    the better one named. Auctionator keeps one price list for both houses, so TrepGuides remembers
+--    which house you were at on each day and files each scanned price under that house. Auction prices
+--    come from Auctionator's scan data or TradeSkillMaster; without either, only the vendor price is known.
 --
 -- Everything is read-only and guarded: a missing or changed API means a line is left out, never an error.
 local addonName, ns = ...
@@ -21,14 +24,12 @@ local QUEST_CLASS = 12        -- item class "Quest"
 local BIND_PICKUP, BIND_QUEST = 1, 4
 
 -- settings (account-wide, in LevelingCodexTGDB) ------------------------------------------------------
-ns.HOUSES = { faction = "Faction auction house (5% cut)", neutral = "Blackwater auction house (15% cut)" }
+ns.HOUSES = { faction = "Faction AH", neutral = "Blackwater" }
 ns.PRICE_SOURCES = { "auto", "auctionator", "tsm" }
 function ns.bagAdviceOn() return ns.db().bagAdvice ~= false end
 function ns.setBagAdvice(on) ns.db().bagAdvice = on and true or false end
 function ns.bagOwnedOnly() return ns.db().bagOwnedOnly ~= false end
 function ns.setBagOwnedOnly(on) ns.db().bagOwnedOnly = on and true or false end
-function ns.ahHouse() return ns.db().ahHouse == "neutral" and "neutral" or "faction" end
-function ns.setAhHouse(h) ns.db().ahHouse = (h == "neutral") and "neutral" or nil end
 function ns.priceSourcePref()
     local p = ns.db().priceSource
     return (p == "auctionator" or p == "tsm") and p or "auto"
@@ -133,11 +134,13 @@ end
 
 local watch = CreateFrame("Frame")
 for _, ev in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_ACCEPTED", "QUEST_REMOVED", "SKILL_LINES_CHANGED",
-                      "PLAYER_LEVEL_UP" }) do
+                      "PLAYER_LEVEL_UP", "AUCTION_HOUSE_SHOW" }) do
     pcall(watch.RegisterEvent, watch, ev)
 end
 watch:SetScript("OnEvent", function(_, ev)
-    if ev == "SKILL_LINES_CHANGED" then hasEnchantingCache = nil else logCache = nil end
+    if ev == "SKILL_LINES_CHANGED" then hasEnchantingCache = nil
+    elseif ev == "AUCTION_HOUSE_SHOW" then if ns.noteAuctionVisit then pcall(ns.noteAuctionVisit) end
+    else logCache = nil end
 end)
 
 -- item information ----------------------------------------------------------------------------------
@@ -207,6 +210,100 @@ local function prices(link)
     return tsmPrices(link) or a
 end
 
+-- which auction house: faction or Blackwater -----------------------------------------------------------
+-- Blackwater's auctioneers are in Gadgetzan, Booty Bay and Everlook; faction houses are in the capitals.
+-- Valanaar (Zephras Isle) is open to both factions but its cut isn't confirmed, so visits there aren't filed.
+local NEUTRAL_TOWNS = { ["Gadgetzan"] = true, ["Booty Bay"] = true, ["Everlook"] = true }
+local NEUTRAL_ZONES = { [1446] = true, [1434] = true, [1452] = true }   -- Tanaris, Stranglethorn Vale, Winterspring
+local NEUTRAL_ZONE_NAMES = { ["Tanaris"] = true, ["Stranglethorn Vale"] = true, ["Winterspring"] = true }
+local UNSURE_ZONES = { [2521] = true, [2665] = true }                   -- Zephras Isle
+local KEEP_DAYS = 30
+
+local function today() return math.floor((time and time() or 0) / 86400) end
+
+function ns.currentHouse()
+    local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    map = usable(map)
+    if map and UNSURE_ZONES[map] then return nil end
+    local sub = usable(GetSubZoneText and GetSubZoneText())
+    local zone = usable(GetZoneText and GetZoneText())
+    if (sub and NEUTRAL_TOWNS[sub]) or (zone and (NEUTRAL_TOWNS[zone] or NEUTRAL_ZONE_NAMES[zone]))
+        or (map and NEUTRAL_ZONES[map]) then
+        return "neutral"
+    end
+    return "faction"
+end
+
+local function memory()
+    local db = ns.db()
+    db.ahMemory = db.ahMemory or {}
+    local key = tostring(GetRealmName and GetRealmName() or "?") .. "|" .. tostring(UnitFactionGroup("player"))
+    local m = db.ahMemory[key]
+    if not m then m = { visits = {}, faction = {}, neutral = {} }; db.ahMemory[key] = m end
+    return m
+end
+
+-- AUCTION_HOUSE_SHOW: remember which house you were at today (the last one visited counts).
+function ns.noteAuctionVisit()
+    local house = ns.currentHouse()
+    if not house then return end
+    local m, d = memory(), today()
+    m.visits[d] = house
+    for day in pairs(m.visits) do if day < d - KEEP_DAYS then m.visits[day] = nil end end
+end
+
+-- Price per house (before the cut). A scanned price is filed under the house you visited on the scan day.
+-- Returns { faction = p|nil, neutral = p|nil, shared = true when neither house is known yet }.
+local function housePrices(id, p)
+    local out = {}
+    if not (p and p.ah) then return out end
+    if p.source ~= "Auctionator" then   -- TSM's market value isn't per house
+        out.faction, out.neutral, out.shared = p.ah, p.ah, true
+        return out
+    end
+    local m, d = memory(), today()
+    if p.age then
+        local day = d - p.age
+        local house = m.visits[day]
+        if house then
+            local cur = m[house][id]
+            if not cur or cur[2] <= day then m[house][id] = { p.ah, day } end
+        end
+    end
+    for _, h in ipairs({ "faction", "neutral" }) do
+        local cur = m[h][id]
+        if cur and cur[2] >= d - KEEP_DAYS then out[h] = cur[1] elseif cur then m[h][id] = nil end
+    end
+    if not out.faction and not out.neutral then
+        out.faction, out.neutral, out.shared = p.ah, p.ah, true
+    end
+    return out
+end
+
+-- dungeon keys and boss summons --------------------------------------------------------------------------
+-- itemID -> { instanceID (GetInstanceInfo's 8th value), dungeon, what it does }. Item IDs checked by name.
+local DUNGEON_ITEMS = {
+    [9240] = { 209, "Zul'Farrak", "summons Gahz'rilla" },               -- Mallet of Zul'Farrak
+    [7146] = { 189, "Scarlet Monastery", "opens its doors" },          -- The Scarlet Key
+    [6893] = { 90, "Gnomeregan", "opens the Workshop door" },          -- Workshop Key
+    [11000] = { 230, "Blackrock Depths", "opens the Shadowforge gate" }, -- Shadowforge Key
+    [11140] = { 230, "Blackrock Depths", "opens the prison cells" },   -- Prison Cell Key
+    [11078] = { 230, "Blackrock Depths", "opens Relic Coffers" },      -- Relic Coffer Key
+    [18249] = { 429, "Dire Maul", "opens its doors" },                 -- Crescent Key
+    [13704] = { 289, "Scholomance", "opens its door" },                -- Skeleton Key
+    [12382] = { 329, "Stratholme", "opens its gates" },                -- Key to the City
+    [12344] = { 229, "Upper Blackrock Spire", "opens it" },            -- Seal of Ascension
+    [16309] = { 249, "Onyxia's Lair", "lets you in" },                 -- Drakefire Amulet
+    [17191] = { 349, "Maraudon", "opens the portal inside" },          -- Scepter of Celebras
+}
+ns.DUNGEON_ITEMS = DUNGEON_ITEMS
+
+local function currentInstance()
+    if not GetInstanceInfo then return nil end
+    local ok, _, kind, _, _, _, _, _, id = pcall(GetInstanceInfo)
+    if ok and usable(kind) and kind ~= "none" then return usable(id) end
+end
+
 -- the advice itself ----------------------------------------------------------------------------------
 local function playerLevel() return UnitLevel and UnitLevel("player") or 1 end
 
@@ -265,15 +362,21 @@ function ns.questAdvice(id, info)
 end
 
 -- Value of one item each way (copper, after the auction house cut). Returns a table.
-function ns.valueAdvice(info, soulbound)
+function ns.valueAdvice(id, info, soulbound)
     local v = { vendor = info.sell or 0 }
     local tradable = not soulbound and info.bind ~= BIND_PICKUP and info.bind ~= BIND_QUEST
     local p = info.link and prices(info.link)
-    local cut = CUT[ns.ahHouse()]
-    v.source, v.age = p and p.source, p and p.age
-    if p and p.ah and tradable then v.ah = math.floor(p.ah * (1 - cut)) end
-    if p and p.de then
-        v.de = math.floor(p.de * (1 - cut))
+    v.source, v.age, v.tradable = p and p.source, p and p.age, tradable
+    if p and p.ah and tradable then
+        local hp = housePrices(id, p)
+        v.shared = hp.shared
+        if hp.faction then v.fac = math.floor(hp.faction * (1 - CUT.faction)) end
+        if hp.neutral then v.neu = math.floor(hp.neutral * (1 - CUT.neutral)) end
+        if v.fac and (not v.neu or v.fac >= v.neu) then v.ah, v.house = v.fac, "faction"
+        elseif v.neu then v.ah, v.house = v.neu, "neutral" end
+    end
+    if p and p.de then   -- materials go to the auction house: the faction house's cut
+        v.de = math.floor(p.de * (1 - CUT.faction))
         v.deOK = hasEnchanting() or ns.deWithoutSkill()
     end
     local best, bestV = "vendor", v.vendor
@@ -298,9 +401,44 @@ end
 ns.money = money
 
 local HEAD = "|cff00ccffTrepGuides:|r "
-local GREEN, YELLOW, ORANGE, GREY = "|cff40ff40", "|cffffd200", "|cffff9933", "|cffa0a0a0"
-local BEST = { vendor = "Sell to a vendor", ah = "Sell at the auction house", de = "Disenchant",
-               destroy = "Destroy it" }
+local COLOR = { keep = "|cff40ff40", bank = "|cffff8000", ah = "|cffffd100", vendor = "|cffa0a0a0",
+                destroy = "|cffa0a0a0", de = "|cffa335ee" }
+local GREY = "|cffa0a0a0"
+local LABEL = { vendor = "Sell to a vendor", ah = "Auction it", de = "Disenchant", destroy = "Destroy it" }
+
+local function verdict(kind, label) return COLOR[kind] .. (label or LABEL[kind]) .. "|r" end
+
+-- what the value verdict says after the dash: "95c each (Faction AH)"
+local function valueText(v)
+    if v.best == "destroy" then return "no vendor or auction value" end
+    return money(v.bestValue) .. " each" .. (v.best == "ah" and (" (" .. ns.HOUSES[v.house] .. ")") or "")
+        .. (v.best == "de" and " in materials" or "")
+end
+
+-- grey lines, only for values we actually have
+local function valueLines(add, v, n)
+    local parts = {}
+    if v.vendor > 0 then parts[#parts + 1] = "Vendor " .. money(v.vendor) end
+    if v.de then parts[#parts + 1] = "Disenchant " .. money(v.de) .. (v.deOK and "" or " (needs an enchanter)") end
+    if #parts > 0 then add(GREY .. "   " .. table.concat(parts, "  |  ") .. "|r") end
+    if v.fac or v.neu then
+        local age = (v.age and v.age > 2) and (", scan " .. v.age .. " days old") or ""
+        add(GREY .. "   Faction AH " .. (v.fac and money(v.fac) or "not scanned") .. "  |  Blackwater "
+            .. (v.neu and money(v.neu) or "not scanned") .. "  (each, after the cut" .. age .. ")|r")
+        local better
+        if v.fac and v.neu and v.fac ~= v.neu then
+            local hi, lo = math.max(v.fac, v.neu), math.min(v.fac, v.neu)
+            better = (v.fac > v.neu and "Faction AH" or "Blackwater") .. " pays " .. money(hi - lo) .. " more each"
+                .. (v.shared and " (same price at both until you scan each house; the cut decides)" or "")
+        elseif v.fac and v.neu then
+            better = "Both pay the same"
+        else
+            better = (v.fac and "Faction AH" or "Blackwater") .. " (the other house hasn't been scanned)"
+        end
+        add(GREY .. "   Better: " .. better .. "|r")
+    end
+    if n and n > 1 and v.bestValue > 0 then add(GREY .. "   " .. n .. " of them: " .. money(v.bestValue * n) .. "|r") end
+end
 
 function ns.adviceLines(id, soulbound)
     local info = itemInfo(id)
@@ -309,18 +447,18 @@ function ns.adviceLines(id, soulbound)
     if ns.bagOwnedOnly() and qa.total == 0 then return nil end
     local lines = {}
     local function add(s) lines[#lines + 1] = s end
-    local showValue = true
+    local dungeon = DUNGEON_ITEMS[id]
 
     if #qa.needs > 0 then
         local first = qa.needs[1]
         for _, nd in ipairs(qa.needs) do if nd.where == "log" then first = nd break end end
-        local need = qa.needTotal and (" " .. qa.needTotal) or ""
         if qa.bankIt then
-            add(HEAD .. YELLOW .. "Bank it|r - needed at level " .. qa.soonest .. " for " .. first.name)
+            add(HEAD .. verdict("bank", "Bank it") .. " - needed at level " .. qa.soonest .. " for " .. first.name)
             add(GREY .. "   in " .. first.guide .. "|r")
         else
-            add(HEAD .. GREEN .. "Keep" .. need .. "|r - needed for " .. first.name
-                .. (first.where == "log" and " (in your quest log" .. ((first.need or 0) > 0 and (", " .. first.have .. "/" .. first.need) or "") .. ")"
+            local need = qa.needTotal and (" " .. qa.needTotal) or ""
+            add(HEAD .. verdict("keep", "Keep" .. need) .. " - needed for " .. first.name
+                .. (first.where == "log" and (" (in your quest log" .. ((first.need or 0) > 0 and (", " .. first.have .. "/" .. first.need) or "") .. ")")
                     or (" (" .. first.guide .. ")")))
             if qa.behind and not qa.inLog then
                 add(GREY .. "   That guide is behind you; keep it only if you still mean to do the quest.|r")
@@ -332,43 +470,35 @@ function ns.adviceLines(id, soulbound)
             add(GREY .. "   Also for: " .. table.concat(more, ", ") .. "|r")
         end
         if qa.extra > 0 then
-            add(GREY .. "   You have " .. qa.extra .. " more than the quests need.|r")
-        else
-            showValue = false
+            local v = ns.valueAdvice(id, info, soulbound)
+            add("   " .. qa.extra .. " extra: " .. verdict(v.best) .. " - " .. valueText(v))
+            valueLines(add, v, math.min(qa.extra, qa.bags))
         end
-    elseif #qa.done > 0 then
-        add(HEAD .. ORANGE .. "Quest done|r - " .. questName(qa.done[1]) .. " is turned in; you don't need this any more.")
-    elseif info.classID == QUEST_CLASS or info.bind == BIND_QUEST then
-        if #qa.other > 0 then
-            add(HEAD .. "For " .. questName(qa.other[1]) .. ", which isn't on your TrepGuides route.")
-        else
-            add(HEAD .. "No quest in your log or on your TrepGuides route uses this.")
-        end
-    elseif #qa.other > 0 then
-        add(HEAD .. GREY .. "Also used by " .. questName(qa.other[1]) .. " (not on your route).|r")
+        return lines
     end
 
-    if showValue then
-        local v = ns.valueAdvice(info, soulbound)
-        local each = BEST[v.best]
-        local what = (v.best == "destroy") and "no vendor or auction value"
-            or (money(v.bestValue) .. (v.best == "de" and " in materials" or "") .. " each")
-        if qa.extra > 0 then each = "Extras: " .. each:sub(1, 1):lower() .. each:sub(2) end
-        add((#lines == 0 and HEAD or "   ") .. GREEN .. each .. "|r - " .. what)
-        local parts = { "Vendor " .. (v.vendor > 0 and money(v.vendor) or "-") }
-        if v.source then
-            parts[#parts + 1] = "Auction " .. (v.ah and money(v.ah) or "-")
-            if v.de then parts[#parts + 1] = "Disenchant " .. money(v.de) .. (v.deOK and "" or " (needs an enchanter)") end
+    if dungeon then
+        local inside = currentInstance() == dungeon[1]
+        if inside then
+            add(HEAD .. verdict("keep", "Keep") .. " - " .. dungeon[3] .. " in " .. dungeon[2] .. ", and you're in it")
+        else
+            add(HEAD .. verdict("bank", "Bank it") .. " - " .. dungeon[3] .. " in " .. dungeon[2] .. "; take it with you when you run it")
         end
-        local note = v.source and ("after the " .. (ns.ahHouse() == "neutral" and "Blackwater" or "faction") .. " cut, "
-            .. v.source .. (v.age and v.age > 2 and (", scan " .. v.age .. " days old") or "") .. ")")
-            or "(no auction data: install Auctionator and scan the auction house)"
-        add(GREY .. "   " .. table.concat(parts, "  |  ") .. "  " .. (v.source and ("(" .. note) or note) .. "|r")
-        if qa.bags > 1 and v.bestValue > 0 then
-            local n = qa.extra > 0 and math.min(qa.extra, qa.bags) or qa.bags
-            add(GREY .. "   " .. n .. " in your bags: " .. money(v.bestValue * n) .. "|r")
-        end
+        return lines
     end
+
+    local v = ns.valueAdvice(id, info, soulbound)
+    local why
+    if #qa.done > 0 then
+        why = "its quest is done (" .. questName(qa.done[1]) .. ")"
+    elseif info.classID == QUEST_CLASS or info.bind == BIND_QUEST then
+        why = (#qa.other > 0) and ("for " .. questName(qa.other[1]) .. ", which isn't on your route")
+            or "no quest in your log or on your route uses it"
+    elseif #qa.other > 0 then
+        why = "also used by " .. questName(qa.other[1]) .. " (not on your route)"
+    end
+    add(HEAD .. verdict(v.best) .. " - " .. (why and (why .. "; ") or "") .. valueText(v))
+    valueLines(add, v, qa.bags)
     return lines
 end
 
