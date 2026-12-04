@@ -25,11 +25,11 @@ Older versions are under [Releases](https://github.com/TrepGaming/TrepGuides-Lev
 - Tick the dungeons the Dungeon Leveling route should include: their quests and the run itself. If you untick a dungeon, its steps are removed, and the route's replacement steps for skipping it are used instead.
 
 **Bags**
-- **Item tooltips.** Hover an item in your bags (any bag addon) to see what to do with it, colour-coded:
-  - **Keep** (green): a quest in your log needs it, or a quest still ahead on your route does. When you have more than the quests need, it says how many are extra and what to do with them.
-  - **Bank it** (orange): the quest that needs it is more than 3 levels ahead on your route, or it's a dungeon key or boss summon (e.g. Mallet of Zul'Farrak, Scarlet Key, Skeleton Key). Dungeon items say **Keep** while you're inside that dungeon.
-  - **Auction it** (gold), **Disenchant** (purple), or **Sell to a vendor** / **Destroy it** (grey): the best payout. Quest items whose quest is done, or that no quest in your log or on your route uses, say so.
-- Grey lines underneath show only the values that exist: vendor and disenchant value, and the auction price at your **faction's house** and at **Blackwater** side by side (each after its cut: 5% and 15%), with the one to sell at in gold.
+- **Item tooltips.** Hover an item in your bags (any bag addon) to see one word saying what to do with it, colour-coded, with the reason underneath:
+  - **KEEP** (green): a quest in your log needs it, or a quest still ahead on your route does. When you have more than the quests need, it says how many are extra and what to do with them.
+  - **BANK** (orange): the quest that needs it is more than 3 levels ahead on your route, or it's a dungeon key or boss summon (e.g. Mallet of Zul'Farrak, Scarlet Key, Skeleton Key). Dungeon items say **KEEP** while you're inside that dungeon.
+  - **AUCTION** (gold), **VENDOR** (blue), **DISENCHANT** (purple) or **DESTROY** (grey): the best payout. Quest items whose quest is done, or that no quest in your log or on your route uses, say so.
+- Under that, one row per value that exists: **Vendor**, **Faction AH**, **Blackwater AH** (each after its cut, 5% and 15%) and **Disenchant**. The row to use is drawn in the verdict's colour.
 - **Prices** come from **Goldwright** (each house's own price, and the cut it measured from your sales), **Auctionator** (its scan data) or **TradeSkillMaster**, whichever you have; you can pick one. Without any, only vendor prices are shown. Auctionator keeps one price list for both houses, so with Auctionator TrepGuides files each scan under the house you visited that day: scan at both houses to compare them. Until then both show the same price with each house's cut.
 - Disenchanting is only suggested if this character has Enchanting, unless you tick the option for an alt or friend who disenchants for you.
 - **Only for items you carry or have in the bank** (on by default): turn it off to see the advice on loot, vendor and link tooltips too.

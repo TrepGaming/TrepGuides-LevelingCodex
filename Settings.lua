@@ -310,9 +310,9 @@ local function build()
     local bnote = text(bg, "GameFontHighlightSmall", "dim")
     bnote:SetPoint("TOPLEFT", 4, -242); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
     bnote:SetText("Auction prices are shown for your faction's house (5% cut) and Blackwater (15% cut), after the cut; "
-        .. "the one to sell at is in gold. Goldwright knows each house's price. Auctionator keeps one list for both, so "
+        .. "the row to use is highlighted. Goldwright knows each house's price. Auctionator keeps one list for both, so "
         .. "TrepGuides files each scan under the house you visited that day: scan at both to compare them. Quest items are checked against your quest log and the guides on your route; "
-        .. "an item for a quest more than 3 levels away, or a dungeon key, is marked Bank it.")
+        .. "an item for a quest more than 3 levels away, or a dungeon key, is marked BANK.")
 
     -- About
     local a = f.pages.About

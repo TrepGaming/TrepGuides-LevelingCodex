@@ -1,8 +1,8 @@
 # Version history
 
 ## 2.6.0
-- New Bags tab and item tooltip advice. Hover an item in your bags to see what to do with it, colour-coded: Keep (green) for a quest in your log or later on your route, Bank it (orange) for a quest further ahead or a dungeon key or boss summon such as the Mallet of Zul'Farrak (Keep while you're in that dungeon), or the best payout: Auction it (gold), Disenchant, or Sell to a vendor / Destroy it (grey). Quest items whose quest is done, or that nothing on your route uses, say so, and it tells you how many you have beyond what the quests need.
-- Auction prices are shown for your faction's house and Blackwater side by side after each one's cut (5% and 15%), with the one to sell at in gold. Prices come from Goldwright, Auctionator or TradeSkillMaster; without any, vendor prices only. `/tgc bags` opens the settings.
+- New Bags tab and item tooltip advice. Hover an item in your bags to see what to do with it in one colour-coded word: KEEP (green) for a quest in your log or later on your route, BANK (orange) for a quest further ahead or a dungeon key or boss summon such as the Mallet of Zul'Farrak (KEEP while you're in that dungeon), or the best payout: AUCTION (gold), VENDOR (blue), DISENCHANT (purple) or DESTROY (grey). Quest items whose quest is done, or that nothing on your route uses, say so, and it tells you how many you have beyond what the quests need.
+- Underneath, the vendor price, your faction's auction house and Blackwater (each after its cut, 5% and 15%) and the disenchant value each get a row, with the one to use highlighted. Prices come from Goldwright, Auctionator or TradeSkillMaster; without any, vendor prices only. `/tgc bags` opens the settings.
 
 ## 2.5.7
 - Quest pickups that follow a turn-in at the same quest giver now only show if you finished the earlier quest. Before, a step like "Accept Return to Fel'Zerul" in The Hinterlands showed even if you never did The Atal'ai Exile, so the quest wasn't there to accept.

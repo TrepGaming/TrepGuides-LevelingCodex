@@ -129,6 +129,7 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
     elseif msg == "debug" then
         if not ns.trace or #ns.trace == 0 then ns.say("Auto-next has nothing to report yet.") end
         for _, line in ipairs(ns.trace or {}) do ns.say(line) end
+        if ns.lastBagError then ns.say("Last bag advice error: " .. ns.lastBagError) end
     elseif msg == "status" or msg == "about" or msg == "version" then
         printStatus()
         if ns.openSettings then ns.openSettings("About") end

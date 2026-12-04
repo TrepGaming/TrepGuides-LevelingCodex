@@ -5,7 +5,7 @@
 --    items the guides tie to quests). If that quest is a few levels away, it says to bank it. Items whose
 --    quests you've turned in, and quest items nothing on your route uses, are marked as safe to sell
 --    or destroy. When you have more than the quests need, it says how many are extra.
---    Dungeon keys and boss-summoning items (DUNGEON_ITEMS) say Bank it, or Keep while you're inside
+--    Dungeon keys and boss-summoning items (DUNGEON_ITEMS) say BANK, or KEEP while you're inside
 --    that dungeon.
 -- 2. Otherwise the best payout: vendor, auction house or disenchanting. The auction price is shown for
 --    both houses after their cut (5% at your faction's house, 15% at the neutral Blackwater house), with
@@ -412,6 +412,8 @@ function ns.valueAdvice(id, info, soulbound)
     local tradable = not soulbound and info.bind ~= BIND_PICKUP and info.bind ~= BIND_QUEST
     local p = info.link and prices(id, info.link)
     v.source, v.age, v.tradable = p and p.source, p and p.age, tradable
+    v.cutF = (p and p.cut and p.cut.faction) or CUT.faction
+    v.cutN = (p and p.cut and p.cut.neutral) or CUT.neutral
     if p and p.perHouse and tradable then        -- Goldwright: each house's own price and measured cut
         if p.fac then v.fac = math.floor(p.fac * (1 - p.cut.faction)) end
         if p.neu then v.neu = math.floor(p.neu * (1 - p.cut.neutral)) end
@@ -452,40 +454,43 @@ end
 ns.money = money
 
 local HEAD = "|cff00ccffTrepGuides:|r "
-local COLOR = { keep = "|cff40ff40", bank = "|cffff8000", ah = "|cffffd100", vendor = "|cffa0a0a0",
-                destroy = "|cffa0a0a0", de = "|cffa335ee" }
+-- verdict word and colour; the row that verdict uses is drawn in the same colour
+local VERDICT = {
+    keep = { "KEEP", "|cff40ff40" }, bank = { "BANK", "|cffff8000" }, ah = { "AUCTION", "|cffffd100" },
+    vendor = { "VENDOR", "|cff8fb8ff" }, de = { "DISENCHANT", "|cffa335ee" }, destroy = { "DESTROY", "|cffa0a0a0" },
+}
 local GREY = "|cffa0a0a0"
-local LABEL = { vendor = "Sell to a vendor", ah = "Auction it", de = "Disenchant", destroy = "Destroy it" }
+local function verdict(kind) return VERDICT[kind][2] .. VERDICT[kind][1] .. "|r" end
+local function pct(c) return math.floor(c * 100 + 0.5) .. "%" end
 
-local function verdict(kind, label) return COLOR[kind] .. (label or LABEL[kind]) .. "|r" end
-
--- what the value verdict says after the dash: "95c each (Faction AH)"
-local function valueText(v)
-    if v.best == "destroy" then return "no vendor or auction value" end
-    return money(v.bestValue) .. " each" .. (v.best == "ah" and (" (" .. ns.HOUSES[v.house] .. ")") or "")
-        .. (v.best == "de" and " in materials" or "")
-end
-
--- grey lines, only for values we actually have
-local function valueLines(add, v, n)
-    local parts = {}
-    if v.vendor > 0 then parts[#parts + 1] = "Vendor " .. money(v.vendor) end
-    if v.de then parts[#parts + 1] = "Disenchant " .. money(v.de) .. (v.deOK and "" or " (needs an enchanter)") end
-    if #parts > 0 then add(GREY .. "   " .. table.concat(parts, "  |  ") .. "|r") end
-    if v.fac or v.neu then
-        -- both houses side by side; the one to sell at is highlighted in gold
-        local age = (v.age and v.age > 2) and (", scan " .. v.age .. " days old") or ""
-        local function house(key, label, value)
-            if value and v.house == key and not (v.fac and v.neu and v.fac == v.neu) then
-                return "|r" .. COLOR.ah .. label .. " " .. money(value, true) .. "|r" .. GREY
-            end
-            return label .. " " .. (value and money(value) or "not scanned")
-        end
-        add(GREY .. "   " .. house("faction", "Faction AH", v.fac) .. "  |  " .. house("neutral", "Blackwater", v.neu)
-            .. "  (each, after the cut" .. age .. ")|r")
+-- One row per value we have, the one to use in its verdict colour (plain text so the colour holds).
+local function valueRows(add, v, n, indent)
+    indent = indent or "   "
+    local function row(kind, text, plainText)
+        if kind then add(indent .. VERDICT[kind][2] .. plainText .. "|r") else add(indent .. GREY .. text .. "|r") end
     end
-    if n and n > 1 and v.bestValue > 0 then add(GREY .. "   " .. n .. " of them: " .. money(v.bestValue * n) .. "|r") end
+    local age = (v.age and v.age > 2) and (", scan " .. v.age .. " days old") or ""
+    if v.vendor > 0 then
+        row(v.best == "vendor" and "vendor", "Vendor " .. money(v.vendor), "Vendor " .. money(v.vendor, true))
+    end
+    if v.fac or v.neu then
+        local pick = v.best == "ah" and v.house
+        local function house(key, label, value, cut)
+            local tail = " (after " .. pct(cut) .. " cut" .. age .. ")"
+            if not value then return row(nil, label .. " not scanned yet") end
+            row(pick == key and "ah", label .. " " .. money(value) .. tail, label .. " " .. money(value, true) .. tail)
+        end
+        house("faction", "Faction AH", v.fac, v.cutF)
+        house("neutral", "Blackwater AH", v.neu, v.cutN)
+    end
+    if v.de then
+        local t = " in materials" .. (v.deOK and "" or " (needs an enchanter)")
+        row(v.best == "de" and "de", "Disenchant " .. money(v.de) .. t, "Disenchant " .. money(v.de, true) .. t)
+    end
+    if n and n > 1 and v.bestValue > 0 then add(indent .. GREY .. n .. " of them: " .. money(v.bestValue * n) .. "|r") end
 end
+
+local function note(add, text) add("   " .. GREY .. text .. "|r") end
 
 function ns.adviceLines(id, soulbound)
     local info = itemInfo(id)
@@ -500,52 +505,61 @@ function ns.adviceLines(id, soulbound)
         local first = qa.needs[1]
         for _, nd in ipairs(qa.needs) do if nd.where == "log" then first = nd break end end
         if qa.bankIt then
-            add(HEAD .. verdict("bank", "Bank it") .. " - needed at level " .. qa.soonest .. " for " .. first.name)
-            add(GREY .. "   in " .. first.guide .. "|r")
+            add(HEAD .. verdict("bank"))
+            note(add, "Needed at level " .. qa.soonest .. " for " .. first.name .. " (" .. first.guide .. ")")
         else
-            local need = qa.needTotal and (" " .. qa.needTotal) or ""
-            add(HEAD .. verdict("keep", "Keep" .. need) .. " - needed for " .. first.name
-                .. (first.where == "log" and (" (in your quest log" .. ((first.need or 0) > 0 and (", " .. first.have .. "/" .. first.need) or "") .. ")")
-                    or (" (" .. first.guide .. ")")))
+            add(HEAD .. verdict("keep") .. (qa.needTotal and (" " .. qa.needTotal) or ""))
+            local where
+            if first.where == "log" then
+                where = "in your quest log" .. ((first.have and (first.need or 0) > 0) and (", " .. first.have .. "/" .. first.need) or "")
+            else
+                where = first.guide
+            end
+            note(add, "Needed for " .. first.name .. " (" .. where .. ")")
             if qa.behind and not qa.inLog then
-                add(GREY .. "   That guide is behind you; keep it only if you still mean to do the quest.|r")
+                note(add, "That guide is behind you; keep it only if you still mean to do the quest.")
             end
         end
         if #qa.needs > 1 then
             local more = {}
             for i = 2, math.min(#qa.needs, 4) do more[#more + 1] = qa.needs[i].name end
-            add(GREY .. "   Also for: " .. table.concat(more, ", ") .. "|r")
+            note(add, "Also for: " .. table.concat(more, ", "))
         end
         if qa.extra > 0 then
             local v = ns.valueAdvice(id, info, soulbound)
-            add("   " .. qa.extra .. " extra: " .. verdict(v.best) .. " - " .. valueText(v))
-            valueLines(add, v, math.min(qa.extra, qa.bags))
+            add("   " .. qa.extra .. " extra: " .. verdict(v.best))
+            valueRows(add, v, math.min(qa.extra, qa.bags), "      ")
         end
         return lines
     end
 
     if dungeon then
-        local inside = currentInstance() == dungeon[1]
-        if inside then
-            add(HEAD .. verdict("keep", "Keep") .. " - " .. dungeon[3] .. " in " .. dungeon[2] .. ", and you're in it")
+        if currentInstance() == dungeon[1] then
+            add(HEAD .. verdict("keep"))
+            note(add, "It " .. dungeon[3] .. " in " .. dungeon[2] .. ", and you're in it.")
         else
-            add(HEAD .. verdict("bank", "Bank it") .. " - " .. dungeon[3] .. " in " .. dungeon[2] .. "; take it with you when you run it")
+            add(HEAD .. verdict("bank"))
+            note(add, "It " .. dungeon[3] .. " in " .. dungeon[2] .. "; take it with you when you run it.")
         end
         return lines
     end
 
     local v = ns.valueAdvice(id, info, soulbound)
-    local why
+    add(HEAD .. verdict(v.best))
     if #qa.done > 0 then
-        why = "its quest is done (" .. questName(qa.done[1]) .. ")"
+        note(add, "Its quest is done (" .. questName(qa.done[1]) .. ").")
     elseif info.classID == QUEST_CLASS or info.bind == BIND_QUEST then
-        why = (#qa.other > 0) and ("for " .. questName(qa.other[1]) .. ", which isn't on your route")
-            or "no quest in your log or on your route uses it"
+        note(add, (#qa.other > 0) and ("For " .. questName(qa.other[1]) .. ", which isn't on your route.")
+            or "No quest in your log or on your route uses it.")
     elseif #qa.other > 0 then
-        why = "also used by " .. questName(qa.other[1]) .. " (not on your route)"
+        note(add, "Also used by " .. questName(qa.other[1]) .. " (not on your route).")
     end
-    add(HEAD .. verdict(v.best) .. " - " .. (why and (why .. "; ") or "") .. valueText(v))
-    valueLines(add, v, qa.bags)
+    if v.best == "destroy" then
+        note(add, "It has no vendor or auction value.")
+    elseif not v.tradable and v.source then
+        note(add, "Soulbound: it can't go on the auction house.")
+    end
+    valueRows(add, v, qa.bags)
     return lines
 end
 
@@ -565,8 +579,9 @@ end
 local function decorate(tooltip, id, data)
     if not ns.bagAdviceOn() or not id then return end
     local ok, lines = pcall(ns.adviceLines, id, soulboundLine(data))
-    if not ok then
-        ns.lastBagError = lines
+    if not ok then   -- never fail silently: say so, and keep the error for /tgc debug
+        ns.lastBagError = "item " .. tostring(id) .. ": " .. tostring(lines)
+        tooltip:AddLine(HEAD .. GREY .. "couldn't work this item out (/tgc debug shows why)|r", 1, 1, 1, true)
         return
     end
     if not lines then return end
