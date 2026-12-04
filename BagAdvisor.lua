@@ -77,7 +77,8 @@ local function questLog()
             local info = QL.GetInfo(i)
             local id = info and not info.isHeader and usable(info.questID)
             if id then
-                local entry = { id = id, title = usable(info.title) or ("quest " .. id), items = {} }
+                local entry = { id = id, title = usable(info.title) or ("quest " .. id), items = {},
+                                level = usable(info.level) }
                 local objs = QL.GetQuestObjectives and QL.GetQuestObjectives(id) or {}
                 for _, o in ipairs(objs) do
                     local text = usable(o.text)
@@ -361,7 +362,7 @@ function ns.questAdvice(id, info)
     for _, entry in ipairs(log.list) do
         for _, o in ipairs(entry.items) do
             if o.text:find(info.name, 1, true) then
-                res.needs[#res.needs + 1] = { q = entry.id, name = entry.title, need = o.need, where = "log",
+                res.needs[#res.needs + 1] = { q = entry.id, name = entry.title, need = o.need, where = "log", level = entry.level,
                                               have = o.have, objDone = o.done }
                 seen[entry.id] = true
                 break
@@ -376,7 +377,8 @@ function ns.questAdvice(id, info)
                 seen[q] = true
                 local r = routeQuest[q]
                 if log.byID[q] then        -- in your log, used (not handed in) or not listed as an objective
-                    res.needs[#res.needs + 1] = { q = q, name = log.byID[q].title, need = n, where = "log" }
+                    res.needs[#res.needs + 1] = { q = q, name = log.byID[q].title, need = n, where = "log",
+                                                  level = log.byID[q].level }
                 elseif questDone(q) then
                     res.done[#res.done + 1] = q
                 elseif r then
@@ -440,18 +442,62 @@ function ns.valueAdvice(id, info, soulbound)
 end
 
 -- tooltip lines ----------------------------------------------------------------------------------------
-local function money(c, plain)
+-- Money as the game shows it: coloured amounts with the gold, silver and copper coin icons.
+local COIN = {
+    g = { "|cffffd700", "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t" },
+    s = { "|cffe8e8f0", "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t" },
+    c = { "|cffeda55f", "|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t" },
+}
+local function money(c)
     c = math.floor(c or 0)
-    if c <= 0 then return "0c" end
     local g, s, cp = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
-    local function col(code, t) return plain and t or (code .. t .. "|r") end
     local t = {}
-    if g > 0 then t[#t + 1] = col("|cffffd700", g .. "g") end
-    if s > 0 then t[#t + 1] = col("|cffc7c7cf", s .. "s") end
-    if cp > 0 and g == 0 then t[#t + 1] = col("|cffeda55f", cp .. "c") end
+    local function part(n, k) t[#t + 1] = COIN[k][1] .. n .. "|r" .. COIN[k][2] end
+    if g > 0 then part(g, "g") end
+    if s > 0 then part(s, "s") end
+    if cp > 0 or c <= 0 then part(cp, "c") end
     return table.concat(t, " ")
 end
 ns.money = money
+
+-- Quest names in the quest log's difficulty colours: the client's own GetQuestDifficultyColor when it
+-- has one, else the classic quest log rules (red 5+ levels above you, orange 3-4, yellow -2..+2,
+-- green down to the grey level, grey below it).
+local function questLevelOf(nd)
+    if nd.level and nd.level > 0 then return nd.level end
+    local QL = C_QuestLog
+    if QL and QL.GetQuestDifficultyLevel then
+        local ok, l = pcall(QL.GetQuestDifficultyLevel, nd.q)
+        l = ok and usable(l)
+        if type(l) == "number" and l > 0 then return l end
+    end
+    return nd.min   -- a route quest we can't look up: the level its guide starts at
+end
+
+local function greyRange(lvl)
+    if UnitQuestTrivialLevelRange then
+        local ok, r = pcall(UnitQuestTrivialLevelRange, "player")
+        if ok and type(r) == "number" then return r end
+    end
+    return lvl <= 9 and 5 or lvl <= 19 and 6 or lvl <= 29 and 7 or lvl <= 39 and 8 or 9
+end
+
+local function questColor(level)
+    if not level then return "|cffffffff" end
+    if GetQuestDifficultyColor then
+        local ok, c = pcall(GetQuestDifficultyColor, level)
+        if ok and type(c) == "table" and c.r then
+            return string.format("|cff%02x%02x%02x", c.r * 255, c.g * 255, c.b * 255)
+        end
+    end
+    local lvl = playerLevel()
+    local d = level - lvl
+    if d >= 5 then return "|cffff1a1a" elseif d >= 3 then return "|cffff8040" elseif d >= -2 then return "|cffffff00"
+    elseif -d <= greyRange(lvl) then return "|cff40c040" end
+    return "|cff808080"
+end
+
+local function questLabel(nd) return questColor(questLevelOf(nd)) .. nd.name .. "|r" end
 
 local HEAD = "|cff00ccffTrepGuides:|r "
 -- verdict word and colour; the row that verdict uses is drawn in the same colour
@@ -463,34 +509,31 @@ local GREY = "|cffa0a0a0"
 local function verdict(kind) return VERDICT[kind][2] .. VERDICT[kind][1] .. "|r" end
 local function pct(c) return math.floor(c * 100 + 0.5) .. "%" end
 
--- One row per value we have, the one to use in its verdict colour (plain text so the colour holds).
+-- One row per value we have; the one to use is drawn in the verdict's colour (coin amounts keep theirs).
 local function valueRows(add, v, n, indent)
     indent = indent or "   "
-    local function row(kind, text, plainText)
-        if kind then add(indent .. VERDICT[kind][2] .. plainText .. "|r") else add(indent .. GREY .. text .. "|r") end
+    local function row(kind, text)
+        add(indent .. (kind and VERDICT[kind][2] or GREY) .. text .. "|r")
     end
     local age = (v.age and v.age > 2) and (", scan " .. v.age .. " days old") or ""
-    if v.vendor > 0 then
-        row(v.best == "vendor" and "vendor", "Vendor " .. money(v.vendor), "Vendor " .. money(v.vendor, true))
-    end
+    if v.vendor > 0 then row(v.best == "vendor" and "vendor", "Vendor " .. money(v.vendor)) end
     if v.fac or v.neu then
         local pick = v.best == "ah" and v.house
         local function house(key, label, value, cut)
-            local tail = " (after " .. pct(cut) .. " cut" .. age .. ")"
             if not value then return row(nil, label .. " not scanned yet") end
-            row(pick == key and "ah", label .. " " .. money(value) .. tail, label .. " " .. money(value, true) .. tail)
+            row(pick == key and "ah", label .. " " .. money(value) .. " (after " .. pct(cut) .. " cut" .. age .. ")")
         end
         house("faction", "Faction AH", v.fac, v.cutF)
         house("neutral", "Blackwater AH", v.neu, v.cutN)
     end
     if v.de then
-        local t = " in materials" .. (v.deOK and "" or " (needs an enchanter)")
-        row(v.best == "de" and "de", "Disenchant " .. money(v.de) .. t, "Disenchant " .. money(v.de, true) .. t)
+        row(v.best == "de" and "de", "Disenchant " .. money(v.de) .. " in materials" .. (v.deOK and "" or " (needs an enchanter)"))
     end
-    if n and n > 1 and v.bestValue > 0 then add(indent .. GREY .. n .. " of them: " .. money(v.bestValue * n) .. "|r") end
+    if n and n > 1 and v.bestValue > 0 then row(nil, n .. " of them: " .. money(v.bestValue * n)) end
 end
 
-local function note(add, text) add("   " .. GREY .. text .. "|r") end
+local WHITE = "|cffffffff"
+local function note(add, text) add("   " .. WHITE .. text .. "|r") end
 
 function ns.adviceLines(id, soulbound)
     local info = itemInfo(id)
@@ -506,23 +549,23 @@ function ns.adviceLines(id, soulbound)
         for _, nd in ipairs(qa.needs) do if nd.where == "log" then first = nd break end end
         if qa.bankIt then
             add(HEAD .. verdict("bank"))
-            note(add, "Needed at level " .. qa.soonest .. " for " .. first.name .. " (" .. first.guide .. ")")
+            note(add, "Needed at level " .. qa.soonest .. " for " .. questLabel(first) .. " (" .. first.guide .. ")")
         else
             add(HEAD .. verdict("keep") .. (qa.needTotal and (" " .. qa.needTotal) or ""))
             local where
             if first.where == "log" then
-                where = "in your quest log" .. ((first.have and (first.need or 0) > 0) and (", " .. first.have .. "/" .. first.need) or "")
+                where = "in quest log" .. ((first.have and (first.need or 0) > 0) and (", " .. first.have .. "/" .. first.need) or "")
             else
                 where = first.guide
             end
-            note(add, "Needed for " .. first.name .. " (" .. where .. ")")
+            note(add, "Needed for " .. questLabel(first) .. " (" .. where .. ")")
             if qa.behind and not qa.inLog then
                 note(add, "That guide is behind you; keep it only if you still mean to do the quest.")
             end
         end
         if #qa.needs > 1 then
             local more = {}
-            for i = 2, math.min(#qa.needs, 4) do more[#more + 1] = qa.needs[i].name end
+            for i = 2, math.min(#qa.needs, 4) do more[#more + 1] = questLabel(qa.needs[i]) end
             note(add, "Also for: " .. table.concat(more, ", "))
         end
         if qa.extra > 0 then
@@ -550,7 +593,7 @@ function ns.adviceLines(id, soulbound)
         note(add, "Its quest is done (" .. questName(qa.done[1]) .. ").")
     elseif info.classID == QUEST_CLASS or info.bind == BIND_QUEST then
         note(add, (#qa.other > 0) and ("For " .. questName(qa.other[1]) .. ", which isn't on your route.")
-            or "No quest in your log or on your route uses it.")
+            or "No quest in log or route needs it.")
     elseif #qa.other > 0 then
         note(add, "Also used by " .. questName(qa.other[1]) .. " (not on your route).")
     end
