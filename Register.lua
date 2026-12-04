@@ -148,6 +148,7 @@ local function register()
     local registered, failed = 0, 0
     local tuneLater = {}
     ns.travelOf = setmetatable({}, { __mode = "k" })
+    ns.checkOf = setmetatable({}, { __mode = "k" })   -- AutoSteps.lua: what shows a note is done
     local chains, packOrder = {}, {}
     for _, pk in ipairs(order) do
         local list = byPack[pk]
@@ -210,6 +211,7 @@ local function register()
                         if gate.fly or gate.fp or gate.bind then   -- for AutoQuest.lua's travel automation
                             ns.travelOf[step] = { fly = gate.fly, fp = gate.fp, bind = gate.bind }
                         end
+                        if step.type == "note" and ns.isCheck and ns.isCheck(gate) then ns.checkOf[step] = gate end
                     end
                 end
             end

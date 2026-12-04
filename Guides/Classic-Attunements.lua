@@ -26,8 +26,7 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g001-onyxia-at
   {k="turnin",t="Talk to Marshal Windsor. If your group does not have a Rogue you may need to kill High Interrogator Gerstahn for the Prison Cell Key to open the doors. (Only if you finished dragonkin menace)",q=4241,n="Marshal Windsor",f={d=4182}},
   {k="accept",t="Accept Abandoned Hope. (Only if you finished dragonkin menace)",q=4242,n="Abandoned Hope",f={d=4182}},
   {k="turnin",t="Talk to Marshal Maxwell. The quest chain will stop here until you find [A Crumpled Up Note] at BRD. (Only if you finished dragonkin menace)",q=4242,n="Abandoned Hope",m=1428,x=84.74,y=69.02,f={d=4182}},
-  {k="note",t="Kill Dwarves at BRD. Loot them for [A Crumpled Up Note]. Use [A Crumpled Up Note] to start the quest. It is important you do this before killing bosses General Angerforge and Golem Lord Argelmach. If you still have not found this by now clear around the Detention Block until it drops. (Only if you finished abandoned hope)",f={d=4242}},
-  {k="complete",t="Complete the objectives of A Crumpled Up Note. (Only if you finished abandoned hope)",q=4264,n="A Crumpled Up Note",m=1415,x=48.07,y=62.42,f={d=4242}},
+  {k="complete",t="Kill Dwarves at BRD. Loot them for [A Crumpled Up Note]. Use [A Crumpled Up Note] to start the quest. It is important you do this before killing bosses General Angerforge and Golem Lord Argelmach. If you still have not found this by now clear around the Detention Block until it drops. (Only if you finished abandoned hope)",q=4264,n="A Crumpled Up Note",m=1415,x=48.07,y=62.42,f={d=4242}},
   {k="accept",t="Accept A Crumpled Up Note. (Only if you finished abandoned hope)",q=4264,n="A Crumpled Up Note",f={d=4242}},
   {k="turnin",t="Talk to Marshal Windsor. (Only if you have a crumpled up note)",q=4264,n="A Crumpled Up Note",f={o=4264}},
   {k="accept",t="Accept A Shred of Hope. (Only if you finished a crumpled up note)",q=4282,n="A Shred of Hope",f={d=4264}},
@@ -53,7 +52,7 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g001-onyxia-at
 }}
 
 G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g002-onyxia-attunement-h",title="60Prep - Onyxia Attunement",mapID=1418,minLevel=53,summary="TrepGuides: Onyxia Attunement (H)",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Talk to Warlord Goretooth to receive [Warlord Goretooth's Command]. Use it to accept the quest.",n="Collect items",m=1418,x=5.81,y=47.52},
+  {k="note",t="Talk to Warlord Goretooth to receive [Warlord Goretooth's Command]. Use it to accept the quest.",n="Collect items",m=1418,x=5.81,y=47.52,f={it={12563,1},iq={4903}}},
   {k="accept",t="Accept Warlord's Command.",q=4903,n="Warlord's Command",m=1418,x=5.81,y=47.52},
   {k="complete",t="Kill Highlord Omokk, War Master Voone and Overlord Wyrmthalak. Along the way: Warlord's Command.",q=4903,n="Warlord's Command",m=1415,x=48.95,y=63.89},
   {k="turnin",t="Talk to Warlord Goretooth. Along the way: Warlord's Command.",q=4903,n="Warlord's Command",m=1418,x=5.81,y=47.52},
@@ -73,22 +72,19 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g002-onyxia-attun
   {k="complete",t="Kill any type of Dragonkin. Loot them for their Black Dragonspawn Eyes. Only the Dragonkin in Upper Blackrock Spire can drop the Eyes.",q=6569,n="Oculus Illusions",m=1415,x=48.95,y=63.89},
   {k="turnin",t="Talk to Myranda the Hag.",q=6569,n="Oculus Illusions",m=1422,x=50.79,y=77.85},
   {k="accept",t="Accept Emberstrife.",q=6570,n="Emberstrife",m=1422,x=50.79,y=77.85},
-  {k="note",t="Talk to Emberstrife. Use the [Amulet of Draconic Subversion] to disguise yourself.",m=1445,x=56.67,y=87.64},
-  {k="turnin",t="Turn in Emberstrife.",q=6570,n="Emberstrife",m=1445,x=56.67,y=87.64},
+  {k="turnin",t="Talk to Emberstrife. Use the [Amulet of Draconic Subversion] to disguise yourself.",q=6570,n="Emberstrife",m=1445,x=56.67,y=87.64},
   {k="accept",t="Accept The Test of Skulls, Scryer.",q=6582,n="The Test of Skulls, Scryer",m=1445,x=56.67,y=87.64},
   {k="accept",t="Accept The Test of Skulls, Somnus.",q=6583,n="The Test of Skulls, Somnus",m=1445,x=56.67,y=87.64},
   {k="accept",t="Accept The Test of Skulls, Chronalis.",q=6584,n="The Test of Skulls, Chronalis",m=1445,x=56.67,y=87.64},
   {k="complete",t="Kill Scryer in the back of the cave. Loot him for his Skull. Be careful of his [Frost Breath] ability (AOE spray in front of him) Along the way: The Test of Skulls, Somnus, The Test of Skulls, Chronalis.",q=6582,n="The Test of Skulls, Scryer",m=1452,x=52.91,y=55.77},
   {k="complete",t="Kill Somnus. Loot him for his Skull. Be careful of his [Corrosive Acid Breath] ability (AOE spray in front of him) He patrols in a small circle south/east of the lake. Along the way: The Test of Skulls, Scryer, The Test of Skulls, Chronalis.",q=6583,n="The Test of Skulls, Somnus",m=1435,x=85.85,y=52.28},
   {k="complete",t="Kill Chronalis. Loot him for his Skull. Be careful of his [Sand Breath] ability (AOE spray in front of him) Along the way: The Test of Skulls, Scryer, The Test of Skulls, Somnus.",q=6584,n="The Test of Skulls, Chronalis",m=1446,x=64.85,y=50.52},
-  {k="note",t="Talk to Emberstrife. Use the [Amulet of Draconic Subversion] to disguise yourself.",m=1445,x=56.67,y=87.64},
-  {k="turnin",t="Turn in The Test of Skulls, Scryer. Along the way: The Test of Skulls, Scryer, The Test of Skulls, Somnus, The Test of Skulls, Chronalis.",q=6582,n="The Test of Skulls, Scryer",m=1445,x=56.67,y=87.64},
+  {k="turnin",t="Talk to Emberstrife. Use the [Amulet of Draconic Subversion] to disguise yourself. Along the way: The Test of Skulls, Scryer, The Test of Skulls, Somnus, The Test of Skulls, Chronalis.",q=6582,n="The Test of Skulls, Scryer",m=1445,x=56.67,y=87.64},
   {k="turnin",t="Turn in The Test of Skulls, Somnus. Along the way: The Test of Skulls, Scryer, The Test of Skulls, Somnus, The Test of Skulls, Chronalis.",q=6583,n="The Test of Skulls, Somnus",m=1445,x=56.67,y=87.64},
   {k="turnin",t="Turn in The Test of Skulls, Chronalis. Along the way: The Test of Skulls, Scryer, The Test of Skulls, Somnus, The Test of Skulls, Chronalis.",q=6584,n="The Test of Skulls, Chronalis",m=1445,x=56.67,y=87.64},
   {k="accept",t="Accept The Test of Skulls, Axtroz. Along the way: The Test of Skulls, Scryer, The Test of Skulls, Somnus, The Test of Skulls, Chronalis.",q=6585,n="The Test of Skulls, Axtroz",m=1445,x=56.67,y=87.64},
   {k="complete",t="Kill Axtroz. Loot him for his Skull. Be careful of his [Flame Breath] ability (AOE spray in front of him)",q=6585,n="The Test of Skulls, Axtroz",m=1437,x=83.47,y=48.78},
-  {k="note",t="Talk to Emberstrife. Use the [Amulet of Draconic Subversion] to disguise yourself.",m=1445,x=56.67,y=87.64},
-  {k="turnin",t="Turn in The Test of Skulls, Axtroz.",q=6585,n="The Test of Skulls, Axtroz",m=1445,x=56.67,y=87.64},
+  {k="turnin",t="Talk to Emberstrife. Use the [Amulet of Draconic Subversion] to disguise yourself.",q=6585,n="The Test of Skulls, Axtroz",m=1445,x=56.67,y=87.64},
   {k="accept",t="Accept Ascension....",q=6601,n="Ascension...",m=1445,x=56.67,y=87.64},
   {k="turnin",t="Talk to Rexxar. Rexxar patrols North to South through Desolace. His patrol path is marked on the map. Follow the waypoint arrow to ensure you cover his entire patrol path. He despawns once he reaches The Twin Colossals in Feralas. After a 5 minute timer he respawns at the Stonetalon/Desolace border.",q=6601,n="Ascension...",m=1443,x=55.5,y=0.5},
   {k="accept",t="Accept Blood of the Black Dragon Champion.",q=6602,n="Blood of the Black Dragon Champion",m=1443,x=55.5,y=0.5},
@@ -97,7 +93,7 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g002-onyxia-attun
 }}
 
 G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g007-upper-blackrock-spire-key",title="60Prep - Upper Blackrock Spire Key",mapID=1415,minLevel=53,summary="TrepGuides: Upper Blackrock Spire Key",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Kill all types of mobs in Blackrock Spire until you loot an [Unadorned Seal of Ascension].",n="Collect items",m=1415,x=48.07,y=62.42},
+  {k="note",t="Kill all types of mobs in Blackrock Spire until you loot an [Unadorned Seal of Ascension].",n="Collect items",m=1415,x=48.07,y=62.42,f={it={12219,1},iq={4742}}},
   {k="accept",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4742,n="Seal of Ascension"},
   {k="complete",t="Kill Highlord Omokk. Loot him for Gemstone of Spirestone. Kill War Master Voone. Loot him for Gemstone of Smolderthorn. Kill Overlord Wyrmthalak. Loot him for Gemstone of Bloodaxe. The Gemstones have a ~30% drop chance. You will most likely have to complete multiple LBRS runs.",q=4742,n="Seal of Ascension"},
   {k="turnin",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4742,n="Seal of Ascension"},
@@ -109,7 +105,7 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g007-upper-bla
 }}
 
 G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g008-upper-blackrock-spire-key",title="60Prep - Upper Blackrock Spire Key",mapID=1415,minLevel=53,summary="TrepGuides: Upper Blackrock Spire Key",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Kill all types of mobs in Blackrock Spire until you loot an [Unadorned Seal of Ascension].",n="Collect items",m=1415,x=48.07,y=62.42},
+  {k="note",t="Kill all types of mobs in Blackrock Spire until you loot an [Unadorned Seal of Ascension].",n="Collect items",m=1415,x=48.07,y=62.42,f={it={12219,1},iq={4742}}},
   {k="accept",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4742,n="Seal of Ascension"},
   {k="complete",t="Kill Highlord Omokk. Loot him for Gemstone of Spirestone. Kill War Master Voone. Loot him for Gemstone of Smolderthorn. Kill Overlord Wyrmthalak. Loot him for Gemstone of Bloodaxe. The Gemstones have a ~30% drop chance. You will most likely have to complete multiple LBRS runs.",q=4742,n="Seal of Ascension"},
   {k="turnin",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4742,n="Seal of Ascension"},
@@ -223,9 +219,9 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g012-blackrock-de
 }}
 
 G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g013-dire-maul-key",title="60Prep - Dire Maul Key",mapID=1414,minLevel=53,summary="TrepGuides: Dire Maul Key",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Kill Pusillin once he becomes hostile. Loot him for the [Crescent Key].",n="Collect items",m=1414,x=43.84,y=67.41},
+  {k="note",t="Kill Pusillin once he becomes hostile. Loot him for the [Crescent Key].",n="Collect items",m=1414,x=43.84,y=67.41,f={it={18249,1}}},
 }}
 
 G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g014-dire-maul-key",title="60Prep - Dire Maul Key",mapID=1414,minLevel=53,summary="TrepGuides: Dire Maul Key",lr={55,60},pk="TrepGuides Level 60 Prep", steps = {
-  {k="note",t="Kill Pusillin once he becomes hostile. Loot him for the [Crescent Key].",n="Collect items",m=1414,x=43.84,y=67.41},
+  {k="note",t="Kill Pusillin once he becomes hostile. Loot him for the [Crescent Key].",n="Collect items",m=1414,x=43.84,y=67.41,f={it={18249,1}}},
 }}

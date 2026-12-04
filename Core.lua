@@ -111,6 +111,7 @@ local function printStatus()
     ns.say("Route: " .. ns.ROUTES[ns.routeMode()] .. (ns.needsReload() and " (reload to apply)" or "")
         .. " | Auto next guide: " .. (ns.autoNextOn() and "on" or "off"))
     if ns.autoQuestLine then ns.say(ns.autoQuestLine()) end
+    if ns.autoStepsOn then ns.say("Pass steps the game shows are done (items, spells, level, flights...): " .. (ns.autoStepsOn() and "on" or "off") .. " (/tgc steps)") end
     local api = LevelingCodexAPI
     ns.say("Leveling Codex guide pack API: " .. (api and ("found (v" .. tostring(api.GUIDE_PACK_API_VERSION) .. ")") or "NOT found - update Leveling Codex to 0.35.0+"))
     ns.say("Leveling Codex: Quest Guide loaded: " .. (loaded("LevelingCodex_QuestGuide") and "yes" or "NO - enable it in the AddOns list (it shows the Special guide list)"))
@@ -129,6 +130,7 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
     elseif msg == "debug" then
         if not ns.trace or #ns.trace == 0 then ns.say("Auto-next has nothing to report yet.") end
         for _, line in ipairs(ns.trace or {}) do ns.say(line) end
+        for _, line in ipairs(ns.stepTrace or {}) do ns.say(line) end
         if ns.lastBagError then ns.say("Last bag advice error: " .. ns.lastBagError) end
     elseif msg == "status" or msg == "about" or msg == "version" then
         printStatus()
@@ -136,6 +138,9 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
     elseif msg == "auto" or msg == "auto on" or msg == "auto off" then
         if msg == "auto" then ns.setAutoNext(not ns.autoNextOn()) else ns.setAutoNext(msg == "auto on") end
         ns.say("Start the next guide automatically: " .. (ns.autoNextOn() and "ON" or "OFF"))
+    elseif (msg == "steps" or msg == "steps on" or msg == "steps off") and ns.setAutoSteps then
+        if msg == "steps" then ns.setAutoSteps(not ns.autoStepsOn()) else ns.setAutoSteps(msg == "steps on") end
+        ns.say("Pass steps the game shows are done: " .. (ns.autoStepsOn() and "ON" or "OFF"))
     elseif msg:match("^route") then
         local r = msg:match("^route%s+(%S+)$")
         local mode = (r == "dungeon" or r == "dung") and "dung" or (r == "speed" or r == "speedrun") and "speed"
@@ -158,7 +163,7 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         else ns.say("Use /tgc dungeon <TAG> on|off. /tgc dungeons list shows the tags.") end
     else
         ns.say("/tgc (settings), /tgc dungeons, /tgc bags, /tgc status (version and about), /tgc route dungeon|speed" .. (ns.isMage() and "|aoe" or "")
-            .. ", /tgc auto, /tgc dungeon <TAG> on|off")
+            .. ", /tgc auto, /tgc steps, /tgc dungeon <TAG> on|off")
     end
 end
 

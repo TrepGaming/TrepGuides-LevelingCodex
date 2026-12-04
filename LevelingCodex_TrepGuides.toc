@@ -41,5 +41,6 @@ ItemData.lua
 Register.lua
 AutoNext.lua
 AutoQuest.lua
+AutoSteps.lua
 BagAdvisor.lua
 Settings.lua
