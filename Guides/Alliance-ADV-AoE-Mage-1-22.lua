@@ -155,7 +155,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g001-1-10-a
   {k="goto",t="Talk to Gryth.",n="Flight path",m=1455,x=55.5,y=47.7,f={fp=true}},
   {k="goto",t="Talk to Dink. Train your class spells (Frost Armor r2, Frost Nova, Polymorph, Conjure Water r1 & r2) Total Cost: 15s. Remember you may want money for Healing Potions (3s each), Bronze Tube (8s each), and level 5 food (20c per 5)",n="Travel",m=1455,x=27.17,y=8.58},
   {k="note",t="Talk to Firebrew.",n="Set Hearthstone",m=1455,x=18.14,y=51.45,f={bind=true}},
-  {k="note",t="Talk to Bailey. Deposit the following items into the bank:. [Bronze Tube]. [Osric's Crate].",m=1455,x=35.93,y=60.13},
+  {k="note",t="Talk to Bailey. Deposit the following items into the bank:. [Bronze Tube]. [Osric's Crate].",m=1455,x=35.93,y=60.13,bd={4371,16115}},
   {k="goto",t="Exit Ironforge.",n="Travel",m=1426,x=59.84,y=49.56},
 }}
 
@@ -537,7 +537,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g006-12-14-
   {k="goto",t="Enter the building. Talk to Charys. Buy [Lesser Mana Potions] and [Healing Potions] from her (if they're up) (Only if you can afford it)",n="Travel",m=1453,x=44.56,y=86.22},
   {k="goto",t="Enter the building. Talk to Adair. Buy non-intellect [Scrolls] from him (if they're up) (Only if you can afford it)",n="Travel",m=1453,x=51.84,y=75.09},
   {k="goto",t="Talk to Keldric through the wall. Buy [Lesser Healing Potions] from him (if they're up) (Only if you can afford it)",n="Travel",m=1453,x=62.59,y=74.93},
-  {k="note",t="Talk to Newton. Deposit the following items into the bank:. [Chunk of Boar Meat]. [Bronze Tube]. [Murloc Eyes]. [Jennea's Flask]. [Cask of Merlot]. [Scrolls]. [Small Egg].",m=1453,x=63.8,y=80.9},
+  {k="note",t="Talk to Newton. Deposit the following items into the bank:. [Chunk of Boar Meat]. [Bronze Tube]. [Murloc Eyes]. [Jennea's Flask]. [Cask of Merlot]. [Scrolls]. [Small Egg].",m=1453,x=63.8,y=80.9,bd={769,4371,730,7207,1941,1711,1478,1712,3012,1180,1181,3013,6889}},
   {k="note",t="===PAY ATTENTION===. Talk to Allison. Open the \"Set Hearthstone\" menu, then cast [Hearthstone].",n="Hearthstone",m=1453,x=60.38,y=75.29},
 }}
 
@@ -628,9 +628,9 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g007-14-16-
 }}
 
 G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g008-16-18-adv-westfall-mage-aoe",title="MageAoE - 16-18 - ADV Westfall Mage AoE",mapID=1453,minLevel=14,summary="TrepGuides: 16-18 ADV Westfall Mage AoE",w={Class="MAGE"},lr={16,18},mode="aoe",nx={"TrepGuides ADV Mage AoE (A)/g009-18-20-adv-darkshore-3-mage-aoe"},pk="TrepGuides ADV Mage AoE (A)", steps = {
-  {k="note",t="Talk to Newton. Deposit the following items into the bank:. [Light Feather]. [Letter to Delgren]. [Wool Cloth]. [Small Egg]."},
-  {k="note",t="Talk to Newton. Withdraw the following items from your bank:. [Murloc Eyes]. [Gnome] [Jennea's Flask]. [Human] [Osric's Crate].",m=1453,x=63.8,y=80.9,w={Race="Gnome"}},
-  {k="note",t="Talk to Newton. Withdraw the following items from your bank:. [Murloc Eyes]. [Gnome] [Jennea's Flask]. [Human] [Osric's Crate].",m=1453,x=63.8,y=80.9,w={Race="Human"}},
+  {k="note",t="Talk to Newton. Deposit the following items into the bank:. [Light Feather]. [Letter to Delgren]. [Wool Cloth]. [Small Egg].",bd={17056,5354,2592,6889}},
+  {k="note",t="Talk to Newton. Withdraw the following items from your bank:. [Murloc Eyes]. [Gnome] [Jennea's Flask]. [Human] [Osric's Crate].",m=1453,x=63.8,y=80.9,w={Race="Gnome"},bw={730,7207}},
+  {k="note",t="Talk to Newton. Withdraw the following items from your bank:. [Murloc Eyes]. [Gnome] [Jennea's Flask]. [Human] [Osric's Crate].",m=1453,x=63.8,y=80.9,w={Race="Human"},bw={730,16115}},
   {k="goto",t="Talk to Newton. [Murloc Eyes]. [Gnome] [Jennea's Flask]. [Human] [Osric's Crate].",n="Travel",m=1453,x=63.8,y=80.9,w={Not={Race="Gnome"},AllOf={{Not={Race="Human"}}}}},
   {k="goto",t="Talk to Jennea. Train your class spells (Flamestrike) Total Cost: 15s.",n="Travel",m=1453,x=49.55,y=85.87},
   {k="goto",t="Talk to Keldric through the wall. Buy [Lesser Healing Potions] from him (if they're up) (Only if you can afford it)",n="Travel",m=1453,x=62.59,y=74.93},
@@ -706,8 +706,8 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g008-16-18-
   {k="goto",t="Enter the building. Talk to Adair. Buy non-intellect [Scrolls] from him (if they're up) Along the way: Poor Old Blanchy, The Killing Fields.",n="Travel",m=1453,x=51.84,y=75.09},
   {k="complete",t="Go inside the building. Talk to Roberto. Buy a [Cask of Merlot] from him. Along the way: Poor Old Blanchy, The Killing Fields.",q=116,n="Dry Times",m=1453,x=59.95,y=77.02},
   {k="goto",t="Talk to Keldric through the wall. Buy [Lesser Healing Potions] from him (if they're up) Along the way: The Killing Fields.",n="Travel",m=1453,x=62.59,y=74.93},
-  {k="note",t="Talk to Newton. Withdraw the following items from your bank:. [Chunk of Boar Meat]. [Letter to Delgren]. [Small Egg].",m=1453,x=63.8,y=80.9},
-  {k="note",t="Talk to Newton. NOTE: You need 12 stacks of each cloth ([Wool Cloth], [Silk Cloth], [Mageweave Cloth], and [Runecloth]) to do the cloth turnins later. You'll get these naturally as you level. Deposit the following items into the bank:. [Bronze Tube]. [Scrolls]. [Light Feather]. [Wool Cloth]. [A Simple Compass]. [Cask of Merlot].",m=1453,x=63.8,y=80.9},
+  {k="note",t="Talk to Newton. Withdraw the following items from your bank:. [Chunk of Boar Meat]. [Letter to Delgren]. [Small Egg].",m=1453,x=63.8,y=80.9,bw={769,5354,6889}},
+  {k="note",t="Talk to Newton. NOTE: You need 12 stacks of each cloth ([Wool Cloth], [Silk Cloth], [Mageweave Cloth], and [Runecloth]) to do the cloth turnins later. You'll get these naturally as you level. Deposit the following items into the bank:. [Bronze Tube]. [Scrolls]. [Light Feather]. [Wool Cloth]. [A Simple Compass]. [Cask of Merlot].",m=1453,x=63.8,y=80.9,bd={2998,4371,1711,1478,1712,3012,1180,1181,3013,17056,2592,2998,1941}},
   {k="note",t="===PAY ATTENTION===. Talk to Allison. Open the \"Set Hearthstone\" menu, then cast [Hearthstone].",n="Hearthstone",m=1453,x=60.38,y=75.29},
 }}
 
@@ -807,8 +807,8 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g009-18-20-
 
 G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g010-20-22-adv-redridge-1-mage-aoe",title="MageAoE - 20-22 - ADV Redridge 1 Mage AoE",mapID=1453,minLevel=18,summary="TrepGuides: 20-22 ADV Redridge 1 Mage AoE",w={Class="MAGE"},lr={20,22},mode="aoe",nx={"TrepGuides ADV Mage AoE (A)/g011-22-26-adv-wetlands-1-mage-aoe"},pk="TrepGuides ADV Mage AoE (A)", steps = {
   {k="goto",t="Talk to Keldric through the wall. Vendor Trash. Buy [Lesser Healing Potions] from him (if they're up)",n="Travel",m=1453,x=62.59,y=74.93},
-  {k="note",t="Talk to Newton. Withdraw the following items from your bank:. [Bronze Tube]. [Scrolls]. [Cask of Merlot]. [A Simple Compass].",m=1453,x=63.8,y=80.9},
-  {k="note",t="Talk to Newton. NOTE: You need 12 stacks of each cloth ([Wool Cloth], [Silk Cloth], [Mageweave Cloth], and [Runecloth]) to do the cloth turnins later. You'll get these naturally as you level. Deposit the following items into the bank:. [Light Feather]. [Wool Cloth]. [Lean Wolf Flank]. [Mysterious Fossil].",m=1453,x=63.8,y=80.9},
+  {k="note",t="Talk to Newton. Withdraw the following items from your bank:. [Bronze Tube]. [Scrolls]. [Cask of Merlot]. [A Simple Compass].",m=1453,x=63.8,y=80.9,bw={4371,1941,1711,1478,1712,3012,1180,1181,3013,2998}},
+  {k="note",t="Talk to Newton. NOTE: You need 12 stacks of each cloth ([Wool Cloth], [Silk Cloth], [Mageweave Cloth], and [Runecloth]) to do the cloth turnins later. You'll get these naturally as you level. Deposit the following items into the bank:. [Light Feather]. [Wool Cloth]. [Lean Wolf Flank]. [Mysterious Fossil].",m=1453,x=63.8,y=80.9,bd={17056,2592,1015,4654}},
   {k="goto",t="Go inside the building. Talk to Roberto. Buy a [Cask of Merlot] from him.",n="Dry Times",m=1453,x=59.95,y=77.02},
   {k="note",t="Talk to Larimaine. Total Cost: 20s.",n="Train spells",m=1453,x=50.39,y=86},
   {k="goto",t="Talk to Jennea. Train your class spells (Blink, Evocation, Frost Armor r3, Mana Shield, Conjure Water r3) Do NOT train Blizzard yet. Total Cost: 1g.",n="Travel",m=1453,x=49.55,y=85.87},
@@ -912,8 +912,8 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g010-20-22-
   {k="goto",t="Talk to Billibub. Buy a [Bronze Tube] from him if its up. (Depends on the items in your bags; skip if you already finished look to the stars)",n="Travel",m=1453,x=62.43,y=29.9,f={u=174}},
   {k="note",t="Take the Deeprun Tram to Ironforge.",n="Travel"},
   {k="goto",t="Talk to Cogspinner. Buy a [Bronze Tube] from him if its up. (Depends on the items in your bags; skip if you already finished look to the stars)",n="Travel",m=1455,x=67.83,y=42.47,f={u=174}},
-  {k="note",t="Talk to Bailey. NOTE: You need 12 stacks of each cloth ([Wool Cloth], [Silk Cloth], [Mageweave Cloth], and [Runecloth]) to do the cloth turnins later. You'll get these naturally as you level. Deposit the following items into the bank:. [Light Feather]. [Wool Cloth]. [Lean Wolf Flank]. [Glyph of Azora]. [Stormwind Seasoning Herbs]. [Supplies for Sven]. [Crate of Horseshoes].",m=1455,x=35.93,y=60.13},
-  {k="note",t="Withdraw the following items from your bank:. [Mysterious Fossil].",m=1455,x=35.93,y=60.13},
+  {k="note",t="Talk to Bailey. NOTE: You need 12 stacks of each cloth ([Wool Cloth], [Silk Cloth], [Mageweave Cloth], and [Runecloth]) to do the cloth turnins later. You'll get these naturally as you level. Deposit the following items into the bank:. [Light Feather]. [Wool Cloth]. [Lean Wolf Flank]. [Glyph of Azora]. [Stormwind Seasoning Herbs]. [Supplies for Sven]. [Crate of Horseshoes].",m=1455,x=35.93,y=60.13,bd={17056,2592,1015,1083,2665,1922,1284}},
+  {k="note",t="Withdraw the following items from your bank:. [Mysterious Fossil].",m=1455,x=35.93,y=60.13,bw={4654}},
   {k="note",t="Talk to Milstaff.",n="Train spells",m=1455,x=25.5,y=7.04},
   {k="note",t="Talk to Dink.",n="Train spells",m=1455,x=27.18,y=8.6},
   {k="note",t="Travel to Wetlands.",n="Travel"},

@@ -148,7 +148,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g005-5-
   {k="turnin",t="Talk to Gremlock Pilsnor. (Only if you have camping 101: cooking)",q=96629,n="Camping 101: Cooking",m=1426,x=47.67,y=52.31,f={o=96629}},
   {k="goto",t="Talk to Hogral Bakkan inside in the backroom. Train your class spells.",n="Travel",m=1426,x=47.56,y=52.61,w={Class="ROGUE"}},
   {k="note",t="Talk to Kreg Bilmn. Buy the [Balanced Throwing Daggers]. (Only if it is an upgrade)",n="Vendor",m=1426,x=47.19,y=52.4,w={Class="ROGUE"}},
-  {k="note",t="Delete the [Small Throwing Knives] from your bags, as they're no longer needed.",n="Destroy items",w={Class="ROGUE"}},
+  {k="note",t="Delete the [Small Throwing Knives] from your bags, as they're no longer needed.",n="Destroy items",w={Class="ROGUE"},bx={2947}},
   {k="goto",t="Talk to Granis Swiftaxe inside. Train your class spells.",n="Travel",m=1426,x=47.36,y=52.65,w={Class="WARRIOR"}},
   {k="note",t="Equip the [Balanced Throwing Daggers]. Talk to Innkeeper Belm inside. [Priest/Mage/Warlock] Buy as much [Ice Cold Milk] as you can afford.",tl={{t="Equip the [Balanced Throwing Daggers]."},{t="Talk to Innkeeper Belm inside."},{c={"MAGE","PRIEST","WARLOCK"},t="Buy as much [Ice Cold Milk] as you can afford."}},n="Set Hearthstone",m=1426,x=47.38,y=52.52,f={bind=true}},
   {k="accept",t="Talk to Tharek Blackstone.",q=400,n="Tools for Steelgrill",m=1426,x=46.02,y=51.68},

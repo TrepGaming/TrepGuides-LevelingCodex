@@ -150,7 +150,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g007-6-11-elwyn
   {k="turnin",t="Talk to Tomas. (Only if you have camping 101: cooking)",q=96626,n="Camping 101: Cooking",m=1429,x=44.4,y=66,f={o=96626}},
   {k="note",t="Grind to 6. Grind until level 6.",n="Level up"},
   {k="note",t="Talk to Brog Hamfist. Buy the [Balanced Throwing Daggers] from him if you can afford it. (Only if it is an upgrade)",n="Vendor",m=1429,x=43.96,y=65.92,w={Class="ROGUE"}},
-  {k="note",t="Delete the [Small Throwing Knife] from your bags, as it is no longer needed. (Depends on the items in your bags)",n="Destroy items",w={Class="ROGUE"}},
+  {k="note",t="Delete the [Small Throwing Knife] from your bags, as it is no longer needed. (Depends on the items in your bags)",n="Destroy items",w={Class="ROGUE"},bx={2947}},
   {k="goto",t="Talk to Maximillian Crowe downstairs. Train your class spells.",n="Travel",m=1429,x=44.39,y=66.24,w={Class="WARLOCK"}},
   {k="goto",t="Talk to Cylina Darkheart. Buy the [Grimoire of Blood Pact (Rank 1)] from her if you can afford it. If not you can buy it later. (Only if you can afford it; depends on the items in your bags; skip if you already know it)",n="Travel",m=1429,x=44.4,y=65.99,w={Class="WARLOCK"}},
   {k="goto",t="Talk to Zaldimar Wefhellt. Train your class spells.",n="Travel",m=1429,x=43.25,y=66.19,w={Class="MAGE"}},

@@ -51,7 +51,23 @@ end
 -- the route: which quests your registered TrepGuides guides use, and where -----------------------------
 -- Register.lua calls this for every step it registers (this character, your route, your dungeons).
 local routeQuest = {}   -- questID -> { title = guide title, min = level, max = level, name = quest name }
+local routeBank = {}    -- itemID -> { { kind = "deposit"|"withdraw"|"destroy", min, max, title, n }, ... }
+local stepCount = 0
 function ns.noteRouteStep(g, e)
+    stepCount = stepCount + 1
+    -- the route's own bank and destroy steps (Guides/*.lua: bd = deposit, bw = withdraw, bx = destroy)
+    -- (also read from the step's check table, f.bd / f.bw / f.dx, where a self-checking step keeps them)
+    for field, kind in pairs({ bd = "deposit", bw = "withdraw", bx = "destroy" }) do
+        local items = e[field] or (type(e.f) == "table" and e.f[field == "bx" and "dx" or field])
+        if type(items) == "table" then
+            for _, item in ipairs(items) do
+                local list = routeBank[item] or {}
+                routeBank[item] = list
+                list[#list + 1] = { kind = kind, min = (g.lr and g.lr[1]) or g.minLevel or 1,
+                                    max = (g.lr and g.lr[2]) or g.minLevel or 1, title = g.title, n = stepCount }
+            end
+        end
+    end
     local q = e.q
     if not q then return end
     local lo = (g.lr and g.lr[1]) or g.minLevel or 1
@@ -63,6 +79,27 @@ function ns.noteRouteStep(g, e)
     end
 end
 ns.routeQuest = routeQuest
+ns.routeBank = routeBank
+
+-- What the route's bank steps say about an item at your level: "bank" (the route takes it out of the
+-- bank in a guide above your level), "destroy" (a guide at or below your level says to destroy it and
+-- nothing later takes it out), or nil. Returns the verdict and the event it rests on.
+function ns.routePlan(id, lvl)
+    local list = routeBank[id]
+    if not list then return nil end
+    local nextUp, lastDestroy, laterWithdraw
+    for _, ev in ipairs(list) do
+        if ev.min > lvl then
+            if not nextUp or ev.min < nextUp.min or (ev.min == nextUp.min and ev.n < nextUp.n) then nextUp = ev end
+            if ev.kind == "withdraw" then laterWithdraw = true end
+        elseif ev.kind == "destroy" and (not lastDestroy or ev.min > lastDestroy.min) then
+            lastDestroy = ev
+        end
+    end
+    if nextUp and nextUp.kind == "withdraw" then return "bank", nextUp end
+    if lastDestroy and not laterWithdraw then return "destroy", lastDestroy end
+    return nil
+end
 
 -- game state, cached until it changes ----------------------------------------------------------------
 local logCache, hasEnchantingCache
@@ -543,6 +580,19 @@ function ns.adviceLines(id, soulbound)
     local lines = {}
     local function add(s) lines[#lines + 1] = s end
     local dungeon = DUNGEON_ITEMS[id]
+    local plan, ev = ns.routePlan(id, playerLevel())
+
+    -- the route banks it now and takes it out later: follow the route, even while its quest is in your log
+    if plan == "bank" then
+        add(HEAD .. verdict("bank"))
+        note(add, "Your route takes it out of the bank at level " .. ev.min .. " (" .. ev.title .. ").")
+        if #qa.needs > 0 then
+            local more = {}
+            for i = 1, math.min(#qa.needs, 3) do more[#more + 1] = questLabel(qa.needs[i]) end
+            note(add, "For: " .. table.concat(more, ", "))
+        end
+        return lines
+    end
 
     if #qa.needs > 0 then
         local first = qa.needs[1]
@@ -589,7 +639,9 @@ function ns.adviceLines(id, soulbound)
 
     local v = ns.valueAdvice(id, info, soulbound)
     add(HEAD .. verdict(v.best))
-    if #qa.done > 0 then
+    if plan == "destroy" then
+        note(add, "Your route says to get rid of it (" .. ev.title .. ").")
+    elseif #qa.done > 0 then
         note(add, "Its quest is done (" .. questName(qa.done[1]) .. ").")
     elseif info.classID == QUEST_CLASS or info.bind == BIND_QUEST then
         note(add, (#qa.other > 0) and ("For " .. questName(qa.other[1]) .. ", which isn't on your route.")
