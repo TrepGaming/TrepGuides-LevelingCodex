@@ -124,6 +124,8 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if ns.openSettings then ns.openSettings("General") end
     elseif msg == "dungeons" then
         if ns.openSettings then ns.openSettings("Dungeons") end
+    elseif msg == "bags" then
+        if ns.openSettings then ns.openSettings("Bags") end
     elseif msg == "debug" then
         if not ns.trace or #ns.trace == 0 then ns.say("Auto-next has nothing to report yet.") end
         for _, line in ipairs(ns.trace or {}) do ns.say(line) end
@@ -154,7 +156,7 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if d then ns.say(d.name .. " " .. state:upper() .. "." .. (ns.needsReload() and " Type /reload to apply." or ""))
         else ns.say("Use /tgc dungeon <TAG> on|off. /tgc dungeons list shows the tags.") end
     else
-        ns.say("/tgc (settings), /tgc dungeons, /tgc status (version and about), /tgc route dungeon|speed" .. (ns.isMage() and "|aoe" or "")
+        ns.say("/tgc (settings), /tgc dungeons, /tgc bags, /tgc status (version and about), /tgc route dungeon|speed" .. (ns.isMage() and "|aoe" or "")
             .. ", /tgc auto, /tgc dungeon <TAG> on|off")
     end
 end

@@ -115,6 +115,7 @@ local function register()
             local steps, gates = {}, {}
             for _, e in ipairs(g.steps) do
                 if applies(e.w) and dungeonsAllow(e.d) then
+                    if ns.noteRouteStep then ns.noteRouteStep(g, e) end   -- BagAdvisor.lua: quests on your route
                     steps[#steps + 1] = toStep(e)
                     gates[#steps] = e.f
                 end

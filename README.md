@@ -24,9 +24,18 @@ Older versions are under [Releases](https://github.com/TrepGaming/TrepGuides-Lev
 **Dungeons**
 - Tick the dungeons the Dungeon Leveling route should include: their quests and the run itself. If you untick a dungeon, its steps are removed, and the route's replacement steps for skipping it are used instead.
 
+**Bags**
+- **Item tooltips.** Hover an item in your bags (any bag addon) to see what to do with it:
+  - **Keep**: a quest in your log needs it, or a quest still ahead on your route does. When you have more than the quests need, it says how many are extra.
+  - **Bank it**: the quest that needs it is more than 3 levels ahead on your route.
+  - **Quest done**: the quest it was for is turned in, so you can sell or destroy it. Quest items that no quest in your log or on your route uses say so too.
+  - Otherwise the **best payout**: vendor, auction house, or disenchanting, with all three values. Auction and disenchant values are after the auction house cut: 5% at your faction's house, 15% at the neutral Blackwater house (choose which one you sell at).
+- **Prices** come from **Auctionator** (its scan data) or **TradeSkillMaster**, whichever you have; you can pick one. Without either, only vendor prices are shown. Disenchanting is only suggested if this character has Enchanting, unless you tick the option for an alt or friend who disenchants for you.
+- **Only for items you carry or have in the bank** (on by default): turn it off to see the advice on loot, vendor and link tooltips too.
+
 Route and dungeon changes only apply when Codex reads the guides, which happens when the game loads. When you change one, the **Save** button becomes **Reload**.
 
-Other commands: `/tgc debug`, `/tgc dungeons` (opens the Dungeons tab), `/tgc status`, `/tgc route dungeon|speed|aoe`, `/tgc auto`, `/tgc dungeons list`, `/tgc dungeon <TAG> on|off`.
+Other commands: `/tgc debug`, `/tgc dungeons` (opens the Dungeons tab), `/tgc bags` (opens the Bags tab), `/tgc status`, `/tgc route dungeon|speed|aoe`, `/tgc auto`, `/tgc dungeons list`, `/tgc dungeon <TAG> on|off`.
 
 ## Guide names
 

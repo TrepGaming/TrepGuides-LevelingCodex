@@ -1,4 +1,4 @@
--- /tgc: TrepGuides settings panel (General, Dungeons and About tabs), drawn in Leveling Codex's current
+-- /tgc: TrepGuides settings panel (General, Dungeons, Bags and About tabs), drawn in Leveling Codex's current
 -- theme: its Forever or Codex colours, or the external skin (Ellesmere UI) when Codex uses that.
 -- It repaints itself when Codex's theme changes. Route and dungeon choices take effect when Codex
 -- reads the guides, so the Save button turns into Reload while such a change is pending.
@@ -138,6 +138,14 @@ local function refresh()
             .. "   -   Next guide automatically: " .. (ns.autoNextOn() and "on" or "off") }
     for _, m in ipairs(ns.problems or {}) do lines[#lines + 1] = "|cffff7f00" .. m .. "|r" end
     panel.aboutStatus:SetText(table.concat(lines, "\n"))
+    panel.bagOn:SetChecked(ns.bagAdviceOn and ns.bagAdviceOn())
+    panel.bagOwned:SetChecked(ns.bagOwnedOnly and ns.bagOwnedOnly())
+    panel.bagDE:SetChecked(ns.deWithoutSkill and ns.deWithoutSkill())
+    for k, b in pairs(panel.houseButtons) do b:SetActive(ns.ahHouse and k == ns.ahHouse()) end
+    for k, b in pairs(panel.sourceButtons) do b:SetActive(ns.priceSourcePref and k == ns.priceSourcePref()) end
+    local src = ns.priceSourceName and ns.priceSourceName()
+    panel.bagSource:SetText(src and ("Auction prices from: " .. src .. ". Scan the auction house now and then to keep them fresh.")
+        or "|cffff7f00No auction price addon found.|r Install Auctionator (or TradeSkillMaster) and scan the auction house; until then only vendor prices are shown.")
     for name, b in pairs(panel.tabs) do b:SetActive(name == activeTab) end
     for name, page in pairs(panel.pages) do page:SetShown(name == activeTab) end
 end
@@ -194,11 +202,11 @@ local function build()
     -- tabs
     f.tabs, f.pages = {}, {}
     local x = 18
-    for _, name in ipairs({ "General", "Dungeons", "About" }) do
-        local b = button(f, name, 100, function() activeTab = name; refresh() end)
+    for _, name in ipairs({ "General", "Dungeons", "Bags", "About" }) do
+        local b = button(f, name, 98, function() activeTab = name; refresh() end)
         b:SetPoint("TOPLEFT", x, -46)
         f.tabs[name] = b
-        x = x + 106
+        x = x + 104
         local page = CreateFrame("Frame", nil, f)
         page:SetPoint("TOPLEFT", 18, -82)
         page:SetPoint("BOTTOMRIGHT", -18, 56)
@@ -275,6 +283,46 @@ local function build()
     local none = button(d, "None", 70, function() for _, x in ipairs(list) do ns.setDungeon(x.tag, false) end refresh() end)
     none:SetPoint("LEFT", all, "RIGHT", 6, 0)
 
+    -- Bags
+    local bg = f.pages.Bags
+    heading(bg, "ITEM TOOLTIPS", 0, 0)
+    f.bagOn = option(bg, "Show what to do with an item", "Keep or bank it for a quest on your route, or the best payout: vendor, auction house or disenchant.",
+        false, function() ns.setBagAdvice(not ns.bagAdviceOn()); refresh() end)
+    f.bagOn:SetPoint("TOPLEFT", 4, -24)
+    f.bagOwned = option(bg, "Only for items you carry or have in the bank", "Off: also on loot, vendor and link tooltips.",
+        false, function() ns.setBagOwnedOnly(not ns.bagOwnedOnly()); refresh() end)
+    f.bagOwned:SetPoint("TOPLEFT", 4, -66)
+    heading(bg, "AUCTION HOUSE", 0, -112)
+    local house = text(bg, "GameFontHighlight", "light")
+    house:SetPoint("TOPLEFT", 4, -136); house:SetText("You sell at:")
+    f.houseButtons = {}
+    local hx2 = 0
+    for _, h in ipairs({ { "faction", "Faction (5%)" }, { "neutral", "Blackwater (15%)" } }) do
+        local b = button(bg, h[2], 130, function() ns.setAhHouse(h[1]); refresh() end)
+        b:SetPoint("LEFT", house, "RIGHT", 10 + hx2, 0)
+        hx2 = hx2 + 136
+        f.houseButtons[h[1]] = b
+    end
+    local srcl = text(bg, "GameFontHighlight", "light")
+    srcl:SetPoint("TOPLEFT", 4, -170); srcl:SetText("Prices from:")
+    f.sourceButtons = {}
+    hx2 = 0
+    for _, p in ipairs({ { "auto", "Auto" }, { "auctionator", "Auctionator" }, { "tsm", "TSM" } }) do
+        local b = button(bg, p[2], 86, function() ns.setPriceSourcePref(p[1]); refresh() end)
+        b:SetPoint("LEFT", srcl, "RIGHT", 10 + hx2, 0)
+        hx2 = hx2 + 92
+        f.sourceButtons[p[1]] = b
+    end
+    f.bagSource = text(bg, "GameFontHighlightSmall", "dim")
+    f.bagSource:SetPoint("TOPLEFT", 4, -196); f.bagSource:SetWidth(W - 50); f.bagSource:SetJustifyH("LEFT")
+    f.bagDE = option(bg, "Suggest disenchanting even without Enchanting", "For when an alt or a friend disenchants for you. Off: only when this character has Enchanting.",
+        false, function() ns.setDeWithoutSkill(not ns.deWithoutSkill()); refresh() end)
+    f.bagDE:SetPoint("TOPLEFT", 4, -232)
+    local bnote = text(bg, "GameFontHighlightSmall", "dim")
+    bnote:SetPoint("TOPLEFT", 4, -276); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
+    bnote:SetText("Auction and disenchant values are after the auction house cut. Quest items are checked against your quest log "
+        .. "and the guides on your route; an item for a quest more than 3 levels away is marked Bank it.")
+
     -- About
     local a = f.pages.About
     heading(a, "VERSION", 0, 0)
@@ -305,7 +353,7 @@ local function build()
     local credit = text(a, "GameFontHighlightSmall", "dim")
     credit:SetPoint("TOPLEFT", 4, -242); credit:SetWidth(W - 50); credit:SetJustifyH("LEFT")
     credit:SetText("Free to use and share under CC BY-NC-SA 4.0. Credits are in the NOTICE file. "
-        .. "Not affiliated with Leveling Codex. Commands: /tgc, /tgc dungeons, /tgc status, /tgc debug.")
+        .. "Not affiliated with Leveling Codex. Commands: /tgc, /tgc dungeons, /tgc bags, /tgc status, /tgc debug.")
 
     -- footer: status and Save / Reload
     f.status = text(f, "GameFontHighlightSmall", "gold")
