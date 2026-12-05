@@ -1,4 +1,1 @@
-- Bag advice: a quest item no longer says DESTROY when a quest in your log hands it to you or uses it without listing it as an objective (Linken's Training Sword with It's a Secret to Everybody). This reads QuestieDB.
-- Bag advice: an item your route banks later now says KEEP until that bank stop, instead of DESTROY (Linken's Training Sword below level 49).
-- The Monogrammed Sash: the accept step now says to kill the elite Mok'rash and loot the sash from him first.
-- Facing Negolash: the steps now say you need 5 Junglevine Wine as well as the 10 wings.
+- Auto-accept and auto turn-in now carry on through every quest the guide wants at one NPC or wanted board. Before, it turned in or accepted the first and stopped, because the NPC's list came back before the guide had moved to the next step.

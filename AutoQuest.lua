@@ -55,34 +55,74 @@ local function pickFromList(event, s, accept)
         for _, q in ipairs(type(list) == "table" and list or {}) do
             if type(q) == "table" and (q.questID == s.quest or sameTitle(q.title, s.name)) then
                 try(accept and G.SelectAvailableQuest or G.SelectActiveQuest, q.questID)
-                return
+                return true
             end
         end
-        return
+        return false
     end
     for i = 1, tonumber(try(accept and GetNumAvailableQuests or GetNumActiveQuests)) or 0 do
         local id
         if accept then id = select(5, try(GetAvailableQuestInfo, i)) else id = try(GetActiveQuestID, i) end
         if id == s.quest or sameTitle(try(accept and GetAvailableTitle or GetActiveTitle, i), s.name) then
             try(accept and SelectAvailableQuest or SelectActiveQuest, i)
-            return
+            return true
         end
     end
+    return false
+end
+
+-- The NPC's quest list (gossip or greeting), if it is still open.
+local function listOpen()
+    local g = _G.GossipFrame
+    if g and try(g.IsShown, g) then return "GOSSIP_SHOW" end
+    local q = _G.QuestFrameGreetingPanel
+    if q and try(q.IsShown, q) then return "QUEST_GREETING" end
+end
+
+-- Work the step through the NPC's list. Returns true when it picked a quest or has nothing to do.
+local function workList(event)
+    local s = ourStep()
+    if not s or try(InCombatLockdown) ~= false or heldBack() then return true end
+    local autoAccept, autoTurnin = settings()
+    local accept = s.type == "accept" and autoAccept
+    local turnin = s.type == "turnin" and autoTurnin
+    if not accept and not turnin then return true end
+    return pickFromList(event, s, accept)
+end
+
+-- After a turn-in or accept the NPC's list comes back before the guide has moved on to the next step,
+-- so the step's quest isn't in it yet. Look again for a moment while the list stays open (several
+-- quests at one NPC or wanted board then go one after another).
+local retryGen = 0
+local function retryList()
+    retryGen = retryGen + 1
+    local gen, tries = retryGen, 0
+    local T = C_Timer
+    if type(T) ~= "table" or type(T.After) ~= "function" then return end
+    local function again()
+        if gen ~= retryGen then return end
+        tries = tries + 1
+        local event = listOpen()
+        if not event or workList(event) or tries >= 12 then return end
+        T.After(0.25, again)
+    end
+    T.After(0.25, again)
 end
 
 local function onEvent(_, event)
     if event == "TAXIMAP_OPENED" then return takeFlight() end
+    if event == "QUEST_ACCEPTED" or event == "QUEST_TURNED_IN" then return retryList() end
     if event == "GOSSIP_SHOW" then travelGossip() end
+    if event == "GOSSIP_SHOW" or event == "QUEST_GREETING" then
+        if not workList(event) then retryList() end
+        return
+    end
     local s = ourStep()
     if not s or try(InCombatLockdown) ~= false or heldBack() then return end
     local autoAccept, autoTurnin = settings()
     local accept = s.type == "accept" and autoAccept
     local turnin = s.type == "turnin" and autoTurnin
     if not accept and not turnin then return end
-    if event == "GOSSIP_SHOW" or event == "QUEST_GREETING" then
-        pickFromList(event, s, accept)
-        return
-    end
     if try(GetQuestID) ~= s.quest then return end
     if event == "QUEST_DETAIL" and accept then
         try(AcceptQuest)
@@ -187,7 +227,8 @@ function takeFlight()
 end
 
 local frame = CreateFrame("Frame")
-for _, e in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "TAXIMAP_OPENED" }) do
+for _, e in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "TAXIMAP_OPENED",
+                        "QUEST_ACCEPTED", "QUEST_TURNED_IN" }) do
     pcall(frame.RegisterEvent, frame, e)
 end
 frame:SetScript("OnEvent", onEvent)
