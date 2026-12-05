@@ -1,5 +1,6 @@
 local addonName, ns = ...
-local MAX_STEPS, MAX_GUIDES = 250, 50
+-- Guide Pack API 2 limits (Leveling Codex 0.37.0+): 200 guides per pack, 1,000 steps per guide.
+local MAX_STEPS, MAX_GUIDES = 1000, 200
 
 local function problem(msg)
     ns.problems[#ns.problems + 1] = msg
@@ -7,10 +8,24 @@ local function problem(msg)
 end
 
 local api = LevelingCodexAPI
-if not api or (api.GUIDE_PACK_API_VERSION or 0) < 1 then
-    ns.status = "NOT registered: Leveling Codex guide pack API not found."
-    problem("Leveling Codex guide pack API not found (needs Leveling Codex 0.35.0+ with Core enabled).")
+if not api or (api.GUIDE_PACK_API_VERSION or 0) < 2 then
+    ns.status = "NOT registered: this Leveling Codex is too old (TrepGuides needs Leveling Codex 0.37.0 or newer)."
+    problem(api and "Leveling Codex is too old for TrepGuides: update Leveling Codex to 0.37.0 or newer."
+        or "Leveling Codex guide pack API not found (needs Leveling Codex 0.37.0+ with Core enabled).")
     return
+end
+
+local function packKey(title)
+    return (title:lower():gsub("[^%w]+", "-"):gsub("^%-+", ""):gsub("%-+$", ""))
+end
+
+-- Leveling Codex 0.37-0.38 refuses a next guide in another pack ("OtherPack:guide-id"): its check keeps
+-- only the first part of the name. Ask it once whether it takes one now; until it does, the links between
+-- our packs (a route's end -> the level 60 prep guides, Mage AoE hand-offs) are added after registering.
+local function crossPackNextWorks()
+    local ok, accepted = pcall(api.ValidateGuidePack, "tgprobe", { apiVersion = 2, title = "probe", guides = {
+        { id = "a", title = "a", mapID = 1, minLevel = 1, next = "tgother:b", steps = { { kind = "note", text = "x" } } } } })
+    return ok and accepted == true
 end
 
 local function register()
@@ -27,6 +42,7 @@ local function register()
     local route = ns.routeMode()
     local chosen = ns.charDB().dungeons
     ns.loaded.route = route
+    ns.loaded.autoNext = ns.autoNextOn()
     ns.loaded.dungeons = {}
     for k, v in pairs(chosen) do ns.loaded.dungeons[k] = v end
 
@@ -80,13 +96,16 @@ local function register()
         if not aoeStart then route = "speed"; ns.loaded.route = "aoe" end
     end
     local function onRoute(g)
-        if not g.mode then return true end          -- All Guides, Dungeon Quests, Riverglades
+        if not g.mode then return true end          -- Dungeon Quests, Riverglades, 60Prep
         if g.mode == route then return true end
         -- Mage AoE: keep the SpeedRun guides that start before this character's AoE guides begin
         if route == "aoe" and g.mode == "speed" and g.lr and aoeStart and g.lr[1] < aoeStart then return true end
         return false
     end
 
+    -- One step of a guide file -> a Guide Pack API 2 step. Codex completes accept/complete/turnin,
+    -- fly, getfp, sethearth, grind and abandon steps itself; notes it can't check are kept for
+    -- AutoSteps.lua (their checks stay in the guide file's f table).
     local function toStep(e)
         local text = e.t
         if e.tl then -- lines for one class only ('[Mage] ...'): keep the shared ones and yours
@@ -102,32 +121,46 @@ local function register()
         if e.q then s.questID, s.title = e.q, e.n
         elseif e.n then s.title = e.n end
         if e.m then s.mapID, s.x, s.y = e.m, e.x, e.y end
+        if e.k == "fly" or e.k == "getfp" then
+            s.flight = e.fl
+            if not (s.flight and s.mapID) then s.kind = "note"; s.flight = nil end   -- (never in the shipped guides)
+        elseif e.k == "sethearth" or e.k == "hearth" then
+            s.bind = e.b
+            if not s.bind then s.kind = "note" end
+        elseif e.k == "grind" then
+            s.level = e.lv
+            if not s.level then s.kind = "note" end
+        elseif e.k == "abandon" then
+            s.questID, s.title = e.aq, e.n or ("Quest " .. tostring(e.aq))
+            if not e.aq then s.kind = "note" end
+        end
+        local f = e.f
+        if type(f) == "table" then   -- quest and level conditions: show only while on / once done / not once done / below
+            s.ifOnQuest, s.ifDone, s.unlessDone, s.maxLevel = f.o, f.d, f.u, f.x
+        end
         return s
-    end
-
-    local function packKey(title)
-        return (title:lower():gsub("[^%w]+", "-"):gsub("^%-+", ""):gsub("%-+$", ""))
     end
 
     local order, byPack, packTitle = {}, {}, {}
     for _, g in ipairs(ns.G) do
         if forMe(g) and onRoute(g) then
-            local steps, gates = {}, {}
+            local steps, checks = {}, {}
             for _, e in ipairs(g.steps) do
                 if applies(e.w) and dungeonsAllow(e.d) then
                     if ns.noteRouteStep then ns.noteRouteStep(g, e) end   -- BagAdvisor.lua: quests on your route
                     steps[#steps + 1] = toStep(e)
-                    gates[#steps] = e.f
+                    if type(e.f) == "table" and ns.isCheck and ns.isCheck(e.f) then checks[#steps] = e.f end
                 end
             end
             if #steps > 0 then
                 local pk = g.pk or g.pack
                 local parts = math.ceil(#steps / MAX_STEPS)
+                local top = g.lr and g.lr[2] or nil
                 for p = 1, parts do
-                    local chunk, chunkGates = {}, {}
+                    local chunk, chunkChecks = {}, {}
                     for i = (p - 1) * MAX_STEPS + 1, math.min(p * MAX_STEPS, #steps) do
                         chunk[#chunk + 1] = steps[i]
-                        chunkGates[#chunk] = gates[i]
+                        chunkChecks[#chunk] = checks[i]
                     end
                     local guide = {
                         id = parts > 1 and (g.id:sub(1, 58) .. "-p" .. p) or g.id,
@@ -135,9 +168,13 @@ local function register()
                         mapID = g.mapID, minLevel = g.minLevel, faction = g.faction,
                         summary = g.summary, steps = chunk,
                     }
+                    -- the guide's real top level: Codex shows Outleveled past it
+                    if top and top >= (g.minLevel or 1) then guide.maxLevel = math.min(60, top) end
+                    -- level 60 prep guides also show in Codex's Max Level Prep
+                    if g.title:match("^60Prep %- ") then guide.prep = true end
                     guide._ref, guide._nx, guide._nxm, guide._mode, guide._lr = pk .. "/" .. g.id, g.nx, g.nxm, g.mode, g.lr
                     guide._adv = pk:find("ADV") ~= nil
-                    guide._gates = chunkGates
+                    guide._checks = chunkChecks
                     if not byPack[pk] then byPack[pk] = {}; order[#order + 1] = pk; packTitle[pk] = g.pack end
                     table.insert(byPack[pk], guide)
                 end
@@ -145,14 +182,126 @@ local function register()
         end
     end
 
-    local registered, failed = 0, 0
-    local tuneLater = {}
-    ns.travelOf = setmetatable({}, { __mode = "k" })
-    ns.checkOf = setmetatable({}, { __mode = "k" })   -- AutoSteps.lua: what shows a note is done
-    local chains, packOrder = {}, {}
+    -- Pack ids and Codex's section ids, worked out before registering so each guide can name its next.
+    local chains, refOrder, guideOf, sidOf = {}, {}, {}, {}
     for _, pk in ipairs(order) do
         local list = byPack[pk]
         table.sort(list, function(a, b) return a.id < b.id end)
+        local chunks = math.ceil(#list / MAX_GUIDES)
+        for c = 1, chunks do
+            -- the pack id comes from the internal key, so Codex keeps your place across renames
+            local id = ("tg-" .. packKey(pk)):sub(1, 60) .. "-" .. c
+            for i = (c - 1) * MAX_GUIDES + 1, math.min(c * MAX_GUIDES, #list) do
+                local guide = list[i]
+                guide._pack, guide._chunk = id, c
+                local sid = "pack:" .. id:lower() .. ":" .. guide.id:lower()
+                sidOf[guide], guideOf[sid] = sid, guide
+                if not chains[guide._ref] then
+                    chains[guide._ref] = { nx = guide._nx, nxm = guide._nxm }
+                    refOrder[#refOrder + 1] = guide._ref
+                end
+                table.insert(chains[guide._ref], sid)
+            end
+        end
+    end
+
+    -- Next guide for every guide: the next part of the same guide, then the guide's own next guide
+    -- (when it is on your route). Codex starts it when the guide ends (finished, or Next past its end),
+    -- passes over one with nothing left to do, and waits for a guide's level.
+    local nextOf = {}
+    local function first(list)
+        for _, nref in ipairs(list or {}) do
+            if chains[nref] then return chains[nref][1] end
+        end
+    end
+    for _, ref in ipairs(refOrder) do
+        local parts = chains[ref]
+        for p = 1, #parts - 1 do nextOf[parts[p]] = parts[p + 1] end
+        local last = parts[#parts]
+        local target = first(parts.nx)
+        if target then nextOf[last] = target end
+        if parts.nxm then
+            local byMode = { speed = first(parts.nxm.speed), dung = first(parts.nxm.dung) }
+            nextOf[last] = nextOf[last] or byMode[route] or (route == "aoe" and byMode.speed) or nil
+        end
+    end
+    -- Mage AoE: a starting-zone guide whose next guide isn't on your route, or the end of an AoE list,
+    -- hands over to the AoE guide for the level you finish it at: the highest one starting at or below
+    -- that level, staying in the same AoE list (else the full ADV route).
+    if route == "aoe" then
+        local function aoeFor(fromSid, level)
+            local best, bestKey
+            local from = guideOf[fromSid]
+            local fromAoe = from and from._mode == "aoe"
+            local wantAdv = not fromAoe or from._adv == true
+            for sid, g in pairs(guideOf) do
+                local lr = g._lr
+                if sid ~= fromSid and g._mode == "aoe" and lr and lr[1] > (from and from._lr and from._lr[1] or 0) then
+                    local fits = lr[1] <= level
+                    local sameList = (g._adv == true) == wantAdv
+                    local key = (fits and 0 or 1) * 1000 + (fits and (100 - lr[1]) or lr[1]) * 2 + (sameList and 0 or 1)
+                    if not bestKey or key < bestKey or (key == bestKey and sid < best) then best, bestKey = sid, key end
+                end
+            end
+            return best
+        end
+        for _, ref in ipairs(refOrder) do
+            local last = chains[ref][#chains[ref]]
+            local g = guideOf[last]
+            local lr = g._lr
+            if not nextOf[last] and g._mode and lr and lr[2] < 60 then nextOf[last] = aoeFor(last, lr[2]) end
+        end
+    end
+    -- At 60 the leveling route goes on into the level 60 prep guides, in this order: the dungeon
+    -- keys, then Onyxia, then the Tier 0.5 set (its parts already lead from one to the next).
+    local prep, seq = {}, {}
+    for _, ref in ipairs(refOrder) do
+        local title = guideOf[chains[ref][1]].title
+        local name = title and title:match("^60Prep %- (.+)$")
+        if name then prep[(name:gsub(" %(%d+/%d+%)$", ""))] = ref end
+    end
+    for _, name in ipairs(ns.PREP_ORDER) do
+        if prep[name] then seq[#seq + 1] = prep[name] end
+    end
+    for i = 1, #seq - 1 do
+        local parts = chains[seq[i]]
+        local last = parts[#parts]
+        if not nextOf[last] then nextOf[last] = chains[seq[i + 1]][1] end
+    end
+    if seq[1] then
+        for _, ref in ipairs(refOrder) do
+            local parts = chains[ref]
+            local last = parts[#parts]
+            local g = guideOf[last]
+            if g._mode and g._lr and g._lr[2] >= 60 and not nextOf[last] then
+                nextOf[last] = chains[seq[1]][1]
+            end
+        end
+    end
+
+    -- Hand each guide its next guide (unless "Start the next guide automatically" is off).
+    local crossOK = crossPackNextWorks()
+    local crossLater = {}   -- section id -> next section id, for links Codex refuses to take directly
+    ns.nextOf = {}
+    if ns.loaded.autoNext then
+        for sid, target in pairs(nextOf) do
+            local g, t = guideOf[sid], guideOf[target]
+            ns.nextOf[sid] = target
+            if g._pack == t._pack then
+                g.next = t.id
+            elseif crossOK then
+                g.next = t._pack .. ":" .. t.id
+            else
+                crossLater[sid] = target
+            end
+        end
+    end
+
+    local registered, failed = 0, 0
+    local tuneLater = {}
+    ns.checkOf = setmetatable({}, { __mode = "k" })   -- AutoSteps.lua: what shows a note is done
+    for _, pk in ipairs(order) do
+        local list = byPack[pk]
         local title = packTitle[pk]
         local chunks = math.ceil(#list / MAX_GUIDES)
         for c = 1, chunks do
@@ -163,23 +312,21 @@ local function register()
                 for k, v in pairs(guide) do if k:sub(1, 1) ~= "_" then copy[k] = v end end
                 clean[i] = copy
             end
-            -- the pack id comes from the internal key, so Codex keeps your place across renames
-            local id = ("tg-" .. packKey(pk)):sub(1, 60) .. "-" .. c
-            local ok, reason = api.RegisterGuidePack(id, { apiVersion = 1, title = title, guides = clean })
+            local id = guides[1]._pack
+            local ok, reason = api.RegisterGuidePack(id, {
+                apiVersion = 2, title = title, guides = clean,
+                author = "TrepGaming", version = tostring(ns.version()):sub(1, 32), website = ns.WEBSITE,
+                notes = "TrepGuides leveling routes for WoW Forever. /tgc for settings.",
+            })
             if ok then
                 registered = registered + #guides
                 for _, guide in ipairs(guides) do
-                    local sid = "pack:" .. id:lower() .. ":" .. guide.id:lower()
+                    local sid = sidOf[guide]
                     ns.titles[sid] = guide.title
                     if guide._mode then ns.modeOf[sid] = guide._mode end
                     if guide._lr then ns.levelsOf[sid] = guide._lr end
                     if guide._adv then ns.advOf[sid] = true end
                     tuneLater[sid] = guide
-                    if not chains[guide._ref] then
-                        chains[guide._ref] = { nx = guide._nx, nxm = guide._nxm }
-                        packOrder[#packOrder + 1] = guide._ref
-                    end
-                    table.insert(chains[guide._ref], sid)
                 end
             else
                 failed = failed + 1
@@ -188,87 +335,34 @@ local function register()
         end
     end
 
-    -- Codex copies a pack guide's steps as they are, without the original's conditions, and lists every
-    -- pack guide as going up to level 60. Its own route steps can carry quest and level conditions, so
-    -- add them to our registered steps (a step only for those on a quest, or who finished one, or below
-    -- a level) and give each guide its real top level. Codex then skips steps you've done or that
-    -- don't apply, counts the guide Complete when it is, and shows Outleveled once you're past it.
-    -- Leveling Codex internals: if a future version changes them, the guides still load as they are.
+    -- Codex copies our steps into its own tables. AutoSteps.lua needs to know which of those note steps
+    -- it may pass, and the links between our packs that Codex can't take yet go straight into its
+    -- sections (Leveling Codex internals: if a future version changes them, the guides still load and
+    -- only those links and self-passing notes are missing).
+    ns.crossPackLinks = 0
     pcall(function()
         local core = LevelingCodexCore
-        local list = core and core.guidePacks and core.guidePacks.sections and core.guidePacks.sections(UnitFactionGroup("player"))
+        local list = core and core.guidePacks and core.guidePacks.sections and core.guidePacks.sections(playerFaction)
         for _, section in ipairs(list or {}) do
             local guide = tuneLater[section.id]
             if guide and type(section.steps) == "table" then
-                local lr = guide._lr
-                if lr and type(section.levels) == "table" and lr[2] and lr[2] >= (section.levels[1] or 1) then
-                    section.levels[2] = lr[2]
-                end
-                for i, gate in pairs(guide._gates or {}) do
+                for i, f in pairs(guide._checks or {}) do
                     local step = section.steps[i]
-                    if step then
-                        step.ifOnQuest, step.ifDone, step.unlessDone, step.maxLevel = gate.o, gate.d, gate.u, gate.x
-                        if gate.fly or gate.fp or gate.bind then   -- for AutoQuest.lua's travel automation
-                            ns.travelOf[step] = { fly = gate.fly, fp = gate.fp, bind = gate.bind }
-                        end
-                        if step.type == "note" and ns.isCheck and ns.isCheck(gate) then ns.checkOf[step] = gate end
-                    end
+                    if step and step.type == "note" then ns.checkOf[step] = f end
+                end
+                local target = crossLater[section.id]
+                if target and tuneLater[target] then
+                    section.nextIDs = { target }
+                    ns.crossPackLinks = ns.crossPackLinks + 1
                 end
             end
         end
     end)
 
-    -- Next guide for every registered section: the next part of the same guide, then the guide's
-    -- own next guide (when it is on your route). After a shared guide, the next guide of your route.
-    local function first(list)
-        for _, nref in ipairs(list or {}) do
-            if chains[nref] then return chains[nref][1] end
-        end
-    end
-    for _, ref in ipairs(packOrder) do
-        local parts = chains[ref]
-        for p = 1, #parts - 1 do ns.nextOf[parts[p]] = parts[p + 1] end
-        local last = parts[#parts]
-        local target = first(parts.nx)
-        if target then ns.nextOf[last] = target end
-        if parts.nxm then
-            local speed, dung = first(parts.nxm.speed), first(parts.nxm.dung)
-            if speed and speed == dung then ns.nextOf[last] = speed
-            elseif speed or dung then ns.nextByMode[last] = { speed = speed, dung = dung } end
-        end
-    end
-    -- At 60 the leveling route goes on into the level 60 prep guides, in this order: the dungeon
-    -- keys, then Onyxia, then the Tier 0.5 set (its parts already lead from one to the next).
-    -- A prep guide with nothing left for you is skipped by AutoNext.
-    local prep, seq = {}, {}
-    for _, ref in ipairs(packOrder) do
-        local title = ns.titles[chains[ref][1]]
-        local name = title and title:match("^60Prep %- (.+)$")
-        if name then prep[(name:gsub(" %(%d+/%d+%)$", ""))] = ref end
-    end
-    for _, name in ipairs(ns.PREP_ORDER) do
-        if prep[name] then seq[#seq + 1] = prep[name] end
-    end
-    for i = 1, #seq - 1 do
-        local parts = chains[seq[i]]
-        local last = parts[#parts]
-        if not ns.nextOf[last] then ns.nextOf[last] = chains[seq[i + 1]][1] end
-    end
-    if seq[1] then
-        for _, ref in ipairs(packOrder) do
-            local parts = chains[ref]
-            local last = parts[#parts]
-            local lr = ns.levelsOf[last]
-            if ns.modeOf[last] and lr and lr[2] >= 60 and not ns.nextOf[last] and not ns.nextByMode[last] then
-                ns.nextOf[last] = chains[seq[1]][1]
-            end
-        end
-    end
-
     ns.activeRoute = route
     ns.status = registered .. " guides registered for this " .. tostring(playerFaction) .. " " .. tostring(playerClass)
         .. " (" .. ns.ROUTES[ns.loaded.route] .. ")"
-        .. (failed > 0 and (", " .. failed .. " pack(s) rejected") or "") .. ". Open /codex > Quests > Routes > Special."
+        .. (failed > 0 and (", " .. failed .. " pack(s) rejected") or "") .. ". Open /codex > Quests > Packs."
 end
 
 -- Saved variables are readable from ADDON_LOADED on; Codex accepts packs until PLAYER_LOGIN.

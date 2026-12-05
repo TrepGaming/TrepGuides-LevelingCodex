@@ -1,5 +1,25 @@
 # Version history
 
+## 2.8.0
+- **TrepGuides now uses Leveling Codex's Guide Pack API 2. It needs Leveling Codex 0.37.0 or newer.** With an older Leveling Codex no guides load, and `/tgc status` and the About tab say to update it. Leveling Codex now runs TrepGuides guides the way it runs its own: its step window, arrow, quest automation, flights, hearthstone and next-guide hand-off all work in them directly.
+- **Where to find the guides:** `/codex` > Quests > **Packs**. Each TrepGuides list (for example *TrepGuides SpeedRun (H)*, *TrepGuides Level 60 Prep*) has its own card there, showing TrepGuides as the author and this version. The Level 60 Prep guides (dungeon keys, Onyxia attunement, Tier 0.5 set) also appear in Codex's **Max Level Prep**.
+- **Flights are real flight steps now.** "Fly to ..." steps point the arrow at the flight master where you land, and pass by themselves when you get there. With Codex's Auto-fly on, Codex takes the guide's flight at the flight master. About 575 steps.
+- **New flight paths** are Codex flight path steps: they pass by themselves once you know that flight path. About 190 steps.
+- **Setting your hearthstone** is a Codex hearthstone step for the town's name: it passes once your hearthstone is set there, and with Auto-fly on Codex picks "Make this inn your home" at that inn (the confirmation stays yours). About 200 steps.
+- **Using your hearthstone** is a Codex hearthstone step: the arrow points at the inn you bound earlier on the route, the step window shows a Hearthstone button, and the step passes when you arrive. Where the route never set your hearthstone in that town, it passes as soon as you use your hearthstone (with "Pass steps the game shows are done" on). About 195 steps.
+- **"Grind until level N" steps** are Codex level steps: they show your progress and pass when you reach the level. Steps that ask for part of a level (a level plus or minus some XP) still pass by themselves with "Pass steps the game shows are done".
+- **Abandon steps** are Codex abandon steps, one per quest, and pass as soon as that quest has left your quest log. Before, one step listed several quests.
+- **Auto-accept and auto turn-in are done by Leveling Codex** in TrepGuides guides, following its own settings, exactly as on Codex's own route: only the step's quest, never in combat, and a reward choice or a cost is left to you.
+  - Your TrepGuides hold key (**Shift** by default, or Ctrl or Alt in `/tgc` > General) still stops accepting and turning in for a moment in TrepGuides guides. **Alt** always stops all of Codex's automation, including flights and binds.
+  - When one NPC or wanted board has several quests for the guide in a row, TrepGuides keeps going through them one after another, as in 2.7.3.
+- **The next guide is started by Leveling Codex.** When a guide ends (finished, or Next clicked past its last step), Codex starts the next guide on your route, passes over one with nothing left for you, and waits for a guide's level, saying so in chat. The order is the same as before: each route in level order, the Mage AoE hand-offs, and at the end of the route the Level 60 Prep guides (Blackrock Depths, Dire Maul, Upper Blackrock Spire and Scholomance keys, Onyxia, then the Tier 0.5 set).
+  - Turning "Start the next guide automatically" on or off now needs a reload: the Save button becomes Reload, and `/tgc auto` says so.
+  - `/tgc debug` shows the guide you're on and the guide that comes after it, then the steps that passed by themselves.
+- **Every guide shows its real level range** in Codex's guide list, so Complete and Outleveled are right for each guide.
+- **No guide is split into parts any more.** Mount Hyjal is one guide again instead of `(1/2)` and `(2/2)`. If you were partway through Mount Hyjal or one of the last guides of the Dungeon Leveling or Alliance SpeedRun list (from 55-56 on), Codex may go back to its own route once after updating: pick the guide again in Quests > Packs, and the steps you already did pass by themselves.
+- Bag advice works as before: the KEEP / BANK / AUCTION / VENDOR / DISENCHANT / DESTROY tooltips, your route's quests and bank stops, dungeon keys, prices, and QuestieDB for the quest items the guides don't name.
+- "Pass steps the game shows are done" works as before for destroying, banking or taking out items, collecting or buying items, training spells, equipping an item, a death skip and reaching a zone.
+
 ## 2.7.3
 - Auto-accept and auto turn-in now carry on through every quest the guide wants at one NPC or wanted board. Before, it turned in or accepted the first and stopped, because the NPC's list came back before the guide had moved to the next step.
 

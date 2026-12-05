@@ -10,7 +10,7 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g001-onyxia-at
   {k="accept",t="Talk to Helendis Riverhorn. (Only if you finished dragonkin menace)",q=4183,n="The True Masters",m=1428,x=85.82,y=68.95,f={d=4182}},
   {k="turnin",t="Talk to Magistrate Solomon. (Only if you finished dragonkin menace)",q=4183,n="The True Masters",m=1433,x=29.98,y=44.45,f={d=4182}},
   {k="accept",t="Accept The True Masters. (Only if you finished dragonkin menace)",q=4184,n="The True Masters",m=1433,x=29.98,y=44.45,f={d=4182}},
-  {k="note",t="Fly to Stormwind. Talk to Ariena Stormfeather. (Only if you finished dragonkin menace)",n="Flight",m=1433,x=30.59,y=59.41,f={d=4182,fly="Stormwind, Elwynn"}},
+  {k="fly",t="Fly to Stormwind. Talk to Ariena Stormfeather. (Only if you finished dragonkin menace)",n="Flight",m=1453,x=71.6,y=72.3,fl="Stormwind, Elwynn",f={d=4182}},
   {k="turnin",t="Talk to Highlord Bolvar Fordragon. (Only if you finished dragonkin menace)",q=4184,n="The True Masters",m=1453,x=78.21,y=17.98,f={d=4182}},
   {k="accept",t="Accept The True Masters. (Only if you finished dragonkin menace)",q=4185,n="The True Masters",m=1453,x=78.21,y=17.98,f={d=4182}},
   {k="complete",t="Talk to Lady Katrana Prestor. (Only if you finished dragonkin menace)",q=4185,n="The True Masters",m=1453,x=78.1,y=17.75,f={d=4182}},

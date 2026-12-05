@@ -240,7 +240,7 @@ local function build()
     note:SetText("The routes you don't pick are hidden from Codex's guide list. Dungeon Quests and Riverglades always show.")
     y = y - 40
     heading(g, "GUIDES", 0, y)
-    f.auto = option(g, "Start the next guide automatically", "When you finish a guide, the next one on your route starts by itself.",
+    f.auto = option(g, "Start the next guide automatically", "When you finish a guide, the next one on your route starts by itself (reload to apply).",
         false, function() ns.setAutoNext(not ns.autoNextOn()); refresh() end)
     f.auto:SetPoint("TOPLEFT", 4, y - 24)
     f.steps = option(g, "Pass steps the game shows are done", "Item, training, level, flight and hearthstone steps move on by themselves.",
@@ -248,7 +248,7 @@ local function build()
     f.steps:SetPoint("TOPLEFT", 4, y - 66)
     local hold = text(g, "GameFontHighlight", "light")
     hold:SetPoint("TOPLEFT", 4, y - 112)
-    hold:SetText("Hold to skip auto-accept, turn-in and fly:")
+    hold:SetText("Hold to skip auto-accept and turn-in:")
     f.holdButtons = {}
     local hx = 0
     for _, k in ipairs(ns.HOLD_KEYS) do
@@ -257,6 +257,9 @@ local function build()
         hx = hx + 60
         f.holdButtons[k] = b
     end
+    local holdNote = text(g, "GameFontHighlightSmall", "dim")
+    holdNote:SetPoint("TOPLEFT", 4, y - 134); holdNote:SetWidth(W - 50); holdNote:SetJustifyH("LEFT")
+    holdNote:SetText("Alt always holds Leveling Codex back too, flights and binds included.")
 
     -- Dungeons
     local d = f.pages.Dungeons

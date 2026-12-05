@@ -2,10 +2,13 @@
 -- click Next: items destroyed, banked or taken out of the bank, items collected or bought, spells
 -- trained, a level reached, quests abandoned, an item equipped, a flight landed, a flight path
 -- learned, your hearthstone set or used, a death skip taken, a zone reached.
--- Leveling Codex treats every note of a guide pack as "click Next"; the converter writes what to
--- check into the step (Register.lua copies it to ns.checkOf), and this file checks the current step
--- the way Codex checks its own collect, grind, sethearth and fly steps. Only the current step of one
--- of our guides is ever passed, never while you look back at an earlier step, and Next still works.
+-- Leveling Codex passes its own step kinds by itself (flights, flight paths, hearthstone, level, abandon)
+-- but treats every note of a guide pack as "click Next". The guide files say what to check on those
+-- notes (Register.lua files it in ns.checkOf), and this file checks the current step the way Codex
+-- checks its own steps. It also passes a Hearthstone step that has no inn to arrive at (the route
+-- never set your hearthstone there) once you use your hearthstone; Codex would wait for Next.
+-- Only the current step of one of our guides is ever passed, never while you look back at an
+-- earlier step, and Next still works.
 -- /tgc steps turns it off and on.
 local _, ns = ...
 local core = LevelingCodexCore
@@ -103,6 +106,8 @@ local function plain(n) return type(n) == "string" and n:gsub("|c%x%x%x%x%x%x%x%
 
 -- ---------------------------------------------------------------- the current step
 
+local HEARTH_CHECK = { hs = true }   -- a Codex hearth step without a waypoint: passed once you hearth
+
 local function current()
     if not ns.autoStepsOn() then return end
     local Q = core and core.quests
@@ -111,7 +116,9 @@ local function current()
     local ok, _, _, _, _, section = pcall(Q.rows)
     if not ok or not (section and section.id and ns.titles and ns.titles[section.id]) then return end
     local s = try(Q.autoStep)
-    if type(s) ~= "table" or s.type ~= "note" then return end
+    if type(s) ~= "table" then return end
+    if s.type == "hearth" and not s.map then return s, HEARTH_CHECK, Q end
+    if s.type ~= "note" then return end
     local f = ns.checkOf and ns.checkOf[s]
     if f then return s, f, Q end
 end
@@ -122,7 +129,7 @@ local function pass(s, Q, why)
     lastPassed = s
     trace("Passed \"" .. tostring(s.title or s.text or "note"):sub(1, 50) .. "\": " .. why)
     if Q.acknowledge then
-        try(Q.acknowledge, "note", function(step) return step == s end)
+        try(Q.acknowledge, s.type, function(step) return step == s end)
     elseif Q.next then
         try(Q.next)
     end
