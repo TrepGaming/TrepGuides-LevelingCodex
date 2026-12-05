@@ -411,7 +411,44 @@ local function questUsesItem(QDB, q, id)
     return false
 end
 
+-- QuestieDB: the quests on your route that hand you an item (sourceItemId), need it to start
+-- (requiredSourceItems) or ask for it (item objectives). Built once, the first time it's needed,
+-- from the quests your registered guides use; item -> { questID, ... }.
+local routeItemIndex
+local function routeQuestsUsing(QDB, id)
+    if not routeItemIndex then
+        routeItemIndex = {}
+        local function link(item, q)
+            if type(item) ~= "number" then return end
+            local list = routeItemIndex[item] or {}
+            routeItemIndex[item] = list
+            for _, x in ipairs(list) do if x == q then return end end
+            list[#list + 1] = q
+        end
+        local function get(field, q)
+            local f = QDB[field]
+            if type(f) ~= "function" then return nil end
+            local ok, v = pcall(f, q)
+            return ok and v or nil
+        end
+        for q in pairs(routeQuest) do
+            link(get("sourceItemId", q), q)
+            local req = get("requiredSourceItems", q)
+            if type(req) == "table" then for _, v in pairs(req) do link(v, q) end end
+            local obj = get("objectives", q)
+            local items = type(obj) == "table" and obj[3]
+            if type(items) == "table" then
+                for _, o in pairs(items) do link(type(o) == "table" and o[1] or o, q) end
+            end
+        end
+    end
+    return routeItemIndex[id] or {}
+end
+ns.routeQuestsUsing = routeQuestsUsing
+
 -- Which quests need this item, and what's left over. Returns a table (see the fields below).
+-- QuestieDB route quests count as done (always) and as still needed (only when the route's own bank
+-- steps say nothing about the item: those decide where it should be)
 function ns.questAdvice(id, info)
     local res = { needs = {}, done = {}, other = {}, total = itemCount(id, true), bags = itemCount(id, false) }
     local log = questLog()
@@ -479,6 +516,24 @@ function ns.questAdvice(id, info)
                                                   min = r.min, max = r.max, guide = r.title }
                 else
                     res.other[#res.other + 1] = q
+                end
+            end
+        end
+    end
+    -- QuestieDB: quests on your route that hand you this item or use it, even before they're in your
+    -- log (or after you turned them in), for items the guides never name (Horde: Linken's Training Sword)
+    if QDB and (info.classID == QUEST_CLASS or info.bind == BIND_QUEST) then
+        for _, q in ipairs(routeQuestsUsing(QDB, id)) do
+            if not seen[q] then
+                seen[q] = true
+                local r = routeQuest[q]
+                if log.byID[q] then
+                    res.needs[#res.needs + 1] = { q = q, name = log.byID[q].title, need = 0, where = "log", level = log.byID[q].level }
+                elseif questDone(q) then
+                    res.done[#res.done + 1] = q
+                elseif r and not routeBank[id] then
+                    res.needs[#res.needs + 1] = { q = q, name = questName(q), need = 0, where = "route",
+                                                  min = r.min, max = r.max, guide = r.title }
                 end
             end
         end

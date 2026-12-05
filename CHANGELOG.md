@@ -23,7 +23,9 @@
 - **No guide is split into parts any more:** Mount Hyjal is one guide again instead of `(1/2)` and `(2/2)`.
 - `/tgc debug` shows the guide you're on and the guide that comes after it, then the steps that passed by themselves.
 
+- **Bag advice: quest items a quest giver hands you no longer say DESTROY before or after that quest is in your log.** With QuestieDB installed, TrepGuides now also checks the quests on your route, not just the ones in your quest log: an item a route quest hands you, needs or asks for says KEEP (or BANK when that quest is more than 3 levels ahead), and once you've turned the quest in it says "Its quest is done". For example, Linken's Training Sword on the Horde routes said DESTROY whenever It's a Secret to Everybody wasn't in your quest log. On the Alliance routes, where the guides bank the sword in Gadgetzan and take it out in Felwood, it now says "Its quest is done" after the turn-in instead of KEEP.
+
 **Unchanged**
-- Bag advice works as before: the KEEP / BANK / AUCTION / VENDOR / DISENCHANT / DESTROY tooltips, your route's quests and bank stops, dungeon keys, prices, and QuestieDB for the quest items the guides don't name.
+- Bag advice otherwise works as before: the KEEP / BANK / AUCTION / VENDOR / DISENCHANT / DESTROY tooltips, your route's quests and bank stops, dungeon keys, prices, and QuestieDB for the quest items the guides don't name.
 - "Pass steps the game shows are done" works as before for destroying, banking or taking out items, collecting or buying items, training spells, equipping an item, a death skip and reaching a zone.
 - Your route, dungeon picks and other `/tgc` settings are kept.
