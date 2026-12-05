@@ -130,6 +130,8 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if ns.openSettings then ns.openSettings("Dungeons") end
     elseif msg == "bags" then
         if ns.openSettings then ns.openSettings("Bags") end
+    elseif msg == "item" or msg:match("^item%s") then
+        for _, line in ipairs(ns.explainItem and ns.explainItem(msg:match("^item%s+(%d+)")) or { "Bag advice isn't loaded." }) do ns.say(line) end
     elseif msg == "debug" then
         for _, line in ipairs(ns.guideLines()) do ns.say(line) end
         if not ns.stepTrace or #ns.stepTrace == 0 then ns.say("No steps passed by themselves yet.") end

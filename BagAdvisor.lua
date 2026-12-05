@@ -53,6 +53,7 @@ end
 local routeQuest = {}   -- questID -> { title = guide title, min = level, max = level, name = quest name }
 local routeBank = {}    -- itemID -> { { kind = "deposit"|"withdraw"|"destroy", min, max, title, n }, ... }
 local stepCount = 0
+function ns.routeStepCount() return stepCount end
 function ns.noteRouteStep(g, e)
     stepCount = stepCount + 1
     -- the route's own bank and destroy steps (Guides/*.lua: bd = deposit, bw = withdraw, bx = destroy)
@@ -797,7 +798,51 @@ local function soulboundLine(data)
     return false
 end
 
+-- /tgc item: what the bag advice knows about an item (the last one you hovered, or an item ID)
+function ns.explainItem(id)
+    id = tonumber(id) or ns.lastItemID
+    local out = {}
+    local function say(t) out[#out + 1] = t end
+    if not id then return { "Hover an item first (or type /tgc item <itemID>)." } end
+    local info = itemInfo(id)
+    local race
+    if UnitRace then race = select(2, UnitRace("player")) end
+    say("Item " .. id .. (info and (" (" .. tostring(info.name) .. ", class " .. tostring(info.classID) .. ", bind " .. tostring(info.bind) .. ")") or " (not cached yet)"))
+    say("You: level " .. tostring(playerLevel()) .. " " .. tostring(UnitFactionGroup and UnitFactionGroup("player")) .. " " .. tostring(race)
+        .. ", route " .. tostring(ns.activeRoute) .. ", " .. tostring(ns.routeStepCount and ns.routeStepCount() or "?") .. " route steps, "
+        .. (function() local n = 0 for _ in pairs(routeQuest) do n = n + 1 end return n end)() .. " route quests")
+    local loaded = (C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("QuestieDB")) or (IsAddOnLoaded and IsAddOnLoaded("QuestieDB"))
+    local QDB = rawget(_G, "QuestDB")
+    say("QuestieDB: " .. (loaded and "loaded" or "NOT loaded") .. ", QuestDB " .. (QDB and "found" or "MISSING") .. ", ItemDB " .. (rawget(_G, "ItemDB") and "found" or "MISSING"))
+    local links = ns.ITEM_QUESTS and ns.ITEM_QUESTS[id]
+    if links then
+        local t = {} for i = 1, #links, 2 do t[#t + 1] = tostring(links[i]) end
+        say("Guides tie it to quest(s): " .. table.concat(t, ", "))
+    else say("Guides tie it to no quest.") end
+    if QDB then
+        local ok, list = pcall(routeQuestsUsing, QDB, id)
+        local t = {}
+        for _, q in ipairs(ok and list or {}) do
+            local where = questLog().byID[q] and "in your log" or questDone(q) and "turned in" or "ahead"
+            t[#t + 1] = questName(q) .. " (" .. q .. ", " .. where .. ")"
+        end
+        say("QuestieDB route quests using it: " .. (ok and (#t > 0 and table.concat(t, "; ") or "none") or ("error: " .. tostring(list))))
+    end
+    local log = questLog()
+    local t = {} for _, e in ipairs(log.list) do t[#t + 1] = tostring(e.id) end
+    say("Quest log (" .. #log.list .. "): " .. table.concat(t, ", "))
+    local bank = routeBank[id]
+    say("Route bank steps for it: " .. (bank and #bank or 0) .. (bank and (", plan: " .. tostring((ns.routePlan(id, playerLevel())))) or ""))
+    if info then
+        local ok, lines = pcall(ns.adviceLines, id, nil)
+        if not ok then say("Advice error: " .. tostring(lines))
+        elseif lines then for _, l in ipairs(lines) do say("  " .. l) end end
+    end
+    return out
+end
+
 local function decorate(tooltip, id, data)
+    if id then ns.lastItemID = id end
     if not ns.bagAdviceOn() or not id then return end
     local ok, lines = pcall(ns.adviceLines, id, soulboundLine(data))
     if not ok then   -- never fail silently: say so, and keep the error for /tgc debug
