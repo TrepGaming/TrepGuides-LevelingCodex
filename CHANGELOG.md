@@ -1,2 +1,4 @@
-- Bag advice reads QuestieDB (installed alongside from CurseForge) to recognise quest items the guides don't name, such as items a quest giver hands you and items that start a quest, so they show KEEP or BANK instead of DESTROY. Without QuestieDB everything else works as before.
-- The Crystals of Power step in Un'Goro now lists the four crystal colours and says you pick up the quest from J.D. Collie at Marshal's Refuge.
+- Bag advice: a quest item no longer says DESTROY when a quest in your log hands it to you or uses it without listing it as an objective (Linken's Training Sword with It's a Secret to Everybody). This reads QuestieDB.
+- Bag advice: an item your route banks later now says KEEP until that bank stop, instead of DESTROY (Linken's Training Sword below level 49).
+- The Monogrammed Sash: the accept step now says to kill the elite Mok'rash and loot the sash from him first.
+- Facing Negolash: the steps now say you need 5 Junglevine Wine as well as the 10 wings.

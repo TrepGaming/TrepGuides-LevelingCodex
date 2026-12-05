@@ -97,6 +97,7 @@ function ns.routePlan(id, lvl)
         end
     end
     if nextUp and nextUp.kind == "withdraw" then return "bank", nextUp end
+    if nextUp and nextUp.kind == "deposit" then return "hold", nextUp end            -- the route banks it later: carry it till then
     if lastDown and lastDown.kind == "destroy" and not laterWithdraw then return "destroy", lastDown end
     if lastDown and lastDown.kind == "withdraw" then return "keep", lastDown end   -- taken out for what comes next
     return nil
@@ -391,6 +392,25 @@ end
 -- the advice itself ----------------------------------------------------------------------------------
 local function playerLevel() return UnitLevel and UnitLevel("player") or 1 end
 
+-- QuestieDB's quest record: does quest q hand you item id (source item), need it to start, or ask for it?
+local function questUsesItem(QDB, q, id)
+    local function get(field)
+        local f = QDB[field]
+        if type(f) ~= "function" then return nil end
+        local ok, v = pcall(f, q)
+        return ok and v or nil
+    end
+    if get("sourceItemId") == id then return true end
+    local req = get("requiredSourceItems")
+    if type(req) == "table" then for _, v in pairs(req) do if v == id then return true end end end
+    local obj = get("objectives")
+    local items = type(obj) == "table" and obj[3]
+    if type(items) == "table" then
+        for _, o in pairs(items) do if (type(o) == "table" and o[1] or o) == id then return true end end
+    end
+    return false
+end
+
 -- Which quests need this item, and what's left over. Returns a table (see the fields below).
 function ns.questAdvice(id, info)
     local res = { needs = {}, done = {}, other = {}, total = itemCount(id, true), bags = itemCount(id, false) }
@@ -404,6 +424,16 @@ function ns.questAdvice(id, info)
                                               have = o.have, objDone = o.done }
                 seen[entry.id] = true
                 break
+            end
+        end
+    end
+    -- QuestieDB: quests in your log that hand you this item or ask for it without an item objective
+    local QDB = rawget(_G, "QuestDB")
+    if QDB then
+        for _, entry in ipairs(log.list) do
+            if not seen[entry.id] and questUsesItem(QDB, entry.id, id) then
+                res.needs[#res.needs + 1] = { q = entry.id, name = entry.title, need = 0, where = "log", level = entry.level }
+                seen[entry.id] = true
             end
         end
     end
@@ -620,6 +650,12 @@ function ns.adviceLines(id, soulbound)
             for i = 1, math.min(#qa.needs, 3) do more[#more + 1] = questLabel(qa.needs[i]) end
             note(add, "For: " .. table.concat(more, ", "))
         end
+        return lines
+    end
+
+    if plan == "hold" and #qa.needs == 0 and #qa.done == 0 then
+        add(HEAD .. verdict("keep"))
+        note(add, "Your route banks it at level " .. ev.min .. " (" .. ev.title .. ") for later.")
         return lines
     end
 
