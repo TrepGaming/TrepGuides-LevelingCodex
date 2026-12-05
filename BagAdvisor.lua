@@ -773,6 +773,9 @@ function ns.adviceLines(id, soulbound)
     elseif info.classID == QUEST_CLASS or info.bind == BIND_QUEST then
         note(add, (#qa.other > 0) and ("For " .. questName(qa.other[1]) .. ", which isn't on your route.")
             or "No quest in log or route needs it.")
+        if #qa.other == 0 and not rawget(_G, "QuestDB") then
+            note(add, "QuestieDB isn't loaded, so items a quest giver hands you can't be checked (/tgc item).")
+        end
     elseif #qa.other > 0 then
         note(add, "Also used by " .. questName(qa.other[1]) .. " (not on your route).")
     end
@@ -814,6 +817,16 @@ function ns.explainItem(id)
     local loaded = (C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("QuestieDB")) or (IsAddOnLoaded and IsAddOnLoaded("QuestieDB"))
     local QDB = rawget(_G, "QuestDB")
     say("QuestieDB: " .. (loaded and "loaded" or "NOT loaded") .. ", QuestDB " .. (QDB and "found" or "MISSING") .. ", ItemDB " .. (rawget(_G, "ItemDB") and "found" or "MISSING"))
+    if not loaded then   -- the game's own reason (the AddOns list shows the same)
+        local getInfo = (C_AddOns and C_AddOns.GetAddOnInfo) or GetAddOnInfo
+        local ok, name, title, _, loadable, reason = pcall(getInfo or error, "QuestieDB")
+        local getState = (C_AddOns and C_AddOns.GetAddOnEnableState) or GetAddOnEnableState
+        local ok2, state = pcall(getState or error, "QuestieDB", UnitName and UnitName("player"))
+        if not ok2 then ok2, state = pcall(getState or error, UnitName and UnitName("player"), "QuestieDB") end
+        local onDemand = C_AddOns and C_AddOns.IsAddOnLoadOnDemand and select(2, pcall(C_AddOns.IsAddOnLoadOnDemand, "QuestieDB"))
+        say("QuestieDB in the AddOns list: " .. (ok and name and ("found, loadable " .. tostring(loadable) .. ", reason " .. tostring(reason)) or "NOT FOUND")
+            .. ", enabled for this character: " .. (ok2 and tostring(state) or "?") .. ", load on demand: " .. tostring(onDemand))
+    end
     local links = ns.ITEM_QUESTS and ns.ITEM_QUESTS[id]
     if links then
         local t = {} for i = 1, #links, 2 do t[#t + 1] = tostring(links[i]) end
