@@ -558,9 +558,17 @@ function ns.questAdvice(id, info)
 end
 
 -- Value of one item each way (copper, after the auction house cut). Returns a table.
+-- Bind types (Enum.ItemBind): 7 / 8 / 9 = bound to the account (can go to your other characters).
+local BIND_ACCOUNT = { [7] = true, [8] = true, [9] = true }
+
+-- soulbound: true (the tooltip says Soulbound), "account" (bound to your account), or false
 function ns.valueAdvice(id, info, soulbound)
     local v = { vendor = info.sell or 0 }
-    local tradable = not soulbound and info.bind ~= BIND_PICKUP and info.bind ~= BIND_QUEST
+    local account = soulbound == "account" or BIND_ACCOUNT[info.bind or -1] == true
+    local tradable = not soulbound and not account and info.bind ~= BIND_PICKUP and info.bind ~= BIND_QUEST
+    -- an alt or a friend can only disenchant what you can hand over: not soulbound (Bind on Equip, or
+    -- on the account for your own alts)
+    local canPass = soulbound ~= true and info.bind ~= BIND_PICKUP and info.bind ~= BIND_QUEST
     local p = info.link and prices(id, info.link)
     v.source, v.age, v.tradable = p and p.source, p and p.age, tradable
     v.cutF = (p and p.cut and p.cut.faction) or CUT.faction
@@ -580,7 +588,8 @@ function ns.valueAdvice(id, info, soulbound)
     end
     if p and p.de then   -- materials go to the auction house: the faction house's cut
         v.de = math.floor(p.de * (1 - ((p.cut and p.cut.faction) or CUT.faction)))
-        v.deOK = hasEnchanting() or ns.deWithoutSkill()
+        v.deOK = hasEnchanting() or (ns.deWithoutSkill() and canPass)
+        v.deWhy = not v.deOK and (canPass and "needs an enchanter" or "soulbound: only an enchanter can disenchant it themselves")
     end
     local best, bestV = "vendor", v.vendor
     if v.ah and v.ah > bestV then best, bestV = "ah", v.ah end
@@ -676,7 +685,7 @@ local function valueRows(add, v, n, indent)
         house("neutral", "Blackwater AH", v.neu, v.cutN)
     end
     if v.de then
-        row(v.best == "de" and "de", "Disenchant " .. money(v.de) .. " in materials" .. (v.deOK and "" or " (needs an enchanter)"))
+        row(v.best == "de" and "de", "Disenchant " .. money(v.de) .. " in materials" .. (v.deOK and "" or (" (" .. (v.deWhy or "needs an enchanter") .. ")")))
     end
     if n and n > 1 and v.bestValue > 0 then row(nil, n .. " of them: " .. money(v.bestValue * n)) end
 end
@@ -782,7 +791,8 @@ function ns.adviceLines(id, soulbound)
     if v.best == "destroy" then
         note(add, "It has no vendor or auction value.")
     elseif not v.tradable and v.source then
-        note(add, "Soulbound: it can't go on the auction house.")
+        note(add, (soulbound == "account" or BIND_ACCOUNT[info.bind or -1]) and "Bound to your account: it can't go on the auction house."
+            or "Soulbound: it can't go on the auction house.")
     end
     valueRows(add, v, qa.bags)
     return lines
@@ -796,6 +806,11 @@ local function soulboundLine(data)
         if line.type == T.ItemBinding then
             local t = usable(line.leftText)
             if t and t == ITEM_SOULBOUND then return true end
+            for _, g in ipairs({ "ITEM_ACCOUNTBOUND", "ITEM_BNETACCOUNTBOUND", "ITEM_BIND_TO_ACCOUNT", "ITEM_BIND_TO_BNETACCOUNT",
+                                 "ITEM_ACCOUNTBOUND_UNTIL_EQUIP", "ITEM_BIND_TO_ACCOUNT_UNTIL_EQUIP" }) do
+                local text = rawget(_G, g)
+                if t and type(text) == "string" and t == text then return "account" end
+            end
         end
     end
     return false
@@ -826,6 +841,12 @@ function ns.explainItem(id)
         local onDemand = C_AddOns and C_AddOns.IsAddOnLoadOnDemand and select(2, pcall(C_AddOns.IsAddOnLoadOnDemand, "QuestieDB"))
         say("QuestieDB in the AddOns list: " .. (ok and name and ("found, loadable " .. tostring(loadable) .. ", reason " .. tostring(reason)) or "NOT FOUND")
             .. ", enabled for this character: " .. (ok2 and tostring(state) or "?") .. ", load on demand: " .. tostring(onDemand))
+        -- ask the game to load it now and report its answer (the reason it gives is the useful part)
+        local load = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
+        local ok3, done, why = pcall(load or error, "QuestieDB")
+        say("Asked the game to load QuestieDB: " .. (ok3 and ((done and "it loaded" or "refused") .. (why and (", reason " .. tostring(why)) or "")) or ("error: " .. tostring(done)))
+            .. (rawget(_G, "QuestDB") and " - QuestDB is there now: hover the item again" or ""))
+        if rawget(_G, "QuestDB") then routeItemIndex = nil; logCache = nil end
     end
     local links = ns.ITEM_QUESTS and ns.ITEM_QUESTS[id]
     if links then

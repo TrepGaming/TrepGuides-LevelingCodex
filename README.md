@@ -35,7 +35,7 @@ Older versions are under [Releases](https://github.com/TrepGaming/TrepGuides-Lev
   - **AUCTION** (gold), **VENDOR** (blue), **DISENCHANT** (purple) or **DESTROY** (grey): the best payout. Quest items whose quest is done, or that no quest in your log or on your route uses, say so.
 - Under that, one row per value that exists: **Vendor**, **Faction AH**, **Blackwater AH** (each after its cut, 5% and 15%) and **Disenchant**. The row to use is drawn in the verdict's colour.
 - **Prices** come from **Goldwright** (each house's own price, and the cut it measured from your sales), **Auctionator** (its scan data) or **TradeSkillMaster**, whichever you have; you can pick one. Without any, only vendor prices are shown. Auctionator keeps one price list for both houses, so with Auctionator TrepGuides files each scan under the house you visited that day: scan at both houses to compare them. Until then both show the same price with each house's cut.
-- Disenchanting is only suggested if this character has Enchanting, unless you tick the option for an alt or friend who disenchants for you.
+- Disenchanting is only suggested if this character has Enchanting, unless you tick the option for an alt or friend who disenchants for you. That option only covers items you can hand over (Bind on Equip, or bound to your account); a soulbound item is only suggested for disenchanting on a character with Enchanting.
 - **Only for items you carry or have in the bank** (on by default): turn it off to see the advice on loot, vendor and link tooltips too.
 
 Route, dungeon and next-guide changes only apply when Codex reads the guides, which happens when the game loads. When you change one, the **Save** button becomes **Reload**.

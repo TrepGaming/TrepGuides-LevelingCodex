@@ -311,7 +311,7 @@ local function build()
     end
     f.bagSource = text(bg, "GameFontHighlightSmall", "dim")
     f.bagSource:SetPoint("TOPLEFT", 4, -162); f.bagSource:SetWidth(W - 50); f.bagSource:SetJustifyH("LEFT")
-    f.bagDE = option(bg, "Suggest disenchanting even without Enchanting", "For when an alt or a friend disenchants for you. Off: only when this character has Enchanting.",
+    f.bagDE = option(bg, "Suggest disenchanting even without Enchanting", "For Bind on Equip items an alt or a friend can disenchant for you. Soulbound items: only on an enchanter.",
         false, function() ns.setDeWithoutSkill(not ns.deWithoutSkill()); refresh() end)
     f.bagDE:SetPoint("TOPLEFT", 4, -198)
     local bnote = text(bg, "GameFontHighlightSmall", "dim")
