@@ -1,5 +1,8 @@
 # Version history
 
+## 2.9.1
+- **Bag advice: items for repeatable hand-ins now say KEEP instead of DESTROY or VENDOR.** The tooltip says who takes them, where, how many each hand-in needs and how many hand-ins you have. Patch of Tainted Skin goes to Salve via Skinning in Felwood (Arathandris Silversky for the Alliance, Maybess Riverbreeze for the Horde) for Cenarion Plant Salve, if you have Skinning. Severed Legashi Horn goes to Ekkal at the Ruins of Eldarath in Azshara for Timbermaw Hold reputation, until you're Exalted.
+
 ## 2.9.0
 - **Auction prices are now kept for each auction house, and no auction addon is needed.** TrepGuides saves the lowest price it sees at your faction's house and at Blackwater, with when it saw it, from every scan or search made at the auction house, whichever addon makes it. Auctionator's scan, a full scan by Goldwright or TradeSkillMaster, and searches in the default auction window all count. Each price row now says how old it is ("seen 2h ago").
 - **New: the TrepGuides auction scan panel.** It opens beside the auction window, with a button that does a full scan of the house you're at, and shows how many prices are saved for each house and when each was last scanned. If you close it, it stays closed until you click the TrepGuides Scan tab under the auction window. Without an auction addon, TrepGuides also scans by itself when you open the auction house. The game allows one full scan per 15 minutes per account, whichever addon asks, so a second house has to wait. The tab and the automatic scan can both be turned off in `/tgc` > Bags. `/tgc scan` does a full scan from chat.

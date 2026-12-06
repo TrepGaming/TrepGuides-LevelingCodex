@@ -8,6 +8,8 @@
 --    Dungeon keys and boss-summoning items (DUNGEON_ITEMS) say BANK, or KEEP while you're inside
 --    that dungeon.
 --    Items you keep for good (KEEP_ITEMS, e.g. the Goblin Transponder) always say KEEP.
+--    Items for a repeatable hand-in the route doesn't do (TURN_IN_ITEMS, e.g. Patch of Tainted Skin for
+--    Cenarion Plant Salve) say KEEP with where to hand them in, while that hand-in can still pay you.
 -- 2. Otherwise the best payout: vendor, auction house or disenchanting. The auction price is shown for
 --    both houses after their cut (5% at your faction's house, 15% at the neutral Blackwater house), with
 --    the better one highlighted. Each house's price is TrepGuides' own (AuctionScan.lua: any scan or
@@ -107,7 +109,7 @@ function ns.routePlan(id, lvl)
 end
 
 -- game state, cached until it changes ----------------------------------------------------------------
-local logCache, hasEnchantingCache
+local logCache
 
 local function questLog()
     if logCache then return logCache end
@@ -158,24 +160,29 @@ local function questName(q)
     return "quest " .. q
 end
 
-local function hasEnchanting()
-    if hasEnchantingCache ~= nil then return hasEnchantingCache end
-    hasEnchantingCache = false
+-- your rank in a profession (0 if you don't have it); cached until your skills change
+local skillCache = {}
+local function skillRank(skillID, spellID)
+    if skillCache[skillID] ~= nil then return skillCache[skillID] end
+    local rank = 0
     local S = C_SkillInfo
     if S and S.GetNumSkillLines and S.GetSkillLineInfo then
         for i = 1, S.GetNumSkillLines() or 0 do
             local a = S.GetSkillLineInfo(i)
-            if a and a.skillID == ENCHANTING and (a.rank or 0) > 0 then hasEnchantingCache = true break end
+            if a and a.skillID == skillID then rank = a.rank or 0 break end
         end
     elseif GetNumSkillLines and GetSkillLineInfo then   -- older clients: by name
-        local want = GetSpellInfo and GetSpellInfo(7411)        -- "Enchanting"
+        local want = spellID and GetSpellInfo and GetSpellInfo(spellID)
         for i = 1, GetNumSkillLines() or 0 do
-            local name, header, _, rank = GetSkillLineInfo(i)
-            if not header and want and name == want and (rank or 0) > 0 then hasEnchantingCache = true break end
+            local name, header, _, r = GetSkillLineInfo(i)
+            if not header and want and name == want then rank = r or 0 break end
         end
     end
-    return hasEnchantingCache
+    skillCache[skillID] = rank
+    return rank
 end
+
+local function hasEnchanting() return skillRank(ENCHANTING, 7411) > 0 end   -- 7411: "Enchanting"
 
 local watch = CreateFrame("Frame")
 for _, ev in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_ACCEPTED", "QUEST_REMOVED", "SKILL_LINES_CHANGED",
@@ -183,7 +190,7 @@ for _, ev in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_ACCEPTED", "
     pcall(watch.RegisterEvent, watch, ev)
 end
 watch:SetScript("OnEvent", function(_, ev)
-    if ev == "SKILL_LINES_CHANGED" then hasEnchantingCache = nil
+    if ev == "SKILL_LINES_CHANGED" then skillCache = {}
     else logCache = nil end
 end)
 
@@ -365,6 +372,52 @@ local KEEP_ITEMS = {
                "Scooty may not give you another one." },
 }
 ns.KEEP_ITEMS = KEEP_ITEMS
+
+-- Items for a repeatable hand-in that your route doesn't do: KEEP them (with where to hand them in)
+-- while the hand-in can still pay you. itemID -> {
+--   per = how many each hand-in takes, quest = its name, who = the NPC (or { Alliance = , Horde = }),
+--   where = the place, gives = what one hand-in gives, use = an extra line (optional),
+--   skill/skillSpell/skillName = a profession you must have (optional),
+--   rep/repName = a reputation it raises; Exalted means it no longer pays (optional) }
+-- Item IDs checked by name.
+local SKINNING, TIMBERMAW, EXALTED = 393, 576, 8
+local TURN_IN_ITEMS = {
+    -- Patch of Tainted Skin: Salve via Skinning (Alliance 4106 then 4111, Horde 5885 then 5890). Only
+    -- skinners are offered it; the patches come from skinning Felwood kills with a Cenarion Beacon.
+    [11512] = { per = 5, quest = "Salve via Skinning", where = "Felwood",
+                who = { Alliance = "Arathandris Silversky", Horde = "Maybess Riverbreeze" },
+                gives = "2 Cenarion Plant Salve",
+                use = "Use the salve on corrupted plants in Felwood for buffs like Songflower Serenade.",
+                skill = SKINNING, skillSpell = 8613, skillName = "Skinning" },
+    -- Severed Legashi Horn (new in Forever): Legashi Horns at Ekkal, both factions, level 47
+    [235256] = { per = 5, quest = "Legashi Horns", who = "Ekkal", where = "Ruins of Eldarath, Azshara",
+                 gives = "Timbermaw Hold reputation", rep = TIMBERMAW, repName = "Timbermaw Hold" },
+}
+ns.TURN_IN_ITEMS = TURN_IN_ITEMS
+
+-- your standing with a faction (1 Hated .. 8 Exalted), or nil if the game can't say
+local function standing(factionID)
+    local R = C_Reputation
+    if R and R.GetFactionDataByID then
+        local ok, d = pcall(R.GetFactionDataByID, factionID)
+        if ok and type(d) == "table" and type(usable(d.reaction)) == "number" then return d.reaction end
+    end
+    if GetFactionInfoByID then
+        local ok, _, _, st = pcall(GetFactionInfoByID, factionID)
+        if ok and type(usable(st)) == "number" then return st end
+    end
+end
+
+-- does the hand-in still pay you? true, or false and the reason it doesn't
+local function turnInPays(t)
+    if t.skill and skillRank(t.skill, t.skillSpell) <= 0 then
+        return false, t.quest .. " is only offered to players with " .. t.skillName .. "."
+    end
+    if t.rep and standing(t.rep) == EXALTED then
+        return false, "You're Exalted with " .. t.repName .. ", so " .. t.quest .. " gives you nothing more."
+    end
+    return true
+end
 
 local function currentInstance()
     if not GetInstanceInfo then return nil end
@@ -755,6 +808,33 @@ function ns.adviceLines(id, soulbound)
         return lines
     end
 
+    local turnIn, turnInWhy = TURN_IN_ITEMS[id], nil
+    if turnIn then
+        local pays, why = turnInPays(turnIn)
+        if pays then
+            local who = turnIn.who
+            if type(who) == "table" then who = who[UnitFactionGroup and UnitFactionGroup("player") or ""] end
+            add(HEAD .. verdict("keep"))
+            note(add, "Hand in " .. turnIn.per .. " at a time for " .. turnIn.quest .. " (repeatable)"
+                .. (who and (": " .. who .. ", " .. turnIn.where) or (", " .. turnIn.where)) .. ".")
+            note(add, "Each hand-in gives " .. turnIn.gives .. ".")
+            local n, per = qa.total, turnIn.per
+            if n > 0 then
+                local full, left = math.floor(n / per), n % per
+                local t
+                if full == 0 then t = "You have " .. n .. " of the " .. per .. " for a hand-in."
+                else
+                    t = "You have " .. n .. ": " .. full .. (full == 1 and " hand-in" or " hand-ins")
+                        .. (left > 0 and (", " .. left .. " toward the next") or "") .. "."
+                end
+                note(add, t)
+            end
+            if turnIn.use then note(add, turnIn.use) end
+            return lines
+        end
+        turnInWhy = why
+    end
+
     if dungeon then
         if currentInstance() == dungeon[1] then
             add(HEAD .. verdict("keep"))
@@ -768,6 +848,7 @@ function ns.adviceLines(id, soulbound)
 
     local v = ns.valueAdvice(id, info, soulbound)
     add(HEAD .. verdict(v.best))
+    if turnInWhy then note(add, turnInWhy) end
     if plan == "destroy" then
         note(add, "Your route says to get rid of it (" .. ev.title .. ").")
     elseif #qa.done > 0 then
