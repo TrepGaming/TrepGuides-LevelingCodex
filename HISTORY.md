@@ -2,6 +2,7 @@
 
 ## 2.8.1
 - **The Key to Freedom (Searing Gorge) no longer assumes you have the key.** The [Grimesilt Outhouse Key] that starts it is a random drop, so the quest is now marked optional on every route that has it. The step says which Dark Iron dwarves drop the key and that no later step needs the quest, so you can farm it or click Next to skip it. With the key, right-click it to accept the quest and the step passes by itself; the outhouse turn-in only shows while you have the quest. Before, a plain "Accept The Key to Freedom" step and the turn-in both waited for Next if you had no key.
+- **Bag advice: the Goblin Transponder says KEEP instead of DESTROY.** It's how the Horde reach Gnomeregan: with it in your bags, Scooty's pad in Booty Bay takes you to Gnomeregan and back, so you still need it after Gnomer-gooooone! is turned in. Scooty may not give you another one if you throw it away.
 
 ## 2.8.0
 **Before you update: what's different for you**

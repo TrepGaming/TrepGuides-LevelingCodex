@@ -7,6 +7,7 @@
 --    or destroy. When you have more than the quests need, it says how many are extra.
 --    Dungeon keys and boss-summoning items (DUNGEON_ITEMS) say BANK, or KEEP while you're inside
 --    that dungeon.
+--    Items you keep for good (KEEP_ITEMS, e.g. the Goblin Transponder) always say KEEP.
 -- 2. Otherwise the best payout: vendor, auction house or disenchanting. The auction price is shown for
 --    both houses after their cut (5% at your faction's house, 15% at the neutral Blackwater house), with
 --    the better one named. Auctionator keeps one price list for both houses, so TrepGuides remembers
@@ -384,6 +385,14 @@ local DUNGEON_ITEMS = {
 }
 ns.DUNGEON_ITEMS = DUNGEON_ITEMS
 
+-- items you keep for good, whatever the quests say: itemID -> the reason lines. Item IDs checked by name.
+local KEEP_ITEMS = {
+    -- Goblin Transponder, from Gnomer-gooooone! (2843): Scooty's pad in Booty Bay only works with it in your bags
+    [9173] = { "Scooty's pad in Booty Bay takes you to Gnomeregan and back while it's in your bags.",
+               "Scooty may not give you another one." },
+}
+ns.KEEP_ITEMS = KEEP_ITEMS
+
 local function currentInstance()
     if not GetInstanceInfo then return nil end
     local ok, _, kind, _, _, _, _, _, id = pcall(GetInstanceInfo)
@@ -701,6 +710,11 @@ function ns.adviceLines(id, soulbound)
     local lines = {}
     local function add(s) lines[#lines + 1] = s end
     local dungeon = DUNGEON_ITEMS[id]
+    if KEEP_ITEMS[id] then
+        add(HEAD .. verdict("keep"))
+        for _, why in ipairs(KEEP_ITEMS[id]) do note(add, why) end
+        return lines
+    end
     local plan, ev
     if not (#qa.done > 0 and #qa.needs == 0) then   -- its quests are all turned in: that wins over the bank steps
         plan, ev = ns.routePlan(id, playerLevel())
