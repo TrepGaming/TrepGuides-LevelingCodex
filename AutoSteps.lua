@@ -1,7 +1,7 @@
 -- Passes a TrepGuides note step by itself once the game shows it is done, so you don't have to
 -- click Next: items destroyed, banked or taken out of the bank, items collected or bought, spells
 -- trained, a level reached, quests abandoned, an item equipped, a flight landed, a flight path
--- learned, your hearthstone set or used, a death skip taken, a zone reached.
+-- learned, your hearthstone set or used, a death skip taken, a zone reached, an optional quest taken.
 -- Leveling Codex passes its own step kinds by itself (flights, flight paths, hearthstone, level, abandon)
 -- but treats every note of a guide pack as "click Next". The guide files say what to check on those
 -- notes (Register.lua files it in ns.checkOf), and this file checks the current step the way Codex
@@ -19,7 +19,7 @@ local function try(fn, ...)
     if ok then return a, b, c, d end
 end
 
-local KEYS = { "dx", "bd", "bw", "it", "tr", "ta", "lv", "ab", "eq", "zn", "hs", "dk", "fly", "fp", "bind" }
+local KEYS = { "qa", "dx", "bd", "bw", "it", "tr", "ta", "lv", "ab", "eq", "zn", "hs", "dk", "fly", "fp", "bind" }
 
 -- A step's f table holds a check (Register.lua asks before filing it).
 function ns.isCheck(f)
@@ -140,6 +140,13 @@ local mark = {}
 
 -- Checks that only need the game's state now. Returns why it is done, or nil.
 local function stateDone(f)
+    if f.qa then   -- an optional pickup (e.g. a quest started by a random drop): you have it, or it's done
+        local inLog = questsInLog()
+        for _, id in ipairs(f.qa) do
+            if inLog[id] or questDone(id) then return "you have the quest" end
+        end
+        return
+    end
     if f.dx then
         for _, id in ipairs(f.dx) do if bagCount(id) > 0 then return end end
         return "the items are gone from your bags"

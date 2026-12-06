@@ -823,7 +823,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g020-50-51-
   {k="complete",t="Click the Sentry Blazer atop the tower.",q=3463,n="Set Them Ablaze!",m=1427,x=50.07,y=54.74},
   {k="complete",t="Kill Margol the Rager. Loot him for [Margol's Horn]. Use [Margol's Horn] to start the quest. Let him cast [Chained Bolt] from range as they do very little damage.",q=3181,n="The Horn of the Beast",m=1427,x=72.86,y=79.92},
   {k="accept",t="Accept The Horn of the Beast.",q=3181,n="The Horn of the Beast",m=1427,x=72.86,y=79.92},
-  {k="accept",t="Use the [Grimesilt Outhouse Key] to start the quest. (Depends on the items in your bags)",q=4451,n="The Key to Freedom",m=1427,x=65.59,y=62.17},
+  {k="note",t="Optional: if you have a [Grimesilt Outhouse Key], right-click it in your bags to accept The Key to Freedom. No key? It's a random drop from Dark Iron Taskmasters, Slavers, Steamsmiths, Lookouts, Sentries, Marksmen and Kidnappers in Searing Gorge, and can take a while. No later step needs this quest, so click Next to skip it.",n="The Key to Freedom (optional)",m=1427,x=65.59,y=62.17,f={qa={4451}}},
   {k="accept",t="Click the Wooden Outhouse. (Only if you have the key to freedom)",q=4449,n="Caught!",m=1427,x=65.59,y=62.17,f={o=4451}},
   {k="turnin",t="Turn in The Key to Freedom. (Only if you have the key to freedom)",q=4451,n="The Key to Freedom",m=1427,x=65.59,y=62.17,f={o=4451}},
   {k="accept",t="Click the Wooden Outhouse.",q=4449,n="Caught!",m=1427,x=65.59,y=62.17},

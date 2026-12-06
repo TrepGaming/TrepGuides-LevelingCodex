@@ -1,5 +1,8 @@
 # Version history
 
+## 2.8.1
+- **The Key to Freedom (Searing Gorge) no longer assumes you have the key.** The [Grimesilt Outhouse Key] that starts it is a random drop, so the quest is now marked optional on every route that has it. The step says which Dark Iron dwarves drop the key and that no later step needs the quest, so you can farm it or click Next to skip it. With the key, right-click it to accept the quest and the step passes by itself; the outhouse turn-in only shows while you have the quest. Before, a plain "Accept The Key to Freedom" step and the turn-in both waited for Next if you had no key.
+
 ## 2.8.0
 **Before you update: what's different for you**
 - **You need Leveling Codex 0.37.0 or newer.** With an older Leveling Codex, no TrepGuides guides load at all; `/tgc status` and the About tab say to update it. If you use the CurseForge app, update Leveling Codex along with TrepGuides.
