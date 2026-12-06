@@ -747,7 +747,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g017-19-20-redr
   {k="note",t="Talk to Larimaine. (Level 20+)",n="Train spells",m=1453,x=50.38,y=85.99,w={Class="MAGE"},f={tr={3561}}},
   {k="accept",t="Talk to Argos Nightwhisper.",q=3765,n="The Corruption Abroad",m=1453,x=36.24,y=67.61},
   {k="note",t="Talk to Duthorian Rall. He will give you the [Tome of Valor]. Use the [Tome of Valor] to start the quest.",n="Collect items",m=1453,x=50.47,y=47.47,w={Class="PALADIN"},f={it={6776,1},iq={1649}}},
-  {k="accept",t="Accept The Tome of Valor.",q=1649,n="The Tome of Valor",m=1453,x=50.47,y=47.47,w={Class="PALADIN"}},
+  {k="accept",t="Accept The Tome of Valor: right-click the [Tome of Valor] in your bags to start it.",q=1649,n="The Tome of Valor",m=1453,x=50.47,y=47.47,w={Class="PALADIN"}},
   {k="turnin",t="Talk to Duthorian Rall.",q=1649,n="The Tome of Valor",m=1453,x=50.47,y=47.47,w={Class="PALADIN"}},
   {k="accept",t="Accept The Tome of Valor.",q=1650,n="The Tome of Valor",m=1453,x=50.47,y=47.47,w={Class="PALADIN"}},
   {k="goto",t="Talk to Arthur the Faithful. Train your class spells.",n="Travel",m=1453,x=49.6,y=49.83,w={Class="PALADIN"}},

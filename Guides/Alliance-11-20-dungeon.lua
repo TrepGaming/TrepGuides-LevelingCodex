@@ -616,7 +616,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g018-19
   {k="complete",t="Kill Sneed. Loot him for the Gnoam Sprecklesprocket. Along the way: Red Silk Bandanas.",q=2040,n="Underground Assault"},
   {k="complete",t="Kill Edwin VanCleef. Loot him for his Head and [An Unsent Letter]. Use [An Unsent Letter] to start the quest.",q=166,n="The Defias Brotherhood"},
   {k="note",t="Collect the listed items.",n="Collect items",f={it={2874,1},iq={373}}},
-  {k="accept",t="Accept The Unsent Letter.",q=373,n="The Unsent Letter"},
+  {k="accept",t="Accept The Unsent Letter: right-click the [An Unsent Letter] in your bags to start it.",q=373,n="The Unsent Letter"},
   {k="accept",t="Talk to Captain Grayson. (Depends on the items in your bags)",q=104,n="The Coastal Menace",m=1436,x=30.01,y=86.02},
   {k="accept",t="Accept Keeper of the Flame. (Depends on the items in your bags)",q=103,n="Keeper of the Flame",m=1436,x=30.01,y=86.02},
   {k="turnin",t="Turn in Keeper of the Flame. (Depends on the items in your bags)",q=103,n="Keeper of the Flame",m=1436,x=30.01,y=86.02},

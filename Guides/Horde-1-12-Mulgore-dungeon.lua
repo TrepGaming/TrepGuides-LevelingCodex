@@ -49,7 +49,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g003-1-6-m
   {k="complete",t="Kill Battleboars. Loot them for their Flanks and Snouts.",q=780,n="The Battleboars",m=1412,x=53.75,y=84.51},
   {k="complete",t="Kill Chief Sharptusk Thornmantle inside the big hut. Loot him for his Head. Along the way: Rite of Strength, Call of Earth.",q=3376,n="Break Sharptusk!",m=1412,x=61.03,y=78},
   {k="note",t="Loot the [Dirt-stained Map] on the ground. Use it to start the quest.",n="Collect items",m=1412,x=59.8,y=82.2,f={it={4851,1},iq={781}}},
-  {k="accept",t="Accept Attack on Camp Narache.",q=781,n="Attack on Camp Narache",m=1412,x=59.8,y=82.2},
+  {k="accept",t="Accept Attack on Camp Narache: right-click the [Dirt-stained Map] in your bags to start it.",q=781,n="Attack on Camp Narache",m=1412,x=59.8,y=82.2},
   {k="complete",t="Kill Bristleback Quilboars. Loot them for their Belts. Along the way: Call of Earth.",q=757,n="Rite of Strength",m=1412,x=60.38,y=78.56},
   {k="complete",t="Kill Bristleback Shamans. Loot them for their Salves.",q=1519,n="Call of Earth",m=1412,x=60.32,y=80.07,w={Class="SHAMAN"}},
   {k="note",t="Grind to 880+/2800xp. Grind until level 5 + 880 xp.",n="Level up",m=1412,x=60.42,y=80.02,w={ClassNot="SHAMAN"},f={lv=5,xp=880}},

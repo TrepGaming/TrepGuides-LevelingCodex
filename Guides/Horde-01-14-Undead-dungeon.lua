@@ -594,7 +594,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g011-12-14
   {k="getfp",t="Talk to Doras. Don't fly anywhere!",n="Flight path",m=1454,x=45.13,y=63.89,fl="Orgrimmar, Durotar",w={Race="Scourge"},d={"RFC"}},
   {k="accept",t="Talk to Thrall.",q=5726,n="Hidden Enemies",m=1454,x=31.74,y=37.82,w={Race={"Scourge","Skyborne"}},d={"RFC"}},
   {k="complete",t="Kill Gazz'uz. Loot him for his [Eye of Burning Shadow]. Use the [Eye of Burning Shadow] to start the quest. Use LoS (line of sight) to avoid Gazz'uz his Shadow Bolts. You can run to bodies of water found within the cave to evade the Voidwalker after killing Gazz'uz. Be careful as he is difficult. You can skip this quest if you need.",q=832,n="Burning Shadows",m=1411,x=51.8,y=10,w={Race={"Scourge","Skyborne"}},d={"RFC"}},
-  {k="accept",t="Accept Burning Shadows.",q=832,n="Burning Shadows",m=1411,x=51.8,y=10,w={Race={"Scourge","Skyborne"}},d={"RFC"}},
+  {k="accept",t="Accept Burning Shadows: right-click the [Eye of Burning Shadow] in your bags to start it.",q=832,n="Burning Shadows",m=1411,x=51.8,y=10,w={Race={"Scourge","Skyborne"}},d={"RFC"}},
   {k="complete",t="Kill Burning Blade Orcs. Loot them for a Lieutenant's Insignia. This is a pre-quest for RFC. It has a low droprate.",q=5726,n="Hidden Enemies",m=1411,x=53.77,y=8.87,w={Race={"Scourge","Skyborne"}},d={"RFC"}},
   {k="hearth",t="Use your Hearthstone.",n="Hearthstone",b="Razor Hill",w={Not={Race="Scourge"},AllOf={{Not={Race="Skyborne"}}}}},
   {k="note",t="Talk to Kaplak. (Level 14+)",n="Train spells",m=1411,x=51.98,y=43.69,w={Class="ROGUE"},f={tr={1758}}},

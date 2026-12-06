@@ -27,7 +27,7 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g001-onyxia-at
   {k="accept",t="Accept Abandoned Hope. (Only if you finished dragonkin menace)",q=4242,n="Abandoned Hope",f={d=4182}},
   {k="turnin",t="Talk to Marshal Maxwell. The quest chain will stop here until you find [A Crumpled Up Note] at BRD. (Only if you finished dragonkin menace)",q=4242,n="Abandoned Hope",m=1428,x=84.74,y=69.02,f={d=4182}},
   {k="complete",t="Kill Dwarves at BRD. Loot them for [A Crumpled Up Note]. Use [A Crumpled Up Note] to start the quest. It is important you do this before killing bosses General Angerforge and Golem Lord Argelmach. If you still have not found this by now clear around the Detention Block until it drops. (Only if you finished abandoned hope)",q=4264,n="A Crumpled Up Note",m=1415,x=48.07,y=62.42,f={d=4242}},
-  {k="accept",t="Accept A Crumpled Up Note. (Only if you finished abandoned hope)",q=4264,n="A Crumpled Up Note",f={d=4242}},
+  {k="accept",t="Accept A Crumpled Up Note: right-click the [A Crumpled Up Note] in your bags to start it. (Only if you finished abandoned hope)",q=4264,n="A Crumpled Up Note",f={d=4242}},
   {k="turnin",t="Talk to Marshal Windsor. (Only if you have a crumpled up note)",q=4264,n="A Crumpled Up Note",f={o=4264}},
   {k="accept",t="Accept A Shred of Hope. (Only if you finished a crumpled up note)",q=4282,n="A Shred of Hope",f={d=4264}},
   {k="accept",t="Talk to Marshal Windsor. (Only if you finished a crumpled up note)",q=4282,n="A Shred of Hope",f={d=4264}},
