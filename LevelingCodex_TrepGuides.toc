@@ -43,3 +43,4 @@ QuestHelp.lua
 AutoSteps.lua
 BagAdvisor.lua
 Settings.lua
+Flights.lua
