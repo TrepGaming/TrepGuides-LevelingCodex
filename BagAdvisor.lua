@@ -10,9 +10,10 @@
 --    Items you keep for good (KEEP_ITEMS, e.g. the Goblin Transponder) always say KEEP.
 -- 2. Otherwise the best payout: vendor, auction house or disenchanting. The auction price is shown for
 --    both houses after their cut (5% at your faction's house, 15% at the neutral Blackwater house), with
---    the better one named. Auctionator keeps one price list for both houses, so TrepGuides remembers
---    which house you were at on each day and files each scanned price under that house. Auction prices
---    come from Auctionator's scan data or TradeSkillMaster; without either, only the vendor price is known.
+--    the better one highlighted. Each house's price is TrepGuides' own (AuctionScan.lua: any scan or
+--    search made at that house, whichever addon made it) or Goldwright's, the newer of the two. With
+--    neither, Auctionator's or TradeSkillMaster's single price is shown as "house unknown"; with no
+--    price at all, only the vendor price.
 --
 -- Everything is read-only and guarded: a missing or changed API means a line is left out, never an error.
 local addonName, ns = ...
@@ -178,12 +179,11 @@ end
 
 local watch = CreateFrame("Frame")
 for _, ev in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_ACCEPTED", "QUEST_REMOVED", "SKILL_LINES_CHANGED",
-                      "PLAYER_LEVEL_UP", "AUCTION_HOUSE_SHOW" }) do
+                      "PLAYER_LEVEL_UP" }) do
     pcall(watch.RegisterEvent, watch, ev)
 end
 watch:SetScript("OnEvent", function(_, ev)
     if ev == "SKILL_LINES_CHANGED" then hasEnchantingCache = nil
-    elseif ev == "AUCTION_HOUSE_SHOW" then if ns.noteAuctionVisit then pcall(ns.noteAuctionVisit) end
     else logCache = nil end
 end)
 
@@ -228,7 +228,11 @@ local function goldwrightPrices(id, link)
         out.cut.neutral = tonumber(GW.CUT.N) or out.cut.neutral
     end
     local function price(d) local v = d and (d.mv or d.min); return (type(v) == "number" and v > 0) and v or nil end
-    if data then out.fac, out.neu = price(data[side]), price(data.N) end
+    if data then
+        out.fac, out.neu = price(data[side]), price(data.N)
+        out.facAt = data[side] and tonumber(data[side].at)   -- its data pack's or its own scan's time
+        out.neuAt = data.N and tonumber(data.N.at)
+    end
     out.ah = out.fac or out.neu
     if GW.DisenchantValue then
         local ok4, dv = pcall(GW.DisenchantValue, id, side)
@@ -284,17 +288,36 @@ function ns.priceSourceName()
     return g or a or t
 end
 
--- Auto: Goldwright first (it knows each house's own price), then Auctionator, then TSM.
-local function prices(id, link)
+-- Each house's price: TrepGuides' own (AuctionScan.lua) or Goldwright's, whichever is newer. Goldwright is
+-- used with the source on Auto or Goldwright. With no price for either house, Auctionator's or TSM's single
+-- price (Auto, or the one picked), shown as "house unknown". Disenchant values come from the same sources.
+-- Returns { faction = { p, at, src }, neutral = ..., shared = { p, age, src }, de = copper, cut = {...} }.
+function ns.auctionPrices(id, link)
     local pref = ns.priceSourcePref()
-    if pref == "goldwright" then return goldwrightPrices(id, link) end
-    if pref == "auctionator" then return auctionatorPrices(link) end
-    if pref == "tsm" then return tsmPrices(link) end
-    local g = goldwrightPrices(id, link)
-    if g and (g.ah or g.de) then return g end
-    local a = auctionatorPrices(link)
-    if a and (a.ah or a.de) then return a end
-    return tsmPrices(link) or a or g
+    local out = { cut = { faction = CUT.faction, neutral = CUT.neutral } }
+    local g = (pref == "auto" or pref == "goldwright") and goldwrightPrices(id, link) or nil
+    if g then out.cut = g.cut end
+    for _, hs in ipairs({ "faction", "neutral" }) do
+        local own, ownAt
+        if ns.ownPrice then own, ownAt = ns.ownPrice(hs, id) end
+        local gp = g and (hs == "faction" and g.fac or g.neu)
+        local gat = g and (hs == "faction" and g.facAt or g.neuAt) or 0
+        if own and (not gp or ownAt >= gat) then out[hs] = { p = own, at = ownAt, src = "TrepGuides" }
+        elseif gp then out[hs] = { p = gp, at = gat > 0 and gat or nil, src = "Goldwright" } end
+    end
+    out.de = g and g.de
+    local others = {}
+    if pref == "auto" or pref == "auctionator" then others[#others + 1] = auctionatorPrices end
+    if pref == "auto" or pref == "tsm" then others[#others + 1] = tsmPrices end
+    for _, f in ipairs(others) do
+        if out.de and (out.faction or out.neutral or out.shared) then break end
+        local s = f(link)
+        if s then
+            if s.ah and not (out.faction or out.neutral or out.shared) then out.shared = { p = s.ah, age = s.age, src = s.source } end
+            out.de = out.de or s.de
+        end
+    end
+    return out
 end
 
 -- which auction house: faction or Blackwater -----------------------------------------------------------
@@ -304,10 +327,6 @@ local NEUTRAL_TOWNS = { ["Gadgetzan"] = true, ["Booty Bay"] = true, ["Everlook"]
 local NEUTRAL_ZONES = { [1446] = true, [1434] = true, [1452] = true }   -- Tanaris, Stranglethorn Vale, Winterspring
 local NEUTRAL_ZONE_NAMES = { ["Tanaris"] = true, ["Stranglethorn Vale"] = true, ["Winterspring"] = true }
 local UNSURE_ZONES = { [2521] = true, [2665] = true }                   -- Zephras Isle
-local KEEP_DAYS = 30
-
-local function today() return math.floor((time and time() or 0) / 86400) end
-
 function ns.currentHouse()
     local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
     map = usable(map)
@@ -319,52 +338,6 @@ function ns.currentHouse()
         return "neutral"
     end
     return "faction"
-end
-
-local function memory()
-    local db = ns.db()
-    db.ahMemory = db.ahMemory or {}
-    local key = tostring(GetRealmName and GetRealmName() or "?") .. "|" .. tostring(UnitFactionGroup("player"))
-    local m = db.ahMemory[key]
-    if not m then m = { visits = {}, faction = {}, neutral = {} }; db.ahMemory[key] = m end
-    return m
-end
-
--- AUCTION_HOUSE_SHOW: remember which house you were at today (the last one visited counts).
-function ns.noteAuctionVisit()
-    local house = ns.currentHouse()
-    if not house then return end
-    local m, d = memory(), today()
-    m.visits[d] = house
-    for day in pairs(m.visits) do if day < d - KEEP_DAYS then m.visits[day] = nil end end
-end
-
--- Price per house (before the cut). A scanned price is filed under the house you visited on the scan day.
--- Returns { faction = p|nil, neutral = p|nil, shared = true when neither house is known yet }.
-local function housePrices(id, p)
-    local out = {}
-    if not (p and p.ah) then return out end
-    if p.source ~= "Auctionator" then   -- TSM's market value isn't per house
-        out.faction, out.neutral, out.shared = p.ah, p.ah, true
-        return out
-    end
-    local m, d = memory(), today()
-    if p.age then
-        local day = d - p.age
-        local house = m.visits[day]
-        if house then
-            local cur = m[house][id]
-            if not cur or cur[2] <= day then m[house][id] = { p.ah, day } end
-        end
-    end
-    for _, h in ipairs({ "faction", "neutral" }) do
-        local cur = m[h][id]
-        if cur and cur[2] >= d - KEEP_DAYS then out[h] = cur[1] elseif cur then m[h][id] = nil end
-    end
-    if not out.faction and not out.neutral then
-        out.faction, out.neutral, out.shared = p.ah, p.ah, true
-    end
-    return out
 end
 
 -- dungeon keys and boss summons --------------------------------------------------------------------------
@@ -578,25 +551,24 @@ function ns.valueAdvice(id, info, soulbound)
     -- an alt or a friend can only disenchant what you can hand over: not soulbound (Bind on Equip, or
     -- on the account for your own alts)
     local canPass = soulbound ~= true and info.bind ~= BIND_PICKUP and info.bind ~= BIND_QUEST
-    local p = info.link and prices(id, info.link)
-    v.source, v.age, v.tradable = p and p.source, p and p.age, tradable
-    v.cutF = (p and p.cut and p.cut.faction) or CUT.faction
-    v.cutN = (p and p.cut and p.cut.neutral) or CUT.neutral
-    if p and p.perHouse and tradable then        -- Goldwright: each house's own price and measured cut
-        if p.fac then v.fac = math.floor(p.fac * (1 - p.cut.faction)) end
-        if p.neu then v.neu = math.floor(p.neu * (1 - p.cut.neutral)) end
+    local p = info.link and ns.auctionPrices(id, info.link)
+    v.tradable = tradable
+    v.source = p and (p.faction or p.neutral or p.shared) and true or nil   -- an auction price exists (soulbound note)
+    v.cutF = (p and p.cut.faction) or CUT.faction
+    v.cutN = (p and p.cut.neutral) or CUT.neutral
+    if p and tradable then
+        if p.faction then v.fac, v.facAt, v.facSrc = math.floor(p.faction.p * (1 - v.cutF)), p.faction.at, p.faction.src end
+        if p.neutral then v.neu, v.neuAt, v.neuSrc = math.floor(p.neutral.p * (1 - v.cutN)), p.neutral.at, p.neutral.src end
         if v.fac and (not v.neu or v.fac >= v.neu) then v.ah, v.house = v.fac, "faction"
-        elseif v.neu then v.ah, v.house = v.neu, "neutral" end
-    elseif p and p.ah and tradable then
-        local hp = housePrices(id, p)
-        v.shared = hp.shared
-        if hp.faction then v.fac = math.floor(hp.faction * (1 - CUT.faction)) end
-        if hp.neutral then v.neu = math.floor(hp.neutral * (1 - CUT.neutral)) end
-        if v.fac and (not v.neu or v.fac >= v.neu) then v.ah, v.house = v.fac, "faction"
-        elseif v.neu then v.ah, v.house = v.neu, "neutral" end
+        elseif v.neu then v.ah, v.house = v.neu, "neutral"
+        elseif p.shared then   -- one price for both houses: valued after the larger (Blackwater) cut
+            v.shared = math.floor(p.shared.p * (1 - CUT.neutral))
+            v.sharedSrc, v.sharedAge = p.shared.src, p.shared.age
+            v.ah, v.house = v.shared, "shared"
+        end
     end
     if p and p.de then   -- materials go to the auction house: the faction house's cut
-        v.de = math.floor(p.de * (1 - ((p.cut and p.cut.faction) or CUT.faction)))
+        v.de = math.floor(p.de * (1 - v.cutF))
         v.deOK = hasEnchanting() or (ns.deWithoutSkill() and canPass)
         v.deWhy = not v.deOK and (canPass and "needs an enchanter" or "soulbound: only an enchanter can disenchant it themselves")
     end
@@ -682,16 +654,23 @@ local function valueRows(add, v, n, indent)
     local function row(kind, text)
         add(indent .. (kind and VERDICT[kind][2] or GREY) .. text .. "|r")
     end
-    local age = (v.age and v.age > 2) and (", scan " .. v.age .. " days old") or ""
     if v.vendor > 0 then row(v.best == "vendor" and "vendor", "Vendor " .. money(v.vendor)) end
+    local pick = v.best == "ah" and v.house
+    local function seen(at, src)
+        if not at then return src == "Goldwright" and ", Goldwright" or "" end
+        return (src == "Goldwright" and ", Goldwright " or ", seen ") .. ns.agoText(at)
+    end
     if v.fac or v.neu then
-        local pick = v.best == "ah" and v.house
-        local function house(key, label, value, cut)
+        local function house(key, label, value, cut, at, src)
             if not value then return row(nil, label .. " not scanned yet") end
-            row(pick == key and "ah", label .. " " .. money(value) .. " (after " .. pct(cut) .. " cut" .. age .. ")")
+            row(pick == key and "ah", label .. " " .. money(value) .. " (after " .. pct(cut) .. " cut" .. seen(at, src) .. ")")
         end
-        house("faction", "Faction AH", v.fac, v.cutF)
-        house("neutral", "Blackwater AH", v.neu, v.cutN)
+        house("faction", "Faction AH", v.fac, v.cutF, v.facAt, v.facSrc)
+        house("neutral", "Blackwater AH", v.neu, v.cutN, v.neuAt, v.neuSrc)
+    elseif v.shared then
+        local age = (v.sharedAge and v.sharedAge > 0) and (", " .. v.sharedAge .. " days old") or ""
+        row(pick == "shared" and "ah", "Auction house " .. money(v.shared) .. " (house unknown: " .. tostring(v.sharedSrc)
+            .. " price after 15% cut" .. age .. ")")
     end
     if v.de then
         row(v.best == "de" and "de", "Disenchant " .. money(v.de) .. " in materials" .. (v.deOK and "" or (" (" .. (v.deWhy or "needs an enchanter") .. ")")))
@@ -881,6 +860,16 @@ function ns.explainItem(id)
     say("Quest log (" .. #log.list .. "): " .. table.concat(t, ", "))
     local bank = routeBank[id]
     say("Route bank steps for it: " .. (bank and #bank or 0) .. (bank and (", plan: " .. tostring((ns.routePlan(id, playerLevel())))) or ""))
+    if info and info.link then
+        local ok, p = pcall(ns.auctionPrices, id, info.link)
+        local function one(h)
+            local e = ok and p[h]
+            return e and (money(e.p) .. " (" .. e.src .. (e.at and (", " .. ns.agoText(e.at)) or "") .. ")") or "none"
+        end
+        say("Auction prices before the cut (source " .. ns.priceSourcePref() .. "): Faction AH " .. one("faction") .. ", Blackwater " .. one("neutral")
+            .. ((ok and p.shared) and (", house unknown " .. money(p.shared.p) .. " (" .. tostring(p.shared.src) .. ")") or "")
+            .. (ok and "" or (" - error: " .. tostring(p))))
+    end
     if info then
         local ok, lines = pcall(ns.adviceLines, id, nil)
         if not ok then say("Advice error: " .. tostring(lines))

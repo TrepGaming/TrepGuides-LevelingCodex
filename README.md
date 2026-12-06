@@ -69,7 +69,10 @@ Hover any item in your bags (any bag addon works) and TrepGuides adds one word t
 
 Under the word you get the reason, plus a row for each price that exists: **Vendor**, **Faction AH**, **Blackwater AH** (each after its 5% or 15% cut) and **Disenchant**. The row to use is drawn in the word's colour.
 
-- **Prices** come from **Goldwright**, **Auctionator** or **TradeSkillMaster**, whichever you have. Without any of them, you see vendor prices only.
+- **Prices are kept for each auction house.** TrepGuides saves the lowest price it sees at your faction's house and at Blackwater (Gadgetzan, Booty Bay, Everlook), with when it saw it. Every scan or search at the auction house counts, whichever addon makes it: Auctionator's scan, a full scan by any addon, TrepGuides' own **auction scan panel**, or a search in the default auction window. No auction addon is needed.
+- **The auction scan panel** opens beside the auction window: a Scan button for the house you're at, and how many prices are saved for each house and when each was last scanned. Close it and it stays closed until you click the **TrepGuides Scan** tab under the auction window.
+- **No auction addon?** TrepGuides scans the auction house by itself when you open it (at most once per 15 minutes: the game allows one full scan per 15 minutes per account). You can turn this off.
+- **Goldwright** adds its daily prices for every house: for each house, the newer of Goldwright's price and your own is used. With no price for either house, Auctionator's or TradeSkillMaster's single price is shown as "house unknown".
 - **Your route's bank stops** count: an item the route banks now and takes out later says so, with the level and guide.
 - **Disenchanting** is only suggested when this character has Enchanting. You can switch on suggestions for an alt or a friend who disenchants for you, but those only cover items you can hand over: Bind on Equip, or bound to your account. A soulbound item is only suggested on a character with Enchanting.
 - **QuestieDB** lets TrepGuides recognise quest items the guides never name, such as items a quest giver hands you. TrepGuides doesn't copy any of its data; it reads QuestieDB in your game.
@@ -88,7 +91,7 @@ The settings window follows your Leveling Codex theme: Forever, Codex, or the Ex
 
 **Dungeons:** tick the dungeons the Dungeon Leveling route should include. Unticked dungeons are left out, and the route takes you around them instead.
 
-**Bags:** turn the advice on or off, show it only for items you own or on every item tooltip, pick a price source, and allow disenchant suggestions for an alt or a friend.
+**Bags:** turn the advice on or off, show it only for items you own or on every item tooltip, pick what fills in when you haven't scanned a house, show or hide the **TrepGuides Scan** tab on the auction window, scan by itself when no auction addon is loaded, and allow disenchant suggestions for an alt or a friend.
 
 **About:** your version, your Leveling Codex version, and a link for updates.
 
@@ -108,6 +111,7 @@ Route, dungeon and next-guide changes take effect when the game loads the guides
 | `/tgc auto` | Turn "start the next guide" on or off |
 | `/tgc steps` | Turn "pass steps the game shows are done" on or off |
 | `/tgc bags` | Open the Bags tab |
+| `/tgc scan` | Full scan of the auction house you're at |
 | `/tgc item` | Show what the bag advice knows about the last item you hovered |
 | `/tgc debug` | The guide you're on, the guide that comes next, and the steps that passed by themselves |
 

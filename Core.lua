@@ -130,6 +130,8 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if ns.openSettings then ns.openSettings("Dungeons") end
     elseif msg == "bags" then
         if ns.openSettings then ns.openSettings("Bags") end
+    elseif msg == "scan" then
+        if ns.scanCommand then ns.scanCommand() end
     elseif msg == "item" or msg:match("^item%s") then
         for _, line in ipairs(ns.explainItem and ns.explainItem(msg:match("^item%s+(%d+)")) or { "Bag advice isn't loaded." }) do ns.say(line) end
     elseif msg == "debug" then
@@ -168,7 +170,7 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if d then ns.say(d.name .. " " .. state:upper() .. "." .. (ns.needsReload() and " Type /reload to apply." or ""))
         else ns.say("Use /tgc dungeon <TAG> on|off. /tgc dungeons list shows the tags.") end
     else
-        ns.say("/tgc (settings), /tgc dungeons, /tgc bags, /tgc status (version and about), /tgc route dungeon|speed" .. (ns.isMage() and "|aoe" or "")
+        ns.say("/tgc (settings), /tgc dungeons, /tgc bags, /tgc scan (at the auction house), /tgc status (version and about), /tgc route dungeon|speed" .. (ns.isMage() and "|aoe" or "")
             .. ", /tgc auto, /tgc steps, /tgc dungeon <TAG> on|off")
     end
 end

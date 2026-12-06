@@ -116,6 +116,9 @@ local function heading(parent, label, x, y)
     return fs
 end
 
+-- the same look for the Scan panel on the auction window (AuctionScan.lua)
+ns.uiKit = { C = C, tex = tex, text = text, border = border, button = button, option = option }
+
 local function refresh()
     if not panel then return end
     local route = ns.routeMode()
@@ -144,8 +147,10 @@ local function refresh()
     panel.bagDE:SetChecked(ns.deWithoutSkill and ns.deWithoutSkill())
     for k, b in pairs(panel.sourceButtons) do b:SetActive(ns.priceSourcePref and k == ns.priceSourcePref()) end
     local src = ns.priceSourceName and ns.priceSourceName()
-    panel.bagSource:SetText(src and ("Auction prices from: " .. src .. ". Scan the auction house now and then to keep them fresh.")
-        or "|cffff7f00No auction price addon found.|r Install Goldwright or Auctionator (or TradeSkillMaster); until then only vendor prices are shown.")
+    panel.bagSource:SetText("Your own scans and searches at each house come first" .. (src and (", then " .. src) or "")
+        .. ". " .. (ns.auctionAddonLoaded and ns.auctionAddonLoaded() and "" or "No auction addon is needed: TrepGuides can scan by itself."))
+    if panel.scanTab then panel.scanTab:SetChecked(ns.scanTabOn()) end
+    if panel.autoScan then panel.autoScan:SetChecked(ns.autoScanOn()) end
     for name, b in pairs(panel.tabs) do b:SetActive(name == activeTab) end
     for name, page in pairs(panel.pages) do page:SetShown(name == activeTab) end
 end
@@ -300,7 +305,7 @@ local function build()
     f.bagOwned:SetPoint("TOPLEFT", 4, -66)
     heading(bg, "AUCTION HOUSE", 0, -112)
     local srcl = text(bg, "GameFontHighlight", "light")
-    srcl:SetPoint("TOPLEFT", 4, -136); srcl:SetText("Prices from:")
+    srcl:SetPoint("TOPLEFT", 4, -136); srcl:SetText("Fill in with:")
     f.sourceButtons = {}
     local hx2 = 0
     for _, p in ipairs({ { "auto", "Auto" }, { "goldwright", "Goldwright" }, { "auctionator", "Auctionator" }, { "tsm", "TSM" } }) do
@@ -310,16 +315,19 @@ local function build()
         f.sourceButtons[p[1]] = b
     end
     f.bagSource = text(bg, "GameFontHighlightSmall", "dim")
-    f.bagSource:SetPoint("TOPLEFT", 4, -162); f.bagSource:SetWidth(W - 50); f.bagSource:SetJustifyH("LEFT")
-    f.bagDE = option(bg, "Suggest disenchanting even without Enchanting", "For Bind on Equip items an alt or a friend can disenchant for you. Soulbound items: only on an enchanter.",
+    f.bagSource:SetPoint("TOPLEFT", 4, -160); f.bagSource:SetWidth(W - 50); f.bagSource:SetJustifyH("LEFT")
+    f.scanTab = option(bg, "Show the TrepGuides Scan tab on the auction window", "Its Scan button scans the house you're at.",
+        false, function() ns.setScanTab(not ns.scanTabOn()); refresh() end)
+    f.scanTab:SetPoint("TOPLEFT", 4, -188)
+    f.autoScan = option(bg, "Scan by itself when no auction addon is loaded", "When the auction house opens, at most once per 15 minutes.",
+        false, function() ns.setAutoScan(not ns.autoScanOn()); refresh() end)
+    f.autoScan:SetPoint("TOPLEFT", 4, -226)
+    f.bagDE = option(bg, "Suggest disenchanting even without Enchanting", "For Bind on Equip items an alt or a friend can disenchant for you.",
         false, function() ns.setDeWithoutSkill(not ns.deWithoutSkill()); refresh() end)
-    f.bagDE:SetPoint("TOPLEFT", 4, -198)
+    f.bagDE:SetPoint("TOPLEFT", 4, -264)
     local bnote = text(bg, "GameFontHighlightSmall", "dim")
-    bnote:SetPoint("TOPLEFT", 4, -242); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
-    bnote:SetText("Auction prices are shown for your faction's house (5% cut) and Blackwater (15% cut), after the cut; "
-        .. "the row to use is highlighted. Goldwright knows each house's price. Auctionator keeps one list for both, so "
-        .. "TrepGuides files each scan under the house you visited that day: scan at both to compare them. Quest items are checked against your quest log and the guides on your route; "
-        .. "an item for a quest more than 3 levels away, or a dungeon key, is marked BANK.")
+    bnote:SetPoint("TOPLEFT", 4, -302); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
+    bnote:SetText("Prices are kept per house: scan at your faction's house and at Blackwater to compare them (after the 5% and 15% cuts).")
 
     -- About
     local a = f.pages.About
@@ -351,7 +359,7 @@ local function build()
     local credit = text(a, "GameFontHighlightSmall", "dim")
     credit:SetPoint("TOPLEFT", 4, -242); credit:SetWidth(W - 50); credit:SetJustifyH("LEFT")
     credit:SetText("Free to use and share under CC BY-NC-SA 4.0. Credits are in the NOTICE file. "
-        .. "Not affiliated with Leveling Codex. Commands: /tgc, /tgc dungeons, /tgc bags, /tgc status, /tgc debug.")
+        .. "Not affiliated with Leveling Codex. Commands: /tgc, /tgc dungeons, /tgc bags, /tgc scan, /tgc status, /tgc debug.")
 
     -- footer: status and Save / Reload
     f.status = text(f, "GameFontHighlightSmall", "gold")
