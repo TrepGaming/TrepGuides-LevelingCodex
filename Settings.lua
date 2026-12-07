@@ -168,8 +168,9 @@ local function refresh()
     end
     if panel.stepPreview and ns.hexColour then
         local item, mob = ns.hexColour(ns.itemColour()), ns.hexColour(ns.mobColour())
-        panel.stepPreview:SetText("Open |cff" .. item .. "[Torwa's Pouch]|r, then use the |cff" .. item
-            .. "[Preserved Threshadon Meat]|r. Kill |cff" .. mob .. "Lar'korwi|r as he spawns. Loot him for his Head.")
+        local npc = ns.hexColour(ns.npcColour())
+        panel.stepPreview:SetText("Talk to |cff" .. npc .. "Torwa Pathfinder|r. Open |cff" .. item .. "[Torwa's Pouch]|r, then use the |cff" .. item
+            .. "[Preserved Threshadon Meat]|r. Kill |cff" .. mob .. "Lar'korwi|r as he spawns.")
     end
     for k, b in pairs(panel.holdButtons) do b:SetActive(k == ns.holdKey()) end
     for _, b in ipairs(panel.dungeonBoxes) do b:SetChecked(ns.dungeonOn(b.tag)) end
@@ -379,7 +380,7 @@ local function build()
     local st = f.pages["Step text"]
     heading(st, "LEVELING CODEX STEP WINDOW", 0, 0)
     f.stepText = option(st, "Colour the text of TrepGuides steps",
-        "Quest names in their difficulty colour, quest items and creatures highlighted, and Along the way quests in their own section with progress bars.",
+        "Quest names in their difficulty colour; quest items, creatures and NPCs highlighted; Along the way quests in their own section with progress bars.",
         false, function() ns.setStepText(not ns.stepTextOn()); refresh(); ns.redrawSteps() end)
     f.stepText:SetPoint("TOPLEFT", 4, -24)
     f.colourRows = {}
@@ -431,15 +432,16 @@ local function build()
         f.colourRows[#f.colourRows + 1] = row
         return row
     end
-    colourRow(-84, "QUEST ITEMS", function() return ns.itemColour() end, function(...) ns.setItemColour(...) end, "Default")
-    colourRow(-140, "CREATURES", function() return ns.mobColour() end, function(...) ns.setMobColour(...) end, "Theme")
+    colourRow(-80, "QUEST ITEMS", function() return ns.itemColour() end, function(...) ns.setItemColour(...) end, "Default")
+    colourRow(-130, "CREATURES", function() return ns.mobColour() end, function(...) ns.setMobColour(...) end, "Theme")
+    colourRow(-180, "NPCS TO TALK TO", function() return ns.npcColour() end, function(...) ns.setNpcColour(...) end, "Default")
     local hint = text(st, "GameFontHighlightSmall", "dim")
-    hint:SetPoint("TOPLEFT", 4, -194); hint:SetWidth(W - 50); hint:SetJustifyH("LEFT")
+    hint:SetPoint("TOPLEFT", 4, -232); hint:SetWidth(W - 50); hint:SetJustifyH("LEFT")
     hint:SetText("Click a colour, open the colour wheel, or type six hex digits (like 66bfff) and press Enter. "
         .. "Theme uses the colour of Leveling Codex's Next step button in the theme you pick there.")
-    heading(st, "EXAMPLE", 0, -236)
+    heading(st, "EXAMPLE", 0, -270)
     f.stepPreview = text(st, "GameFontHighlightSmall", "light")
-    f.stepPreview:SetPoint("TOPLEFT", 4, -258); f.stepPreview:SetWidth(W - 50); f.stepPreview:SetJustifyH("LEFT")
+    f.stepPreview:SetPoint("TOPLEFT", 4, -290); f.stepPreview:SetWidth(W - 50); f.stepPreview:SetJustifyH("LEFT")
 
     -- About
     local a = f.pages.About

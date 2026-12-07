@@ -5,6 +5,8 @@
 --  * creature names (the ones the step's quests need, and those of the quests in your log) stand
 --    out in a colour of their own (default: the theme's button colour). The game's fonts can't do
 --    bold inside a line, so this is colour;
+--  * people to talk to ("Talk to Torwa Pathfinder", "Speak with ...", and the step's quest giver or
+--    turn-in NPC) in their own colour (default bf8cff);
 --  * [quest items] (items tied to the step's quests, along-the-way quests or quests in your log) in
 --    yellow; other brackets (spells, food, class labels) stay as they are;
 --  * Codex's "Chain: part N of M." line moves from under the title (where it touches the title band)
@@ -71,6 +73,14 @@ ns.SWATCHES = { { 1, 0.82, 0 }, { 1, 1, 0.2 }, { 1, 0.55, 0.15 }, { 1, 0.36, 0.3
     { 0.75, 0.55, 1 }, { 0.4, 0.75, 1 }, { 0.3, 0.9, 0.85 }, { 0.45, 0.9, 0.4 }, { 1, 1, 1 } }
 function ns.setItemColour(r, g, b) setColour("itemColor", r, g, b) end
 function ns.setMobColour(r, g, b) setColour("mobColor", r, g, b) end
+ns.NPC_COLOR_DEFAULT = { 0.75, 0.55, 1 }   -- bf8cff
+function ns.npcColour()
+    local r, g, b = saved("npcColor")
+    if r then return r, g, b, true end
+    local d = ns.NPC_COLOR_DEFAULT
+    return d[1], d[2], d[3], false
+end
+function ns.setNpcColour(r, g, b) setColour("npcColor", r, g, b) end
 local ALONG_HEADING = "Along the way"
 
 local function try(fn, ...)
@@ -310,6 +320,66 @@ local function questItemNames(questIDs, step, withoutLog)
     return names
 end
 
+-- ---------------------------------------------------------------- people to talk to
+
+local NAME_JOINS = { ["the"] = true, ["of"] = true, ["de"] = true, ["la"] = true, ["von"] = true }
+
+-- The names right after "Talk to", "Speak to" and "Speak with": capitalised words ("Lolo the
+-- Lookout", "Mus'hale", "Sanath Lim-yo"), several joined by "and", "or" or commas ("Talk to Velma
+-- and Zachariah"). "Talk to Krazek in Booty Bay" stops at "in"; "Talk to a Darnassus Auctioneer"
+-- names nobody. Returns { { start, stop } }.
+local LEADS = { "Talk to ", "Speak to ", "Speak with " }
+local function talkToSpans(text)
+    local found = {}
+    for _, lead in ipairs(LEADS) do
+        local init = 1
+        while true do
+            local s, e = text:find(lead, init, true)
+            if not s then break end
+            init = e + 1
+            local at = e + 1
+            if text:sub(at, at + 3) == "the " and text:sub(at + 4, at + 4):match("%u") then at = at + 4 end
+            while true do
+                -- one name: capitalised words, with "the"/"of" between two of them
+                local first, last = at, nil
+                local pos = at
+                while true do
+                    local ws, we = text:find("^[%u][%w'%-]*", pos)
+                    if not ws then break end
+                    last = we
+                    local js, je, join = text:find("^ (%l+) ", we + 1)
+                    if join and NAME_JOINS[join] and text:sub(je + 1, je + 1):match("%u") then pos = je + 1
+                    elseif text:sub(we + 1, we + 2):match("^ %u") then pos = we + 2
+                    else break end
+                end
+                if not last then break end
+                found[#found + 1] = { first, last }
+                local _, je = text:find("^,? and ", last + 1)
+                if not je then _, je = text:find("^,? or ", last + 1) end
+                if not je then _, je = text:find("^, ", last + 1) end
+                if not je or not text:sub(je + 1, je + 1):match("%u") then break end
+                at = je + 1
+            end
+        end
+    end
+    return found
+end
+
+-- Quest givers and turn-in NPCs of a quest (quest database addon), for "Accept from X" and the like.
+local function questNpcs(id)
+    local lib = questieDB()
+    if not (lib and lib.Npc and type(id) == "number") then return {} end
+    local out = {}
+    for _, field in ipairs({ "startedBy", "finishedBy" }) do
+        local by = try(lib.Quest[field], id)
+        for _, npc in ipairs(type(by) == "table" and type(by[1]) == "table" and by[1] or {}) do
+            local name = try(lib.Npc.name, npc)
+            if type(name) == "string" and #name >= 3 then out[#out + 1] = name end
+        end
+    end
+    return out
+end
+
 -- ---------------------------------------------------------------- colouring a line
 
 -- What stands before a quest's name when the text means the quest (from the guides' own wording).
@@ -395,7 +465,7 @@ end
 
 -- `text` (already plain) with the quest names in `questNames` ({ name = id }) in their difficulty
 -- colour and the creatures of `mobQuests` (ids) in the creature colour.
-function ns.colourLine(text, questNames, mobQuests, extraMobs, itemNames)
+function ns.colourLine(text, questNames, mobQuests, extraMobs, itemNames, npcNames)
     local spans = {}
     if itemNames then addItemSpans(text, itemNames, hex(ns.itemColour()), spans) end
     local list = {}
@@ -404,6 +474,16 @@ function ns.colourLine(text, questNames, mobQuests, extraMobs, itemNames)
     for _, q in ipairs(list) do
         local color = difficultyHex(ns.questLevel(q[2]))
         if color and #q[1] >= 3 then addSpans(text, q[1], color, spans, false) end
+    end
+    if npcNames then
+        local npcHex = hex(ns.npcColour())
+        for _, sp in ipairs(talkToSpans(text)) do
+            if not overlaps(spans, sp[1], sp[2]) and not insideBrackets(text, sp[1]) then spans[#spans + 1] = { sp[1], sp[2], npcHex } end
+        end
+        local list2 = {}
+        for _, name in ipairs(npcNames) do list2[#list2 + 1] = name end
+        table.sort(list2, function(a, b) return #a > #b end)
+        for _, name in ipairs(list2) do addSpans(text, name, npcHex, spans, true) end
     end
     local mobs, seen = {}, {}
     local function add(name) if type(name) == "string" and #name >= 3 and not seen[name] then seen[name] = true; mobs[#mobs + 1] = name end end
@@ -525,8 +605,10 @@ local function enrich(step, out)
             if id then mobQuests[#mobQuests + 1] = id end
         end
         for id in pairs(logEntries()) do mobQuests[#mobQuests + 1] = id end
+        local npcs = questNpcs(step.quest)
+        if type(step.npc) == "string" and #step.npc >= 3 then npcs[#npcs + 1] = step.npc end
         local coloured, changed = ns.colourLine(plainBody, stepQuestNames(step), mobQuests, step.mobs,
-            questItemNames(mobQuests, step))
+            questItemNames(mobQuests, step), npcs)
         c = { key = key, text = changed and keep(coloured) or plainBody, flat = plainBody, names = names }
         textCache[step] = c
     end
