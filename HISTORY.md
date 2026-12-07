@@ -1,5 +1,11 @@
 # Version history
 
+## 2.10.0
+- **Quest names show in their difficulty colour in the step window.** "Accept The Bait for Lar'korwi" shows the quest name grey, green, yellow, orange or red against your level at that moment, like the quest log. The level comes from your quest log, then the QuestieDB addon if you have it, then Leveling Codex's own quest data; a quest none of them knows keeps the normal text colour.
+- **Creature names stand out.** Creatures the step's quests need, and those of the quests in your log, are shown in a red tone (in "Kill Lar'korwi as he spawns", Lar'korwi is red). The game's fonts can't make part of a line bold, so this uses colour.
+- **"Along the way" has its own section.** The quests a step lists to do along the way are no longer tacked onto the end of the instructions. They show under the step, each with its objectives, counts and progress bars; finished objectives are ticked green. The ones you don't have are named on one line ("Not in your quest log: ..."), and ones you've turned in are left out.
+- These can be switched off in `/tgc` > General ("Colour quest and creature names in the step window").
+
 ## 2.9.2
 - **Quests that start from an item now say so.** A step like "Accept Winterfall Firewater" used to look like there was someone to talk to at the waypoint. It now says to right-click the item that starts it, for example "Accept Winterfall Firewater: right-click the [Empty Firewater Flask] in your bags to start it." This covers 45 item-started quests across the routes (Westfall Deed, Chen's Empty Keg, Owatanka's Tailspike, Crudely-written Log and others).
 

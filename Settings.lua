@@ -29,7 +29,7 @@ local function headFont()
     return "Fonts\\MORPHEUS.TTF"
 end
 
-local W, H = 460, 480
+local W, H = 460, 530
 local panel, painted, activeTab
 local paint = {}   -- { obj, colorKey, how }
 
@@ -125,6 +125,7 @@ local function refresh()
     for mode, b in pairs(panel.routeButtons) do b:SetChecked(route == mode) end
     panel.auto:SetChecked(ns.autoNextOn())
     if panel.steps and ns.autoStepsOn then panel.steps:SetChecked(ns.autoStepsOn()) end
+    if panel.stepText and ns.stepTextOn then panel.stepText:SetChecked(ns.stepTextOn()) end
     for k, b in pairs(panel.holdButtons) do b:SetActive(k == ns.holdKey()) end
     for _, b in ipairs(panel.dungeonBoxes) do b:SetChecked(ns.dungeonOn(b.tag)) end
     panel.dungeonNote:SetText(route == "dung" and "Ticked dungeons are part of the Dungeon Leveling route: their quests and the run itself."
@@ -265,6 +266,10 @@ local function build()
     local holdNote = text(g, "GameFontHighlightSmall", "dim")
     holdNote:SetPoint("TOPLEFT", 4, y - 134); holdNote:SetWidth(W - 50); holdNote:SetJustifyH("LEFT")
     holdNote:SetText("Alt always holds Leveling Codex back too, flights and binds included.")
+    f.stepText = option(g, "Colour quest and creature names in the step window",
+        "Quest names in their difficulty colour, creatures highlighted, and Along the way quests in their own section with progress bars.",
+        false, function() ns.setStepText(not ns.stepTextOn()); refresh(); ns.redrawSteps() end)
+    f.stepText:SetPoint("TOPLEFT", 4, y - 158)
 
     -- Dungeons
     local d = f.pages.Dungeons

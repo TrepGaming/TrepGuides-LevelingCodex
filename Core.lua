@@ -139,6 +139,9 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if not ns.stepTrace or #ns.stepTrace == 0 then ns.say("No steps passed by themselves yet.") end
         for _, line in ipairs(ns.stepTrace or {}) do ns.say(line) end
         if ns.lastBagError then ns.say("Last bag advice error: " .. ns.lastBagError) end
+        ns.say("Step window colours: " .. (ns.stepTextOn and ns.stepTextOn() and "on" or "off")
+            .. (ns.stepTextHooked and "" or " (not hooked: this Leveling Codex has no step window to change)"))
+        if ns.stepTextError then ns.say("Last step window error: " .. ns.stepTextError) end
     elseif msg == "status" or msg == "about" or msg == "version" then
         printStatus()
         if ns.openSettings then ns.openSettings("About") end

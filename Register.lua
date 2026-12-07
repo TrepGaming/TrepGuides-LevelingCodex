@@ -118,6 +118,15 @@ local function register()
             if #keep > 0 then text = table.concat(keep, " ") end
         end
         local s = { kind = e.k, text = text }
+        if e.q and e.n and ns.questIdsByName then   -- StepText.lua: names in "Along the way" -> quests
+            local ids = ns.questIdsByName[e.n]
+            if not ids then ids = {}; ns.questIdsByName[e.n] = ids end
+            if ids[#ids] ~= e.q then
+                local seen = false
+                for _, id in ipairs(ids) do if id == e.q then seen = true break end end
+                if not seen then ids[#ids + 1] = e.q end
+            end
+        end
         if e.q then s.questID, s.title = e.q, e.n
         elseif e.n then s.title = e.n end
         if e.m then s.mapID, s.x, s.y = e.m, e.x, e.y end
@@ -346,6 +355,9 @@ local function register()
         for _, section in ipairs(list or {}) do
             local guide = tuneLater[section.id]
             if guide and type(section.steps) == "table" then
+                if ns.ourSteps then   -- StepText.lua: these are ours
+                    for _, step in ipairs(section.steps) do ns.ourSteps[step] = true end
+                end
                 for i, f in pairs(guide._checks or {}) do
                     local step = section.steps[i]
                     if step and step.type == "note" then ns.checkOf[step] = f end
