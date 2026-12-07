@@ -27,10 +27,10 @@ function ns.stepTextOn() return ns.db().stepText ~= false end
 function ns.setStepText(on) ns.db().stepText = on and true or false end
 
 -- Colours: /tgc > Step text can set its own for quest items and creatures (saved as { r, g, b }).
--- Quest items default to the game's quest-text yellow; creatures to the colour of Codex's buttons
+-- Quest items default to light blue (66bfff); creatures to the colour of Codex's buttons
 -- (Next step, Return to leveling) in the theme you use, brightened if needed so it reads on the
 -- dark window.
-ns.ITEM_COLOR_DEFAULT = { 1, 0.82, 0 }
+ns.ITEM_COLOR_DEFAULT = { 0.4, 0.75, 1 }   -- 66bfff
 local stamp = 0   -- goes up whenever what the step text shows could change (log, level, items, colours)
 local function bump() stamp = stamp + 1 end
 
@@ -291,14 +291,14 @@ local function questieItems(id, add)
     for _, item in ipairs(type(started) == "table" and type(started[3]) == "table" and started[3] or {}) do add(itemName(item)) end
 end
 
-local function questItemNames(questIDs, step)
+local function questItemNames(questIDs, step, withoutLog)
     local names = {}
     local function add(name) if type(name) == "string" and name ~= "" then names[name] = true end end
     local Q = quests()
     for _, id in ipairs(questIDs) do
         for _, item in ipairs(guideItems(id)) do add(itemName(item)) end
         questieItems(id, add)
-        local entry = Q and try(Q.log, id)
+        local entry = not withoutLog and Q and try(Q.log, id)
         for _, obj in ipairs(type(entry) == "table" and type(entry.objectives) == "table" and entry.objectives or {}) do
             local t = type(obj) == "table" and obj.text
             if type(t) == "string" then
@@ -420,7 +420,23 @@ end
 local function finished(obj) return obj.finished == true or obj.finished == 1 end
 
 -- One objective as Codex's goal row (box, name, count and bar); the same reading as Codex's own.
-local function goal(obj)
+-- An objective's name in the item or creature colour while it is still open: the log says which
+-- kind it is ("item", "monster"); without that, the quest's item and creature names decide.
+local function goalColour(obj, id)
+    local kind = obj.type
+    local name = type(obj.text) == "string" and (obj.text:match("^(.-):%s*%d+%s*/%s*%d+") or obj.text:match("^%d+%s*/%s*%d+%s+(.+)$")) or nil
+    if kind ~= "item" and kind ~= "monster" and name and id then
+        kind = nil
+        for _, mob in ipairs(mobsOf(id)) do
+            if name == mob or name:sub(1, #mob + 1) == mob .. " " then kind = "monster"; break end
+        end
+        if not kind and questItemNames({ id }, nil, true)[name] then kind = "item" end
+    end
+    if kind == "item" then return hex(ns.itemColour()) end
+    if kind == "monster" then return hex(ns.mobColour()) end
+end
+
+local function goal(obj, id)
     local raw = type(obj) == "table" and type(obj.text) == "string" and obj.text
     if not raw then return end
     local Q = quests()
@@ -430,7 +446,10 @@ local function goal(obj)
     local done = finished(obj)
     have, need = tonumber(have), tonumber(need)
     if have and need and have >= need then done = true end
-    return { kind = "goal", text = (name and name ~= "") and name or raw, count = have and (have .. "/" .. need),
+    local label = (name and name ~= "") and name or raw
+    local colour = not done and goalColour(obj, id)
+    if colour then label = keep("|cff" .. colour .. label .. "|r") end
+    return { kind = "goal", text = label, count = have and (have .. "/" .. need),
         started = (have or 0) > 0, done = done, small = true, indent = 12, flat = raw }
 end
 
@@ -455,7 +474,7 @@ function ns.alongBlocks(names)
             out[#out + 1] = { kind = "quest", text = keep((ns.colourLine(title, { [title] = id }))), flat = title }
             local n = 0
             for _, obj in ipairs(type(entry.objectives) == "table" and entry.objectives or {}) do
-                local b = goal(obj)
+                local b = goal(obj, id)
                 if b then out[#out + 1] = b; n = n + 1 end
             end
             if entry.ready and n == 0 then

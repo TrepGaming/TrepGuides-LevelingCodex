@@ -109,6 +109,40 @@ local function option(parent, label, desc, radio, onClick)
     return b
 end
 
+-- The game's own colour picker (the wheel and its darkness slider). `onChange(r, g, b)` runs as the
+-- colour moves; Cancel calls `onCancel()` (else onChange with the old colour). Newer clients open it with
+-- SetupColorPickerAndShow; older ones take the fields on the frame and are shown directly.
+function ns.openColourWheel(r, g, b, onChange, onCancel)
+    local CPF = ColorPickerFrame
+    if not CPF then ns.say("The game's colour picker isn't available."); return false end
+    local function current() return CPF:GetColorRGB() end
+    local function changed() onChange(current()) end
+    local function cancelled(prev)
+        if onCancel then onCancel(); return end
+        local pr, pg, pb = r, g, b
+        if type(prev) == "table" then pr, pg, pb = prev.r or prev[1] or r, prev.g or prev[2] or g, prev.b or prev[3] or b end
+        onChange(pr, pg, pb)
+    end
+    local ok = false
+    if CPF.SetupColorPickerAndShow then
+        ok = pcall(CPF.SetupColorPickerAndShow, CPF, { r = r, g = g, b = b, hasOpacity = false,
+            swatchFunc = changed, cancelFunc = cancelled })
+    end
+    if not ok then
+        ok = pcall(function()
+            CPF:Hide()
+            CPF.hasOpacity, CPF.opacityFunc = false, nil
+            CPF.func, CPF.swatchFunc, CPF.cancelFunc = changed, changed, cancelled
+            CPF.previousValues = { r = r, g = g, b = b }
+            CPF:SetColorRGB(r, g, b)
+            if ShowUIPanel then ShowUIPanel(CPF) else CPF:Show() end
+        end)
+    end
+    if ok then pcall(CPF.SetFrameStrata, CPF, "FULLSCREEN_DIALOG"); pcall(CPF.Raise, CPF) end
+    if not ok then ns.say("The game's colour picker couldn't be opened: use a colour or the hex box instead.") end
+    return ok
+end
+
 local function heading(parent, label, x, y)
     local fs = text(parent, "GameFontNormal", "gold")
     fs:SetPoint("TOPLEFT", x, y)
@@ -360,15 +394,22 @@ local function build()
         -- quick picks
         for i, c in ipairs(ns.SWATCHES) do
             local b = CreateFrame("Button", nil, row)
-            b:SetSize(16, 16); b:SetPoint("LEFT", 30 + (i - 1) * 20, 0)
+            b:SetSize(14, 14); b:SetPoint("LEFT", 28 + (i - 1) * 17, 0)
             local t = b:CreateTexture(nil, "ARTWORK"); t:SetAllPoints(); t:SetColorTexture(c[1], c[2], c[3], 1)
             border(b, "edgeSoft")
             local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(); hl:SetColorTexture(1, 1, 1, 0.25)
             b:SetScript("OnClick", function() set(c[1], c[2], c[3]); refresh() end)
         end
-        -- your own: six hex digits (ffd100)
+        -- the game's colour wheel with its darkness slider
+        local wheel = button(row, "Wheel...", 60, function()
+            local r, g, b, own = get()
+            ns.openColourWheel(r, g, b, function(nr, ng, nb) set(nr, ng, nb); refresh() end,
+                function() if own then set(r, g, b) else set(nil) end; refresh() end)
+        end)
+        wheel:SetHeight(22); wheel:SetPoint("LEFT", 28 + #ns.SWATCHES * 17 + 4, 0)
+        -- your own: six hex digits (66bfff)
         local box = CreateFrame("EditBox", nil, row)
-        box:SetSize(70, 22); box:SetPoint("LEFT", 30 + #ns.SWATCHES * 20 + 6, 0)
+        box:SetSize(62, 22); box:SetPoint("LEFT", wheel, "RIGHT", 4, 0)
         box:SetAutoFocus(false); box:SetFontObject("GameFontHighlightSmall"); box:SetTextInsets(6, 6, 0, 0)
         box:SetMaxLetters(7)
         tex(box, "BACKGROUND", "btnOff"):SetAllPoints()
@@ -383,19 +424,19 @@ local function build()
         box:SetScript("OnEnterPressed", apply)
         box:SetScript("OnEscapePressed", function(self) self:ClearFocus(); refresh() end)
         row.box = box
-        local reset = button(row, defaultLabel, 80, function() set(nil); refresh() end)
-        reset:SetHeight(22); reset:SetPoint("LEFT", box, "RIGHT", 6, 0)
+        local reset = button(row, defaultLabel, 76, function() set(nil); refresh() end)
+        reset:SetHeight(22); reset:SetPoint("LEFT", box, "RIGHT", 4, 0)
         row.reset = reset
         row.get = get
         f.colourRows[#f.colourRows + 1] = row
         return row
     end
-    colourRow(-84, "QUEST ITEMS", function() return ns.itemColour() end, function(...) ns.setItemColour(...) end, "Yellow")
+    colourRow(-84, "QUEST ITEMS", function() return ns.itemColour() end, function(...) ns.setItemColour(...) end, "Default")
     colourRow(-140, "CREATURES", function() return ns.mobColour() end, function(...) ns.setMobColour(...) end, "Theme")
     local hint = text(st, "GameFontHighlightSmall", "dim")
     hint:SetPoint("TOPLEFT", 4, -194); hint:SetWidth(W - 50); hint:SetJustifyH("LEFT")
-    hint:SetText("Click a colour, or type six hex digits (like ffd100) and press Enter. Theme uses the colour of "
-        .. "Leveling Codex's Next step button in the theme you pick there.")
+    hint:SetText("Click a colour, open the colour wheel, or type six hex digits (like 66bfff) and press Enter. "
+        .. "Theme uses the colour of Leveling Codex's Next step button in the theme you pick there.")
     heading(st, "EXAMPLE", 0, -236)
     f.stepPreview = text(st, "GameFontHighlightSmall", "light")
     f.stepPreview:SetPoint("TOPLEFT", 4, -258); f.stepPreview:SetWidth(W - 50); f.stepPreview:SetJustifyH("LEFT")
