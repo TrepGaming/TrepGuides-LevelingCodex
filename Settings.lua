@@ -21,13 +21,6 @@ local function euiOn()
     local E = skin()
     return E and E.on and E.on() or false
 end
-local function headFont()
-    if core and core.headFont then
-        local ok, f = pcall(core.headFont)
-        if ok and f then return f end
-    end
-    return "Fonts\\MORPHEUS.TTF"
-end
 
 local W, H = 460, 480
 local panel, painted, activeTab
@@ -215,11 +208,28 @@ local function repaint()
     local shell = E and E.backing and E.backing(panel, "Shell")   -- shows with the skin on, hides with it off
     panel.fill:SetShown(not shell)
     for _, e in ipairs(panel.edges) do e:SetShown(not shell) end
-    panel.title:SetFont(headFont(), 18, "")
+    -- the title bar laid out like the other TrepGaming addons' (TrepArmory): a compact one on
+    -- Ellesmere UI's look, a larger title on the Blizzard/Codex look
+    local t, c = panel.title, panel.close
+    t:ClearAllPoints(); c:ClearAllPoints()
+    if eui then
+        t:SetFontObject("GameFontNormal")
+        t:SetPoint("LEFT", panel, "TOPLEFT", 12, -12.5)
+        c:SetSize(22, 22); c:SetPoint("TOPRIGHT", -2, -2)
+    else
+        t:SetFontObject("GameFontNormalLarge")
+        t:SetPoint("LEFT", panel, "TOPLEFT", 14, -22)
+        c:SetSize(32, 32); c:SetPoint("TOPRIGHT", -4, -4)
+    end
+    t.codexFontFor = nil; panel.version.codexFontFor = nil   -- let the skin's font pass redo them
     if E and E.fonts then pcall(E.fonts, panel) end
     if eui and E and E.call and panel.close.euiDone == nil then
         panel.close.euiDone = E.call("CloseButton", panel.close)
     end
+    -- the skin may size its close button: same size and place as TrepArmory's
+    if eui then c:SetSize(22, 22) else c:SetSize(32, 32); t:SetFontObject("GameFontNormalLarge") end
+    -- (a font object brings its own colour: the theme's goes on last)
+    t:SetTextColor(C("gold")); panel.version:SetTextColor(C("dim"))
     refresh()
 end
 
@@ -241,18 +251,16 @@ local function build()
     f.fill = tex(f, "BACKGROUND", "bg"); f.fill:SetAllPoints()
     f.edges = border(f, "edge")
 
+    -- title and version; placed in repaint(), which knows whether Ellesmere UI's look is on
     f.title = text(f, "GameFontNormalLarge", "gold")
-    -- in the middle of the band above the tabs (they start 46 px down), level with the close button,
-    -- its left edge on the tabs' left edge
-    f.title:SetPoint("LEFT", f, "TOPLEFT", 18, -23)
     f.title:SetJustifyH("LEFT")
     f.title:SetText("TrepGuides")
-    local sub = text(f, "GameFontHighlightSmall", "dim")
-    sub:SetPoint("LEFT", f.title, "RIGHT", 10, -1)
-    sub:SetText("for Leveling Codex  -  v" .. ns.version())
+    f.version = text(f, "GameFontDisableSmall", "dim")
+    f.version:SetPoint("LEFT", f.title, "RIGHT", 8, -1)
+    f.version:SetText("v" .. ns.version())
 
     f.close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
-    f.close:SetPoint("RIGHT", f, "TOPRIGHT", -6, -23)
+    f.close:SetPoint("TOPRIGHT", -4, -4)
 
     -- tabs
     f.tabs, f.pages = {}, {}
