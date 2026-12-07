@@ -1,4 +1,4 @@
--- /tgc: TrepGuides settings panel (General, Dungeons, Bags and About tabs), drawn in Leveling Codex's current
+-- /tgc: TrepGuides settings panel (General, Dungeons, Bags, Step text and About tabs), drawn in Leveling Codex's current
 -- theme: its Forever or Codex colours, or the external skin (Ellesmere UI) when Codex uses that.
 -- It repaints itself when Codex's theme changes. Route and dungeon choices take effect when Codex
 -- reads the guides, so the Save button turns into Reload while such a change is pending.
@@ -29,7 +29,7 @@ local function headFont()
     return "Fonts\\MORPHEUS.TTF"
 end
 
-local W, H = 460, 530
+local W, H = 460, 480
 local panel, painted, activeTab
 local paint = {}   -- { obj, colorKey, how }
 
@@ -126,6 +126,17 @@ local function refresh()
     panel.auto:SetChecked(ns.autoNextOn())
     if panel.steps and ns.autoStepsOn then panel.steps:SetChecked(ns.autoStepsOn()) end
     if panel.stepText and ns.stepTextOn then panel.stepText:SetChecked(ns.stepTextOn()) end
+    for _, row in ipairs(panel.colourRows or {}) do
+        local r, g, b, own = row.get()
+        row.swatch:SetColorTexture(r, g, b, 1)
+        if not row.box:HasFocus() then row.box:SetText(ns.hexColour(r, g, b)) end
+        row.reset:SetActive(not own)
+    end
+    if panel.stepPreview and ns.hexColour then
+        local item, mob = ns.hexColour(ns.itemColour()), ns.hexColour(ns.mobColour())
+        panel.stepPreview:SetText("Open |cff" .. item .. "[Torwa's Pouch]|r, then use the |cff" .. item
+            .. "[Preserved Threshadon Meat]|r. Kill |cff" .. mob .. "Lar'korwi|r as he spawns. Loot him for his Head.")
+    end
     for k, b in pairs(panel.holdButtons) do b:SetActive(k == ns.holdKey()) end
     for _, b in ipairs(panel.dungeonBoxes) do b:SetChecked(ns.dungeonOn(b.tag)) end
     panel.dungeonNote:SetText(route == "dung" and "Ticked dungeons are part of the Dungeon Leveling route: their quests and the run itself."
@@ -208,11 +219,11 @@ local function build()
     -- tabs
     f.tabs, f.pages = {}, {}
     local x = 18
-    for _, name in ipairs({ "General", "Dungeons", "Bags", "About" }) do
-        local b = button(f, name, 98, function() activeTab = name; refresh() end)
+    for _, name in ipairs({ "General", "Dungeons", "Bags", "Step text", "About" }) do
+        local b = button(f, name, 80, function() activeTab = name; refresh() end)
         b:SetPoint("TOPLEFT", x, -46)
         f.tabs[name] = b
-        x = x + 104
+        x = x + 85
         local page = CreateFrame("Frame", nil, f)
         page:SetPoint("TOPLEFT", 18, -82)
         page:SetPoint("BOTTOMRIGHT", -18, 56)
@@ -266,10 +277,6 @@ local function build()
     local holdNote = text(g, "GameFontHighlightSmall", "dim")
     holdNote:SetPoint("TOPLEFT", 4, y - 134); holdNote:SetWidth(W - 50); holdNote:SetJustifyH("LEFT")
     holdNote:SetText("Alt always holds Leveling Codex back too, flights and binds included.")
-    f.stepText = option(g, "Colour quest and creature names in the step window",
-        "Quest names in their difficulty colour, creatures highlighted, and Along the way quests in their own section with progress bars.",
-        false, function() ns.setStepText(not ns.stepTextOn()); refresh(); ns.redrawSteps() end)
-    f.stepText:SetPoint("TOPLEFT", 4, y - 158)
 
     -- Dungeons
     local d = f.pages.Dungeons
@@ -333,6 +340,65 @@ local function build()
     local bnote = text(bg, "GameFontHighlightSmall", "dim")
     bnote:SetPoint("TOPLEFT", 4, -302); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
     bnote:SetText("Prices are kept per house: scan at your faction's house and at Blackwater to compare them (after the 5% and 15% cuts).")
+
+    -- Step text
+    local st = f.pages["Step text"]
+    heading(st, "LEVELING CODEX STEP WINDOW", 0, 0)
+    f.stepText = option(st, "Colour the text of TrepGuides steps",
+        "Quest names in their difficulty colour, quest items and creatures highlighted, and Along the way quests in their own section with progress bars.",
+        false, function() ns.setStepText(not ns.stepTextOn()); refresh(); ns.redrawSteps() end)
+    f.stepText:SetPoint("TOPLEFT", 4, -24)
+    f.colourRows = {}
+    local function colourRow(y, label, get, set, defaultLabel)
+        heading(st, label, 0, y)
+        local row = CreateFrame("Frame", nil, st)
+        row:SetSize(W - 40, 24); row:SetPoint("TOPLEFT", 4, y - 22)
+        row.swatch = row:CreateTexture(nil, "ARTWORK")
+        row.swatch:SetSize(22, 22); row.swatch:SetPoint("LEFT", 0, 0)
+        local edge = CreateFrame("Frame", nil, row)
+        edge:SetAllPoints(row.swatch); border(edge, "edge")
+        -- quick picks
+        for i, c in ipairs(ns.SWATCHES) do
+            local b = CreateFrame("Button", nil, row)
+            b:SetSize(16, 16); b:SetPoint("LEFT", 30 + (i - 1) * 20, 0)
+            local t = b:CreateTexture(nil, "ARTWORK"); t:SetAllPoints(); t:SetColorTexture(c[1], c[2], c[3], 1)
+            border(b, "edgeSoft")
+            local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(); hl:SetColorTexture(1, 1, 1, 0.25)
+            b:SetScript("OnClick", function() set(c[1], c[2], c[3]); refresh() end)
+        end
+        -- your own: six hex digits (ffd100)
+        local box = CreateFrame("EditBox", nil, row)
+        box:SetSize(70, 22); box:SetPoint("LEFT", 30 + #ns.SWATCHES * 20 + 6, 0)
+        box:SetAutoFocus(false); box:SetFontObject("GameFontHighlightSmall"); box:SetTextInsets(6, 6, 0, 0)
+        box:SetMaxLetters(7)
+        tex(box, "BACKGROUND", "btnOff"):SetAllPoints()
+        border(box, "edgeSoft")
+        local function apply(self)
+            local h = (self:GetText() or ""):gsub("^#", ""):lower()
+            if h:match("^%x%x%x%x%x%x$") then
+                set(tonumber(h:sub(1, 2), 16) / 255, tonumber(h:sub(3, 4), 16) / 255, tonumber(h:sub(5, 6), 16) / 255)
+            end
+            self:ClearFocus(); refresh()
+        end
+        box:SetScript("OnEnterPressed", apply)
+        box:SetScript("OnEscapePressed", function(self) self:ClearFocus(); refresh() end)
+        row.box = box
+        local reset = button(row, defaultLabel, 80, function() set(nil); refresh() end)
+        reset:SetHeight(22); reset:SetPoint("LEFT", box, "RIGHT", 6, 0)
+        row.reset = reset
+        row.get = get
+        f.colourRows[#f.colourRows + 1] = row
+        return row
+    end
+    colourRow(-84, "QUEST ITEMS", function() return ns.itemColour() end, function(...) ns.setItemColour(...) end, "Yellow")
+    colourRow(-140, "CREATURES", function() return ns.mobColour() end, function(...) ns.setMobColour(...) end, "Theme")
+    local hint = text(st, "GameFontHighlightSmall", "dim")
+    hint:SetPoint("TOPLEFT", 4, -194); hint:SetWidth(W - 50); hint:SetJustifyH("LEFT")
+    hint:SetText("Click a colour, or type six hex digits (like ffd100) and press Enter. Theme uses the colour of "
+        .. "Leveling Codex's Next step button in the theme you pick there.")
+    heading(st, "EXAMPLE", 0, -236)
+    f.stepPreview = text(st, "GameFontHighlightSmall", "light")
+    f.stepPreview:SetPoint("TOPLEFT", 4, -258); f.stepPreview:SetWidth(W - 50); f.stepPreview:SetJustifyH("LEFT")
 
     -- About
     local a = f.pages.About

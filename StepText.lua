@@ -3,11 +3,16 @@
 --  * the step's own quest name in its quest-log difficulty colour, worked out against your level
 --    each time the step is drawn (grey, green, yellow, orange, red);
 --  * creature names (the ones the step's quests need, and those of the quests in your log) stand
---    out in a colour of their own. The game's fonts can't do bold inside a line, so this is colour;
+--    out in a colour of their own (default: the theme's button colour). The game's fonts can't do
+--    bold inside a line, so this is colour;
+--  * [quest items] (items tied to the step's quests, along-the-way quests or quests in your log) in
+--    yellow; other brackets (spells, food, class labels) stay as they are;
+--  * Codex's "Chain: part N of M." line moves from under the title (where it touches the title band)
+--    to the top of the step's own lines;
 --  * "Along the way: ..." no longer runs on inside the instructions. The quests it names get a
 --    section of their own under the step, each with its objectives and progress bars (the ones
 --    you don't have are listed on one line).
--- /tgc > General can switch it off. Codex internals used (all guarded; if a Codex update changes
+-- /tgc > Step text switches it off and sets the colours. Codex internals used (all guarded; if a Codex update changes
 -- them, the step window just shows the plain text again): ns.quests.detailBlocks (the window's
 -- pieces), ns.quests.plain (it would turn a colour code's | into /: our own coloured strings, and
 -- only those, pass through untouched), ns.quests.log / logEntries, ns.questMobs and the route data
@@ -21,7 +26,51 @@ ns.questIdsByName = {}                             -- quest name -> { ids } on t
 function ns.stepTextOn() return ns.db().stepText ~= false end
 function ns.setStepText(on) ns.db().stepText = on and true or false end
 
-local MOB_COLOR = "ff6f61"   -- creatures: Codex's own "watch out" red, lightened a little
+-- Colours: /tgc > Step text can set its own for quest items and creatures (saved as { r, g, b }).
+-- Quest items default to the game's quest-text yellow; creatures to the colour of Codex's buttons
+-- (Next step, Return to leveling) in the theme you use, brightened if needed so it reads on the
+-- dark window.
+ns.ITEM_COLOR_DEFAULT = { 1, 0.82, 0 }
+local stamp = 0   -- goes up whenever what the step text shows could change (log, level, items, colours)
+local function bump() stamp = stamp + 1 end
+
+local function themeButtonColour()
+    local core = LevelingCodexCore
+    local v = core and type(core.C) == "table" and type(core.C.btnOn) == "table" and core.C.btnOn or { 0.78, 0.6, 0.25 }
+    local r, g, b = tonumber(v[1]) or 0.78, tonumber(v[2]) or 0.6, tonumber(v[3]) or 0.25
+    local top = math.max(r, g, b)
+    if top > 0 and top < 0.85 then r, g, b = r * 0.85 / top, g * 0.85 / top, b * 0.85 / top end
+    return r, g, b
+end
+
+local function saved(key)
+    local c = ns.db()[key]
+    if type(c) == "table" and tonumber(c[1]) and tonumber(c[2]) and tonumber(c[3]) then return c[1], c[2], c[3] end
+end
+-- r, g, b and whether it is your own colour
+function ns.itemColour()
+    local r, g, b = saved("itemColor")
+    if r then return r, g, b, true end
+    local d = ns.ITEM_COLOR_DEFAULT
+    return d[1], d[2], d[3], false
+end
+function ns.mobColour()
+    local r, g, b = saved("mobColor")
+    if r then return r, g, b, true end
+    r, g, b = themeButtonColour()
+    return r, g, b, false
+end
+local function setColour(key, r, g, b)
+    if r then ns.db()[key] = { r, g, b } else ns.db()[key] = nil end
+    bump()
+    if ns.redrawSteps then ns.redrawSteps() end
+end
+-- The quick picks in /tgc > Step text: quest-text yellow, bright yellow, orange, red, pink, purple,
+-- sky blue, teal, green, white.
+ns.SWATCHES = { { 1, 0.82, 0 }, { 1, 1, 0.2 }, { 1, 0.55, 0.15 }, { 1, 0.36, 0.33 }, { 1, 0.5, 0.8 },
+    { 0.75, 0.55, 1 }, { 0.4, 0.75, 1 }, { 0.3, 0.9, 0.85 }, { 0.45, 0.9, 0.4 }, { 1, 1, 1 } }
+function ns.setItemColour(r, g, b) setColour("itemColor", r, g, b) end
+function ns.setMobColour(r, g, b) setColour("mobColor", r, g, b) end
 local ALONG_HEADING = "Along the way"
 
 local function try(fn, ...)
@@ -50,6 +99,7 @@ local function hex(r, g, b)
     local function c(v) return math.max(0, math.min(255, math.floor((tonumber(v) or 1) * 255 + 0.5))) end
     return string.format("%02x%02x%02x", c(r), c(g), c(b))
 end
+ns.hexColour = hex
 
 -- ---------------------------------------------------------------- quest levels
 
@@ -191,6 +241,75 @@ local function mobsOf(id)
     return list
 end
 
+-- ---------------------------------------------------------------- quest items
+
+-- Quest items are the [bracketed] names the text gives that belong to a quest: the guides' own
+-- item links (ItemData.lua), the quest database addon's objective, starting and provided items,
+-- and the quest log's objectives. Other brackets (spells, food, class labels) stay as they are.
+local itemsByQuest
+local function guideItems(id)
+    if not itemsByQuest then
+        itemsByQuest = {}
+        for item, list in pairs(type(ns.ITEM_QUESTS) == "table" and ns.ITEM_QUESTS or {}) do
+            for k = 1, #list, 2 do
+                local q = list[k]
+                itemsByQuest[q] = itemsByQuest[q] or {}
+                table.insert(itemsByQuest[q], item)
+            end
+        end
+    end
+    return itemsByQuest[id] or {}
+end
+
+local asked = {}
+local function itemName(id)
+    if type(id) == "string" then return id end
+    if type(id) ~= "number" then return end
+    local lib = _G.LibQuestieDB
+    local name = lib and type(lib.Item) == "table" and try(lib.Item.name, id)
+    if type(name) == "string" and name ~= "" then return name end
+    name = C_Item and try(C_Item.GetItemNameByID, id) or try(GetItemInfo, id)
+    if type(name) == "string" and name ~= "" then return name end
+    -- not in the game's item cache yet: ask for it (GET_ITEM_INFO_RECEIVED redraws)
+    if not asked[id] then
+        asked[id] = true
+        if C_Item and C_Item.RequestLoadItemDataByID then try(C_Item.RequestLoadItemDataByID, id) end
+    end
+end
+
+local function questieItems(id, add)
+    local lib = questieDB()
+    if not lib then return end
+    local groups = try(lib.Quest.objectives, id)
+    for _, row in ipairs(type(groups) == "table" and type(groups[3]) == "table" and groups[3] or {}) do
+        if type(row) == "table" then add(type(row[2]) == "string" and row[2] ~= "" and row[2] or itemName(row[1])) end
+    end
+    add(itemName(try(lib.Quest.sourceItemId, id)))
+    local needs = try(lib.Quest.requiredSourceItems, id)
+    for _, item in ipairs(type(needs) == "table" and needs or {}) do add(itemName(item)) end
+    local started = try(lib.Quest.startedBy, id)
+    for _, item in ipairs(type(started) == "table" and type(started[3]) == "table" and started[3] or {}) do add(itemName(item)) end
+end
+
+local function questItemNames(questIDs, step)
+    local names = {}
+    local function add(name) if type(name) == "string" and name ~= "" then names[name] = true end end
+    local Q = quests()
+    for _, id in ipairs(questIDs) do
+        for _, item in ipairs(guideItems(id)) do add(itemName(item)) end
+        questieItems(id, add)
+        local entry = Q and try(Q.log, id)
+        for _, obj in ipairs(type(entry) == "table" and type(entry.objectives) == "table" and entry.objectives or {}) do
+            local t = type(obj) == "table" and obj.text
+            if type(t) == "string" then
+                add(t:match("^(.-):%s*%d+%s*/%s*%d+") or t:match("^%d+%s*/%s*%d+%s+(.+)$"))
+            end
+        end
+    end
+    if step then add(itemName(step.item)) end
+    return names
+end
+
 -- ---------------------------------------------------------------- colouring a line
 
 -- What stands before a quest's name when the text means the quest (from the guides' own wording).
@@ -250,6 +369,17 @@ local function addSpans(text, name, color, spans, creature)
     end
 end
 
+-- [Item] where Item is one of `names`: the whole bracket in the item colour.
+local function addItemSpans(text, names, color, spans)
+    local init = 1
+    while true do
+        local s, e, inner = text:find("%[([^%[%]]+)%]", init)
+        if not s then return end
+        init = e + 1
+        if names[inner] and not overlaps(spans, s, e) then spans[#spans + 1] = { s, e, color } end
+    end
+end
+
 local function paint(text, spans)
     if #spans == 0 then return text end
     table.sort(spans, function(a, b) return a[1] < b[1] end)
@@ -265,8 +395,9 @@ end
 
 -- `text` (already plain) with the quest names in `questNames` ({ name = id }) in their difficulty
 -- colour and the creatures of `mobQuests` (ids) in the creature colour.
-function ns.colourLine(text, questNames, mobQuests, extraMobs)
+function ns.colourLine(text, questNames, mobQuests, extraMobs, itemNames)
     local spans = {}
+    if itemNames then addItemSpans(text, itemNames, hex(ns.itemColour()), spans) end
     local list = {}
     for name, id in pairs(questNames or {}) do list[#list + 1] = { name, id } end
     table.sort(list, function(a, b) return #a[1] > #b[1] end)
@@ -279,7 +410,8 @@ function ns.colourLine(text, questNames, mobQuests, extraMobs)
     for _, name in ipairs(extraMobs or {}) do add(name) end
     for _, id in ipairs(mobQuests or {}) do for _, name in ipairs(mobsOf(id)) do add(name) end end
     table.sort(mobs, function(a, b) return #a > #b end)
-    for _, name in ipairs(mobs) do addSpans(text, name, MOB_COLOR, spans, true) end
+    local mobHex = hex(ns.mobColour())
+    for _, name in ipairs(mobs) do addSpans(text, name, mobHex, spans, true) end
     return paint(text, spans), #spans > 0
 end
 
@@ -343,7 +475,6 @@ end
 
 -- ---------------------------------------------------------------- the hook
 
-local logStamp = 0
 local textCache = setmetatable({}, { __mode = "k" })   -- step -> { key, text, flat, names }
 
 local function stepQuestNames(step)
@@ -362,7 +493,8 @@ local function enrich(step, out)
     local Q = quests()
     local level = try(UnitLevel, "player") or 0
     local source = out[textAt].text
-    local key = source .. "\0" .. level .. "\0" .. logStamp
+    local core = LevelingCodexCore
+    local key = source .. "\0" .. level .. "\0" .. stamp .. "\0" .. tostring(core and core.themeVersion)
     local c = textCache[step]
     if not c or c.key ~= key then
         local body, names = ns.splitAlong(source)
@@ -374,11 +506,24 @@ local function enrich(step, out)
             if id then mobQuests[#mobQuests + 1] = id end
         end
         for id in pairs(logEntries()) do mobQuests[#mobQuests + 1] = id end
-        local coloured, changed = ns.colourLine(plainBody, stepQuestNames(step), mobQuests, step.mobs)
+        local coloured, changed = ns.colourLine(plainBody, stepQuestNames(step), mobQuests, step.mobs,
+            questItemNames(mobQuests, step))
         c = { key = key, text = changed and keep(coloured) or plainBody, flat = plainBody, names = names }
         textCache[step] = c
     end
     out[textAt].text, out[textAt].flat = c.text, c.flat
+    -- Codex puts the "Chain: part 3 of 3." line right under the title band, touching it; ours goes
+    -- just above the instructions instead (after any warning such as "Pick up this quest first"),
+    -- dim, as Codex draws it.
+    for i, b in ipairs(out) do
+        if b.kind == "chain" and type(b.text) == "string" then
+            table.remove(out, i)
+            if i < textAt then textAt = textAt - 1 end
+            table.insert(out, textAt, { kind = "note", tone = "dim", text = b.text, flat = b.text, chain = true })
+            textAt = textAt + 1
+            break
+        end
+    end
     if #c.names == 0 then return end
     local along = ns.alongBlocks(c.names)
     if #along == 0 then return end
@@ -417,8 +562,19 @@ frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("QUEST_LOG_UPDATE")
 frame:RegisterEvent("PLAYER_LEVEL_UP")
+frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+local itemRedraw = false
 frame:SetScript("OnEvent", function(_, event)
-    if event == "QUEST_LOG_UPDATE" or event == "PLAYER_LEVEL_UP" then logStamp = logStamp + 1; return end
+    if event == "QUEST_LOG_UPDATE" or event == "PLAYER_LEVEL_UP" then bump(); return end
+    if event == "GET_ITEM_INFO_RECEIVED" then
+        -- names arrive one by one: redraw once, a moment after the first
+        bump()
+        if not itemRedraw and C_Timer and C_Timer.After then
+            itemRedraw = true
+            C_Timer.After(0.5, function() itemRedraw = false; if ns.redrawSteps then ns.redrawSteps() end end)
+        end
+        return
+    end
     hook()
     if ns.stepTextHooked and event == "PLAYER_LOGIN" then frame:UnregisterEvent("ADDON_LOADED") end
 end)
