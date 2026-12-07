@@ -153,12 +153,13 @@ local function register()
     local order, byPack, packTitle = {}, {}, {}
     for _, g in ipairs(ns.G) do
         if forMe(g) and onRoute(g) then
-            local steps, checks = {}, {}
+            local steps, checks, objs = {}, {}, {}
             for _, e in ipairs(g.steps) do
                 if applies(e.w) and dungeonsAllow(e.d) then
                     if ns.noteRouteStep then ns.noteRouteStep(g, e) end   -- BagAdvisor.lua: quests on your route
                     steps[#steps + 1] = toStep(e)
                     if type(e.f) == "table" and ns.isCheck and ns.isCheck(e.f) then checks[#steps] = e.f end
+                    if e.oi and e.k == "complete" then objs[#steps] = e.oi end   -- one objective of the quest only
                 end
             end
             if #steps > 0 then
@@ -166,10 +167,11 @@ local function register()
                 local parts = math.ceil(#steps / MAX_STEPS)
                 local top = g.lr and g.lr[2] or nil
                 for p = 1, parts do
-                    local chunk, chunkChecks = {}, {}
+                    local chunk, chunkChecks, chunkObjs = {}, {}, {}
                     for i = (p - 1) * MAX_STEPS + 1, math.min(p * MAX_STEPS, #steps) do
                         chunk[#chunk + 1] = steps[i]
                         chunkChecks[#chunk] = checks[i]
+                        chunkObjs[#chunk] = objs[i]
                     end
                     local guide = {
                         id = parts > 1 and (g.id:sub(1, 58) .. "-p" .. p) or g.id,
@@ -184,6 +186,7 @@ local function register()
                     guide._ref, guide._nx, guide._nxm, guide._mode, guide._lr = pk .. "/" .. g.id, g.nx, g.nxm, g.mode, g.lr
                     guide._adv = pk:find("ADV") ~= nil
                     guide._checks = chunkChecks
+                    guide._objs = chunkObjs
                     if not byPack[pk] then byPack[pk] = {}; order[#order + 1] = pk; packTitle[pk] = g.pack end
                     table.insert(byPack[pk], guide)
                 end
@@ -361,6 +364,12 @@ local function register()
                 for i, f in pairs(guide._checks or {}) do
                     local step = section.steps[i]
                     if step and step.type == "note" then ns.checkOf[step] = f end
+                end
+                -- a step for one objective of its quest (Expedition Salvation's crate): Codex passes it
+                -- once that objective is done and shows only that objective, as its own guides do
+                for i, oi in pairs(guide._objs or {}) do
+                    local step = section.steps[i]
+                    if step and step.type == "complete" and step.quest then step.objectiveIndex = oi end
                 end
                 local target = crossLater[section.id]
                 if target and tuneLater[target] then
