@@ -242,14 +242,17 @@ local function build()
     f.edges = border(f, "edge")
 
     f.title = text(f, "GameFontNormalLarge", "gold")
-    f.title:SetPoint("TOPLEFT", 18, -14)
+    -- in the middle of the band above the tabs (they start 46 px down), level with the close button,
+    -- its left edge on the tabs' left edge
+    f.title:SetPoint("LEFT", f, "TOPLEFT", 18, -23)
+    f.title:SetJustifyH("LEFT")
     f.title:SetText("TrepGuides")
     local sub = text(f, "GameFontHighlightSmall", "dim")
     sub:SetPoint("LEFT", f.title, "RIGHT", 10, -1)
     sub:SetText("for Leveling Codex  -  v" .. ns.version())
 
     f.close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
-    f.close:SetPoint("TOPRIGHT", -4, -4)
+    f.close:SetPoint("RIGHT", f, "TOPRIGHT", -6, -23)
 
     -- tabs
     f.tabs, f.pages = {}, {}

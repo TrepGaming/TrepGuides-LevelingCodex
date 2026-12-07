@@ -287,6 +287,22 @@ local function itemName(id)
     end
 end
 
+-- Names of every item in ItemData.lua, filled in as the game's item cache answers.
+local routeNames, routeMissing = {}, nil
+function ns.routeItemNames()
+    if not routeMissing then
+        routeMissing = {}
+        for item in pairs(type(ns.ITEM_QUESTS) == "table" and ns.ITEM_QUESTS or {}) do routeMissing[item] = true end
+    end
+    if next(routeMissing) then
+        for item in pairs(routeMissing) do
+            local name = itemName(item)
+            if name then routeNames[name] = true; routeMissing[item] = nil end
+        end
+    end
+    return routeNames
+end
+
 local function questieItems(id, add)
     local lib = questieDB()
     if not lib then return end
@@ -440,13 +456,42 @@ local function addSpans(text, name, color, spans, creature)
 end
 
 -- [Item] where Item is one of `names`: the whole bracket in the item colour.
-local function addItemSpans(text, names, color, spans)
+-- `inner` (the words between the brackets) as one of the quest's items. The guides don't always use
+-- the item's exact name: "[Scraping Vial]" for Unused Scraping Vial, "[Gorilla Fangs]" for Gorilla
+-- Fang, "[The Videre Elixir]" for Videre Elixir. So also: without a plural s/es, and either name
+-- standing as whole words inside the other (the shorter one 6 letters or more).
+local function wholeWordsIn(short, long)
+    if #short < 6 then return false end
+    local init = 1
+    while true do
+        local s, e = long:find(short, init, true)
+        if not s then return false end
+        local before, after = long:sub(s - 1, s - 1), long:sub(e + 1, e + 1)
+        if not before:find("[%a]") and not after:find("[%a]") then return true end
+        init = s + 1
+    end
+end
+local function exactItem(inner, names)
+    return names[inner] or (inner:sub(-2) == "es" and names[inner:sub(1, -3)])
+        or (inner:sub(-1) == "s" and names[inner:sub(1, -2)]) or false
+end
+-- `names`: this step's quests' items (looser matching); `routeItems`: every item the guides tie to
+-- any quest ("Save any [Gorilla Fangs] you loot ... for another quest later"), exact names only.
+local function isQuestItem(inner, names, routeItems)
+    if exactItem(inner, names) or (routeItems and exactItem(inner, routeItems)) then return true end
+    for name in pairs(names) do
+        if wholeWordsIn(inner, name) or wholeWordsIn(name, inner) then return true end
+    end
+    return false
+end
+
+local function addItemSpans(text, names, color, spans, routeItems)
     local init = 1
     while true do
         local s, e, inner = text:find("%[([^%[%]]+)%]", init)
         if not s then return end
         init = e + 1
-        if names[inner] and not overlaps(spans, s, e) then spans[#spans + 1] = { s, e, color } end
+        if isQuestItem(inner, names, routeItems) and not overlaps(spans, s, e) then spans[#spans + 1] = { s, e, color } end
     end
 end
 
@@ -467,7 +512,7 @@ end
 -- colour and the creatures of `mobQuests` (ids) in the creature colour.
 function ns.colourLine(text, questNames, mobQuests, extraMobs, itemNames, npcNames)
     local spans = {}
-    if itemNames then addItemSpans(text, itemNames, hex(ns.itemColour()), spans) end
+    if itemNames then addItemSpans(text, itemNames, hex(ns.itemColour()), spans, ns.routeItemNames()) end
     local list = {}
     for name, id in pairs(questNames or {}) do list[#list + 1] = { name, id } end
     table.sort(list, function(a, b) return #a[1] > #b[1] end)
