@@ -1,5 +1,8 @@
 # Version history
 
+## 2.10.1
+- **Mage and Druid teleports no longer show for other classes.** Steps such as "Talk to Pala" in Thunder Bluff (Assisting Arch Druid Runetotem) said "Cast [Teleport: Thunder Bluff]" to every class. The Mage teleport lines (Orgrimmar, Undercity, Thunder Bluff, Stormwind, Ironforge, Darnassus) and the Druid's Teleport: Moonglade now show only for that class, on 32 steps across the SpeedRun, Dungeon Leveling and Dungeon Quests routes; everyone else sees the rest of the step.
+
 ## 2.10.0
 - **Quest names show in their difficulty colour in the step window.** "Accept The Bait for Lar'korwi" shows the quest name grey, green, yellow, orange or red against your level at that moment, like the quest log. The level comes from your quest log, then the QuestieDB addon if you have it, then Leveling Codex's own quest data; a quest none of them knows keeps the normal text colour.
 - **Quest items and creatures stand out.** Quest items in the instructions, such as [Torwa's Pouch] and [Preserved Pheromone Mixture], are light blue, also when the guide shortens or pluralises the name ("[Scraping Vial]" for Unused Scraping Vial, "[Gorilla Fangs]"). Creatures the step's quests need, and those of the quests in your log, take the colour of Leveling Codex's Next step button in the theme you use. People to talk to ("Talk to Torwa Pathfinder", "Speak with ...") are light purple. Spells, food and other bracketed names keep the normal colour. The Along the way objectives use the same colours: items to collect in the item colour, creatures to kill in the creature colour, finished ones green.
