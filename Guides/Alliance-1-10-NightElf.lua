@@ -249,7 +249,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g006-6-11-teldr
   {k="complete",t="Talk to the Great Bear Spirit.",q=5929,n="Great Bear Spirit",m=1450,x=39.17,y=27.42,w={Class="DRUID",Race="NightElf"}},
   {k="turnin",t="Talk to Dendrite Starblaze up stairs.",q=5929,n="Great Bear Spirit",m=1450,x=56.21,y=30.64,w={Class="DRUID",Race="NightElf"}},
   {k="accept",t="Accept Back to Darnassus.",q=5931,n="Back to Darnassus",m=1450,x=56.21,y=30.64,w={Class="DRUID",Race="NightElf"}},
-  {k="hearth",t="Use [Enchanting] in your profession tab to craft [Novice's Practice Wands] until you reach 10 enchanting.",n="Hearthstone",m=1438,x=55.62,y=59.79,b="Dolanaar"},
+  {k="hearth",t="[Priest] Use [Enchanting] in your profession tab to craft [Novice's Practice Wands] until you reach 10 enchanting.",tl={{c="PRIEST",t="Use [Enchanting] in your profession tab to craft [Novice's Practice Wands] until you reach 10 enchanting."}},n="Hearthstone",m=1438,x=55.62,y=59.79,b="Dolanaar"},
   {k="turnin",t="Talk to Byancie.",q=99047,n="Not Dead Yet",m=1438,x=55.33,y=56.8,w={ClassNot="DRUID"}},
   {k="accept",t="Accept The Great Tree Provides.",q=99050,n="The Great Tree Provides",m=1438,x=55.33,y=56.8,w={ClassNot="DRUID"}},
   {k="turnin",t="Talk to Byancie.",q=99047,n="Not Dead Yet",m=1438,x=55.33,y=56.8,w={Not={ClassNot="DRUID"}}},

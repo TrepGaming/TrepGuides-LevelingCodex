@@ -1,7 +1,9 @@
 # Version history
 
 ## 2.10.1
-- **Mage and Druid teleports no longer show for other classes.** Steps such as "Talk to Pala" in Thunder Bluff (Assisting Arch Druid Runetotem) said "Cast [Teleport: Thunder Bluff]" to every class. The Mage teleport lines (Orgrimmar, Undercity, Thunder Bluff, Stormwind, Ironforge, Darnassus) and the Druid's Teleport: Moonglade now show only for that class, on 32 steps across the SpeedRun, Dungeon Leveling and Dungeon Quests routes; everyone else sees the rest of the step.
+- **Mage and Druid teleports no longer show for other classes.** Steps such as "Talk to Pala" in Thunder Bluff (Assisting Arch Druid Runetotem) said "Cast [Teleport: Thunder Bluff]" to every class. Lines that the guides meant for one class only, but that had been joined onto the next step for everyone, now show only for that class: the Mage teleports (Orgrimmar, Undercity, Thunder Bluff, Ironforge, Darnassus), the Druid's Teleport: Moonglade, and a few others such as the Rogue's [Anti-Venom] and thrown-weapon reminders.
+- **Steps with lines for different classes keep their "Along the way" quests and "(Only if ...)" notes.** On about 360 steps, such as The Green Drake in Sunken Temple, these were dropped in game; they now show for every class.
+- **A step whose lines are all for other classes now says what the step is** (for example "Use your Hearthstone.") instead of another class's line.
 
 ## 2.10.0
 - **Quest names show in their difficulty colour in the step window.** "Accept The Bait for Lar'korwi" shows the quest name grey, green, yellow, orange or red against your level at that moment, like the quest log. The level comes from your quest log, then the QuestieDB addon if you have it, then Leveling Codex's own quest data; a quest none of them knows keeps the normal text colour.

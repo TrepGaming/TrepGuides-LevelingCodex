@@ -115,7 +115,13 @@ local function register()
                     or ((not l.c or has(l.c, playerClass)) and not (l.cn and has(l.cn, playerClass)))
                 if mine then keep[#keep + 1] = l.t end
             end
-            if #keep > 0 then text = table.concat(keep, " ") end
+            if #keep > 0 then text = table.concat(keep, " ")
+            else   -- every line is for other classes: say what the step itself is (not another class's line)
+                local n = e.n or "the quest"
+                text = ({ accept = "Accept " .. n .. ".", turnin = "Turn in " .. n .. ".",
+                          complete = "Complete the objectives of " .. n .. ".", hearth = "Use your Hearthstone.",
+                          sethearth = "Set your Hearthstone at the innkeeper." })[e.k] or text
+            end
         end
         local s = { kind = e.k, text = text }
         if e.q and e.n and ns.questIdsByName then   -- StepText.lua: names in "Along the way" -> quests
