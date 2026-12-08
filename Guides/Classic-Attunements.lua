@@ -98,8 +98,8 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Alliance",id="g007-upper-bla
   {k="complete",t="Kill Highlord Omokk. Loot him for Gemstone of Spirestone. Kill War Master Voone. Loot him for Gemstone of Smolderthorn. Kill Overlord Wyrmthalak. Loot him for Gemstone of Bloodaxe. The Gemstones have a ~30% drop chance. You will most likely have to complete multiple LBRS runs.",q=4742,n="Seal of Ascension"},
   {k="turnin",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4742,n="Seal of Ascension"},
   {k="accept",t="Accept Seal of Ascension.",q=4743,n="Seal of Ascension"},
-  {k="goto",t="You will need a group of at least 3 players to complete this next section.",n="Travel",m=1445,x=54.37,y=84.22,w={Hardcore=false}},
-  {k="goto",t="You will need a group of at least 3 players to complete this next section, including a tank and healer for safety!",n="Travel",m=1445,x=54.37,y=84.22,w={Hardcore=true}},
+  {k="goto",t="Enter Emberstrife's Den. You will need a group of at least 3 players to complete this next section.",n="Travel",m=1445,x=54.37,y=84.22,w={Hardcore=false}},
+  {k="goto",t="Enter Emberstrife's Den. You will need a group of at least 3 players to complete this next section, including a tank and healer for safety!",n="Travel",m=1445,x=54.37,y=84.22,w={Hardcore=true}},
   {k="complete",t="Attack Emberstrife. Once he is below 10% health, use the [Orb of Draconic Energy] to gain control of Emberstrife. Cast [Flames of the Black Flight] to forge the [Unforged Seal of Ascension] that you placed on the ground. Once complete, loot the Forged Seal of Ascension on the ground.",q=4743,n="Seal of Ascension",m=1445,x=56.67,y=87.64},
   {k="turnin",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4743,n="Seal of Ascension"},
 }}
@@ -110,8 +110,8 @@ G[#G+1] = {pack="TrepGuides Level 60 Prep",faction="Horde",id="g008-upper-blackr
   {k="complete",t="Kill Highlord Omokk. Loot him for Gemstone of Spirestone. Kill War Master Voone. Loot him for Gemstone of Smolderthorn. Kill Overlord Wyrmthalak. Loot him for Gemstone of Bloodaxe. The Gemstones have a ~30% drop chance. You will most likely have to complete multiple LBRS runs.",q=4742,n="Seal of Ascension"},
   {k="turnin",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4742,n="Seal of Ascension"},
   {k="accept",t="Accept Seal of Ascension.",q=4743,n="Seal of Ascension"},
-  {k="goto",t="You will need a group of at least 3 players to complete this next section.",n="Travel",m=1445,x=54.37,y=84.22,w={Hardcore=false}},
-  {k="goto",t="You will need a group of at least 3 players to complete this next section, including a tank and healer for safety!",n="Travel",m=1445,x=54.37,y=84.22,w={Hardcore=true}},
+  {k="goto",t="Enter Emberstrife's Den. You will need a group of at least 3 players to complete this next section.",n="Travel",m=1445,x=54.37,y=84.22,w={Hardcore=false}},
+  {k="goto",t="Enter Emberstrife's Den. You will need a group of at least 3 players to complete this next section, including a tank and healer for safety!",n="Travel",m=1445,x=54.37,y=84.22,w={Hardcore=true}},
   {k="complete",t="Attack Emberstrife. Once he is below 10% health, use the [Orb of Draconic Energy] to gain control of Emberstrife. Cast [Flames of the Black Flight] to forge the [Unforged Seal of Ascension] that you placed on the ground. Once complete, loot the Forged Seal of Ascension on the ground.",q=4743,n="Seal of Ascension",m=1445,x=56.67,y=87.64},
   {k="turnin",t="Talk to Scarshield Infiltrator. As you enter Hordemar City at the start of the dungeon, he will be located on a platform to your left.",q=4743,n="Seal of Ascension"},
 }}

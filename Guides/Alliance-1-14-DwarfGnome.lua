@@ -300,7 +300,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g005-5-11-dun-m
   {k="accept",t="Accept Stout to Kadrell.",q=414,n="Stout to Kadrell",m=1426,x=86.28,y=48.81},
   {k="accept",t="Talk to Mountaineer Cobbleflint.",q=224,n="In Defense of the King's Lands",m=1432,x=22.07,y=73.13},
   {k="accept",t="Talk to Captain Rugelfuss inside the bunker.",q=267,n="The Trogg Threat",m=1432,x=23.23,y=73.67},
-  {k="goto",t="Travel here. (Only if you have Stout to Kadrell)",n="Travel",m=1432,x=34.4,y=48.28,f={o=414}},
+  {k="goto",t="Travel to Thelsamar. (Only if you have Stout to Kadrell)",n="Travel",m=1432,x=34.4,y=48.28,f={o=414}},
   {k="turnin",t="Talk to Mountaineer Kadrell. Mountaineer Kadrell patrols the road through Thelsamar.",q=414,n="Stout to Kadrell"},
   {k="accept",t="Accept Rat Catching.",q=416,n="Rat Catching"},
   {k="accept",t="Accept Mountaineer Stormpike's Task.",q=1339,n="Mountaineer Stormpike's Task"},

@@ -1,5 +1,12 @@
 # Version history
 
+## 2.10.2
+- **Dungeons tell you to find a group again.** Before each dungeon the route now shows the guides' own prompt, for example "Now you should be looking for a group to Sunken Temple", along with the travel there ("Take the boat to Stranglethorn Vale", "Travel to Sunken Temple", "Zone into Sunken Temple"). These lines had been dropped, so the route jumped straight to the quests inside.
+- **Quest steps inside a dungeon have a waypoint.** Hand-ins and objectives inside the instance (such as Secret of the Circle at the Idol of Hakkar) point you to the dungeon's entrance, instead of showing no arrow at all.
+- **Steps say where to go.** About 120 "Travel here." steps now give the place or instruction from the guide ("Enter Razorfen Kraul.", "Travel to the Crossroads.", "Travel through the South Gate Pass into Loch Modan.").
+- **Optional quest shares say what to do**, for example "Optional: Have somebody in your group share the following quest if possible: Jammal'an the Prophet."
+- **Morrowgrain Research:** when you hand in the Seed Voucher, Bashana (Mathrengyl for Alliance) offers a second quest with the same name that needs an Evergreen Pouch and only grows Morrowgrain by chance. The step now says the guide skips it and to decline it.
+
 ## 2.10.1
 - **Mage and Druid teleports no longer show for other classes.** Steps such as "Talk to Pala" in Thunder Bluff (Assisting Arch Druid Runetotem) said "Cast [Teleport: Thunder Bluff]" to every class. Lines that the guides meant for one class only, but that had been joined onto the next step for everyone, now show only for that class: the Mage teleports (Orgrimmar, Undercity, Thunder Bluff, Ironforge, Darnassus), the Druid's Teleport: Moonglade, and a few others such as the Rogue's [Anti-Venom] and thrown-weapon reminders.
 - **Steps with lines for different classes keep their "Along the way" quests and "(Only if ...)" notes.** On about 360 steps, such as The Green Drake in Sunken Temple, these were dropped in game; they now show for every class.
