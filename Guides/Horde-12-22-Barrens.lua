@@ -585,7 +585,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g013-17-22-stoneta
   {k="turnin",t="Talk to Ziz.",q=1095,n="Further Instructions",m=1442,x=58.99,y=62.6},
   {k="accept",t="Accept Gerenzo Wrenchwhistle.",q=1096,n="Gerenzo Wrenchwhistle",m=1442,x=58.99,y=62.6},
   {k="complete",t="Kill XT:9. It patrols the southern side of the river. His spawn point is marked on your map. (Only if you finished Goblin Invaders)",q=1068,n="Shredding Machines",m=1442,x=70.62,y=56.14,f={d=1062}},
-  {k="accept",t="Talk to Piznik. This quest takes 5 minutes, and will spawn 3 waves of Kobolds at set times:. First wave at 15 seconds (3 Kobolds), Second wave at 2 minutes 15 seconds (4 Kobolds, 2 casters 2 melee), and the Third wave at 3 minutes 20 seconds (4 Kobolds). The objective completes at 5 minutes.",q=1090,n="Gerenzo's Orders",m=1442,x=71.87,y=60},
+  {k="accept",t="Talk to Piznik. This quest takes 5 minutes, and will spawn 3 waves of Kobolds at set times: First wave at 15 seconds (3 Kobolds), Second wave at 2 minutes 15 seconds (4 Kobolds, 2 casters 2 melee), and the Third wave at 3 minutes 20 seconds (4 Kobolds). The objective completes at 5 minutes.",q=1090,n="Gerenzo's Orders",m=1442,x=71.87,y=60},
   {k="complete",t="Protect Piznik from incoming Windshear Vermin. First wave at 15 seconds (3 Kobolds), Second wave at 2 minutes 15 seconds (4 Kobolds, 2 casters 2 melee), and the Third wave at 3 minutes 20 seconds (4 Kobolds). The objective completes at 5 minutes.",q=1090,n="Gerenzo's Orders",m=1442,x=71.77,y=60.19},
   {k="turnin",t="Talk to Piznik.",q=1090,n="Gerenzo's Orders",m=1442,x=71.87,y=60},
   {k="accept",t="Accept Gerenzo's Orders.",q=1092,n="Gerenzo's Orders",m=1442,x=71.87,y=60},
