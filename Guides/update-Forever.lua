@@ -2,7 +2,7 @@
 local _, ns = ...
 local G = ns.G
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g001-01-hall-of-thanes",title="DungQuests - 15-30 - Hall of Thanes",mapID=1426,minLevel=1,summary="TrepGuides: 01. Hall of Thanes",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g001-01-hall-of-thanes",title="DungQuests - 15-30 - Hall of Thanes",mapID=1426,minLevel=1,summary="TrepGuides: 1. Hall of Thanes",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="accept",t="Talk to Earthseer Farsen.",q=96392,n="Farsen's Watch",m=1426,x=64.9,y=58.5},
   {k="goto",t="Talk to Earthseer Farsen to view his farsight. You can cancel the Farsight once the objective completes. (Only if you have Farsen's Watch)",n="Travel",m=1426,x=64.9,y=58.5,f={o=96392}},
   {k="complete",t="Talk to Earthseer Farsen. You can cancel the Farsight once the objective completes.",q=96392,n="Farsen's Watch",m=1426,x=64.9,y=58.5},
@@ -29,7 +29,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g001-01-h
   {k="turnin",t="Turn in The Treaty of Understanding.",q=98423,n="The Treaty of Understanding",m=1455,x=39.08,y=56.19},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g002-02-ruins-of-lordaeron",title="DungQuests - 15-30 - Ruins of Lordaeron",mapID=1426,minLevel=1,summary="TrepGuides: 02. Ruins of Lordaeron",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g002-02-ruins-of-lordaeron",title="DungQuests - 15-30 - Ruins of Lordaeron",mapID=1426,minLevel=1,summary="TrepGuides: 2. Ruins of Lordaeron",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="fly",t="Fly to Menethil Harbor. Talk to Gryth Thurden. If you do not have the Wetlands flight path, skip this step.",n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands"},
   {k="goto",t="Exit Ironforge. Travel to the Dun Morogh -> Wetlands deathskip location. (Situational)",n="Travel",m=1426,x=37.91,y=37.7},
   {k="goto",t="Travel here.",n="Travel",m=1415,x=44.91,y=52.03},
@@ -53,7 +53,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g002-02-r
   {k="turnin",t="The final quest you have now \"Remember That I Love You\" is turned in at Darkshire, in Duskwood. It only rewards 180XP and Neck piece. Either turn that in now or at a later time when you're in Duskwood. Skip this step if you wish to do it later. You have completed the Ruins of Lordaeron quest guide. Please select a new guide. (Only if you have Remember That I Love You)",q=95161,n="Remember That I Love You",m=1431,x=73.28,y=44.76,f={o=95161}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g003-03-the-deadmines",title="DungQuests - 15-30 - The Deadmines",mapID=1436,minLevel=1,summary="TrepGuides: 03. The Deadmines",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g003-03-the-deadmines",title="DungQuests - 15-30 - The Deadmines",mapID=1436,minLevel=1,summary="TrepGuides: 3. The Deadmines",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="accept",t="Talk to Gryan Stoutmantle.",q=65,n="The Defias Brotherhood",m=1436,x=56.33,y=47.52},
   {k="turnin",t="Talk to Wiley the Black inside upstairs.",q=65,n="The Defias Brotherhood",m=1433,x=21.39,y=45.34},
   {k="accept",t="Accept The Defias Brotherhood.",q=132,n="The Defias Brotherhood",m=1433,x=21.39,y=45.34},
@@ -92,11 +92,11 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g003-03-t
   {k="turnin",t="Talk to Warden Thelwater. You have completed The Deadmines quest guide. Please select a new guide.",q=389,n="Bazil Thredd",m=1453,x=51.48,y=69.39},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g004-04-shadowfang-keep",title="DungQuests - 15-30 - Shadowfang Keep",mapID=1421,minLevel=1,summary="TrepGuides: 04. Shadowfang Keep",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g004-04-shadowfang-keep",title="DungQuests - 15-30 - Shadowfang Keep",mapID=1421,minLevel=1,summary="TrepGuides: 4. Shadowfang Keep",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="goto",t="There are no quests for Shadowfang Keep. Clear Shadowfang Keep. Leave when you are finished. You have completed the Shadowfang Keep quest guide. Please select a new guide.",n="Travel",m=1421,x=44.71,y=67.77},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g005-05-blackfathom-deeps",title="DungQuests - 15-30 - Blackfathom Deeps",mapID=1453,minLevel=1,summary="TrepGuides: 05. Blackfathom Deeps",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g005-05-blackfathom-deeps",title="DungQuests - 15-30 - Blackfathom Deeps",mapID=1453,minLevel=1,summary="TrepGuides: 5. Blackfathom Deeps",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="accept",t="Talk to Argos Nightwhisper.",q=3765,n="The Corruption Abroad",m=1453,x=36.24,y=67.61},
   {k="accept",t="Talk to Argent Guard Manados and Dawnwatcher Shaedlass upstairs.",q=1199,n="Twilight Falls",m=1457,x=55.36,y=25.03},
   {k="accept",t="Accept In Search of Thaelrid.",q=1198,n="In Search of Thaelrid",m=1457,x=55.36,y=25.03},
@@ -118,7 +118,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g005-05-b
   {k="turnin",t="Talk to Morridune at the end of the dungeon if you are still inside BFD to be teleported to Darnassus. Talk to Gerrig Bonegrip. You have completed the Blackfathom Deeps quest guide. Please select a new guide.",q=971,n="Knowledge in the Deeps",m=1455,x=50.83,y=5.61},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g006-06-the-stockade",title="DungQuests - 15-30 - The Stockade",mapID=1433,minLevel=1,summary="TrepGuides: 06. The Stockade",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g006-06-the-stockade",title="DungQuests - 15-30 - The Stockade",mapID=1433,minLevel=1,summary="TrepGuides: 6. The Stockade",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="accept",t="Talk to Guard Berton.",q=386,n="What Comes Around...",m=1433,x=21.17,y=46.58},
   {k="accept",t="Talk to Councilman Millstipe.",q=377,n="Crime and Punishment",m=1431,x=71.94,y=47.78},
   {k="accept",t="Talk to Nikova Raskol. Nikova Raskol patrols in Old Town.",q=388,n="The Color of Blood",m=1453,x=75.73,y=61.34},
@@ -157,7 +157,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g006-06-t
   {k="turnin",t="Talk to Councilman Millstipe. You have completed The Stockade quest guide. Please select a new guide. Along the way: Quest 1.",q=377,n="Crime and Punishment",m=1431,x=71.94,y=47.78},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g007-07-excavation-site-wetlands",title="DungQuests - 15-30 - Excavation Site: Wetlands",mapID=1433,minLevel=1,summary="TrepGuides: 07. Excavation Site: Wetlands",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g007-07-excavation-site-wetlands",title="DungQuests - 15-30 - Excavation Site: Wetlands",mapID=1433,minLevel=1,summary="TrepGuides: 7. Excavation Site: Wetlands",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="accept",t="Talk to Dorin Songblade.",q=95772,n="Songblade Search",m=1433,x=25.76,y=46.44},
   {k="accept",t="Talk to Caitlin Grassman.",q=95647,n="Lost in the Thicket Things",m=1437,x=11.89,y=58.83},
   {k="accept",t="Talk to James Halloran.",q=484,n="Young Crocolisk Skins",m=1437,x=8.51,y=55.7},
@@ -194,7 +194,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g007-07-e
   {k="turnin",t="Talk to Dorin Songblade. zone Ironforge Teleport to Ironforge. You have completed the Excavation Site: Wetlands quest guide. Please select a new guide. (Only if you have Fallen in the Fen)",q=95795,n="Fallen in the Fen",m=1433,x=25.76,y=46.44,f={o=95795}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g008-08-gnomeregan",title="DungQuests - 30-50 - Gnomeregan",mapID=1453,minLevel=1,summary="TrepGuides: 08. Gnomeregan",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g008-08-gnomeregan",title="DungQuests - 30-50 - Gnomeregan",mapID=1453,minLevel=1,summary="TrepGuides: 8. Gnomeregan",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="accept",t="Talk to Brother Sarno.",q=2923,n="Tinkmaster Overspark",m=1453,x=51.05,y=48.39},
   {k="accept",t="Talk to Shoni the Shilent.",q=2928,n="Gyrodrillmatic Excavationators",m=1453,x=62.63,y=34.11},
   {k="accept",t="Talk to Gnoarn, Tinkmaster Overspark, High Tinker Mekkatorque, Master Mechanic Castpipe and Klockmort Spannerspan.",q=2927,n="The Day After",m=1455,x=67.92,y=46.1},
@@ -235,7 +235,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g008-08-g
   {k="turnin",t="Talk to Scooty. You have completed the Gnomeregan quest guide. Please select a new guide. Along the way: Essential Artificials, Gyrodrillmatic Excavationators. (Only if you have A Fine Mess)",q=2904,n="A Fine Mess",m=1434,x=27.6,y=77.48,f={o=2904}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g009-09-city-of-dalaran",title="DungQuests - 30-50 - City of Dalaran",mapID=1453,minLevel=1,summary="TrepGuides: 09. City of Dalaran",pk="TrepGuides Dungeon Quests (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g009-09-city-of-dalaran",title="DungQuests - 30-50 - City of Dalaran",mapID=1453,minLevel=1,summary="TrepGuides: 9. City of Dalaran",pk="TrepGuides Dungeon Quests (A)", steps = {
   {k="accept",t="Talk to High Sorcerer Andromath in the Mage Tower.",q=92489,n="Power Overwhelming",m=1453,x=48.71,y=87.62},
   {k="accept",t="Talk to Shylamiir.",q=92456,n="A Green Sample",m=1453,x=31.24,y=62.82},
   {k="accept",t="Talk to Emissary Jacques.",q=92432,n="An Alarming Request",m=1424,x=48.34,y=60.15},
@@ -923,7 +923,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (A)",faction="Alliance",id="g026-26-d
   {k="turnin",t="Complete Dire Maul (North) There are no other quests to complete. Exit the instance once complete. Talk to Scholar Runethorn. Scholar Runethorn patrols slightly through Feathermoon Stronghold. You have completed the Dire Maul (North) quest guide. Please select a new guide.",q=7482,n="Elven Legends",m=1444,x=31.8,y=44.4},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g001-101-ragefire-chasm",title="DungQuests - 15-30 - Ragefire Chasm",mapID=1456,minLevel=1,summary="TrepGuides: 101 Ragefire Chasm",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g001-101-ragefire-chasm",title="DungQuests - 15-30 - Ragefire Chasm",mapID=1456,minLevel=1,summary="TrepGuides: 1. Ragefire Chasm",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Rahauro.",q=5722,n="Searching for the Lost Satchel",m=1456,x=70.4,y=29.6},
   {k="accept",t="Accept Testing an Enemy's Strength.",q=5723,n="Testing an Enemy's Strength",m=1456,x=70.4,y=29.6},
   {k="accept",t="Talk to Thrall. This is a prerequisite quest for Ragefire Chasm.",q=5726,n="Hidden Enemies",m=1454,x=31.74,y=37.82},
@@ -961,7 +961,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g001-101-rag
   {k="turnin",t="Talk to Rahauro. You will now be directed to turn in all completed quests for Ragefire Chasm. This is the end of the Ragefire Chasm guide. Please pick another guide to continue. (Only if you have Testing an Enemy's Strength)",q=5723,n="Testing an Enemy's Strength",m=1456,x=70.4,y=29.6,f={o=5723}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g002-102-ruins-of-lordaeron",title="DungQuests - 15-30 - Ruins of Lordaeron",mapID=1420,minLevel=1,summary="TrepGuides: 102 Ruins of Lordaeron",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g002-102-ruins-of-lordaeron",title="DungQuests - 15-30 - Ruins of Lordaeron",mapID=1420,minLevel=1,summary="TrepGuides: 2. Ruins of Lordaeron",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Deathguard Linnea. This is a pre-quest for \"The Wrath of Rath'mael\".",q=356,n="Rear Guard Patrol",m=1420,x=65.49,y=60.24},
   {k="complete",t="Kill Bleeding Horrors and Wandering Spirits.",q=356,n="Rear Guard Patrol",m=1420,x=74.31,y=60.98},
   {k="turnin",t="Talk to Deathguard Linnea. This is a pre-quest for \"The Wrath of Rath'mael\".",q=356,n="Rear Guard Patrol",m=1420,x=65.49,y=60.26},
@@ -1021,7 +1021,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g002-102-rui
   {k="turnin",t="Talk to Tabitha Heartweaver. (Only if you have A Frightened Request)",q=92401,n="A Frightened Request",m=1421,x=44.53,y=43.03,f={o=92401}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g003-103-wailing-caverns",title="DungQuests - 15-30 - Wailing Caverns",mapID=1413,minLevel=1,summary="TrepGuides: 103 Wailing Caverns",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g003-103-wailing-caverns",title="DungQuests - 15-30 - Wailing Caverns",mapID=1413,minLevel=1,summary="TrepGuides: 3. Wailing Caverns",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Tonga. This is a prerequisite quest for Wailing Caverns.",q=870,n="The Forgotten Pools",m=1413,x=52.26,y=31.93},
   {k="complete",t="Dive underwater to the Bubbling Fissure. (Only if you have The Forgotten Pools)",q=870,n="The Forgotten Pools",m=1413,x=45.06,y=22.54,f={o=870}},
   {k="turnin",t="Talk to Tonga. This is a prerequisite quest for Wailing Caverns. (Only if you have The Forgotten Pools)",q=870,n="The Forgotten Pools",m=1413,x=52.26,y=31.93,f={o=870}},
@@ -1076,7 +1076,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g003-103-wai
   {k="turnin",t="Talk to Apothecary Zamah. This is the end of the Wailing Caverns guide. Please pick another guide to continue. (Only if you have Serpentbloom)",q=962,n="Serpentbloom",m=1456,x=23,y=21,f={o=962}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g004-104-shadowfang-keep",title="DungQuests - 15-30 - Shadowfang Keep",mapID=1458,minLevel=1,summary="TrepGuides: 104. Shadowfang Keep",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g004-104-shadowfang-keep",title="DungQuests - 15-30 - Shadowfang Keep",mapID=1458,minLevel=1,summary="TrepGuides: 4. Shadowfang Keep",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Bel'dugur.",q=1013,n="The Book of Ur",m=1458,x=53.74,y=54.49},
   {k="accept",t="Talk to Hadrec.",q=1098,n="Deathstalkers in Shadowfang",m=1421,x=43.43,y=40.85},
   {k="accept",t="Talk to Dalar.",q=1014,n="Arugal Must Die",m=1421,x=44.22,y=39.81},
@@ -1089,7 +1089,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g004-104-sha
   {k="turnin",t="Talk to Bel'dugur. This is the end of the Shadowfang Keep guide. Please pick another guide to continue. (Only if you have The Book of Ur)",q=1013,n="The Book of Ur",m=1458,x=53.74,y=54.49,f={o=1013}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g005-105-blackfathom-deeps",title="DungQuests - 15-30 - Blackfathom Deeps",mapID=1442,minLevel=1,summary="TrepGuides: 105 Blackfathom Deeps",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g005-105-blackfathom-deeps",title="DungQuests - 15-30 - Blackfathom Deeps",mapID=1442,minLevel=1,summary="TrepGuides: 5. Blackfathom Deeps",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Tsunaman. This is a prerequisite quest for Blackfathom Deeps.",q=6562,n="Trouble in the Deeps",m=1442,x=47.36,y=64.25},
   {k="turnin",t="Talk to Je'neu Sancrea. (Only if you have Trouble in the Deeps)",q=6562,n="Trouble in the Deeps",m=1440,x=11.56,y=34.29,f={o=6562}},
   {k="accept",t="Talk to Je'neu Sancrea. (Only if you finished Trouble in the Deeps)",q=6563,n="The Essence of Aku'Mai",m=1440,x=11.56,y=34.29,f={d=6562}},
@@ -1115,7 +1115,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g005-105-bla
   {k="turnin",t="Talk to Bashana. This is the end of the Blackfathom Deeps guide. Please pick another guide to continue. (Only if you have Blackfathom Villainy)",q=6561,n="Blackfathom Villainy",m=1456,x=71.04,y=34.19,f={o=6561}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g006-106-razorfen-kraul",title="DungQuests - 15-30 - Razorfen Kraul",mapID=1458,minLevel=1,summary="TrepGuides: 106 Razorfen Kraul",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g006-106-razorfen-kraul",title="DungQuests - 15-30 - Razorfen Kraul",mapID=1458,minLevel=1,summary="TrepGuides: 6. Razorfen Kraul",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Faranell. (Level 30+)",q=1109,n="Going, Going, Guano!",m=1458,x=48.8,y=69.28},
   {k="accept",t="Talk to Auld.",q=1102,n="A Vengeful Fate",m=1456,x=36.01,y=59.9},
   {k="sethearth",t="Talk to Innkeeper Pala. This is so you can Hearth after completing the dungeon.",n="Set Hearthstone",m=1456,x=45.83,y=64.74,b="Thunder Bluff"},
@@ -1136,7 +1136,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g006-106-raz
   {k="turnin",t="Talk to Varimathras. This is the end of the Razorfen Kraul guide. Please pick another guide to continue. (Only if you have An Unholy Alliance)",q=6522,n="An Unholy Alliance",m=1458,x=56.24,y=92.19,f={o=6522}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g007-107-gnomeregan",title="DungQuests - 15-30 - Gnomeregan",mapID=1454,minLevel=1,summary="TrepGuides: 107 Gnomeregan",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g007-107-gnomeregan",title="DungQuests - 15-30 - Gnomeregan",mapID=1454,minLevel=1,summary="TrepGuides: 7. Gnomeregan",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Nogg.",q=2841,n="Rig Wars",m=1454,x=75.89,y=25.23},
   {k="accept",t="Talk to Sovik. Go through his dialogue to accept this quest.",q=2842,n="Chief Engineer Scooty",m=1454,x=75.5,y=25.37},
   {k="sethearth",t="Talk to Innkeeper Gryshka. This is so you can Hearth after completing the dungeon.",n="Set Hearthstone",m=1454,x=54.09,y=68.4,b="Orgrimmar"},
@@ -1161,7 +1161,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g007-107-gno
   {k="turnin",t="Talk to Scooty. This is the end of the Gnomeregan guide. Please pick another guide to continue. (Only if you have A Fine Mess)",q=2904,n="A Fine Mess",m=1434,x=27.6,y=77.48,f={o=2904}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g008-108-excavation-site-wetlands",title="DungQuests - 30-50 - Excavation Site: Wetlands",mapID=1454,minLevel=1,summary="TrepGuides: 108 Excavation Site: Wetlands",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g008-108-excavation-site-wetlands",title="DungQuests - 30-50 - Excavation Site: Wetlands",mapID=1454,minLevel=1,summary="TrepGuides: 8. Excavation Site: Wetlands",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Borstan.",q=95697,n="Changing Tastes",m=1454,x=57.18,y=53.33},
   {k="accept",t="Talk to Zaruk. (Skip if you already finished Open the Maw)",q=95663,n="Dragonmaw Rumors",m=1417,x=74,y=36,f={u=95682}},
   {k="turnin",t="Follow the path up to the dungeon entrance. Talk to the Deathstalker Agent.",q=95663,n="Dragonmaw Rumors",m=1437,x=47.8,y=56.3},
@@ -1180,7 +1180,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g008-108-exc
   {k="turnin",t="Talk to Muln Earthfury. (Only if you have Earthen Echo)",q=98823,n="Earthen Echo",m=1412,x=33.4,y=22.57,f={o=98823}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g009-109-city-of-dalaran",title="DungQuests - 30-50 - City of Dalaran",mapID=1424,minLevel=1,summary="TrepGuides: 109 City of Dalaran",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g009-109-city-of-dalaran",title="DungQuests - 30-50 - City of Dalaran",mapID=1424,minLevel=1,summary="TrepGuides: 9. City of Dalaran",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Bel'varil and Wordeen. (Only if you finished Prison Break In)",q=557,n="Bracers of Binding",m=1424,x=61.49,y=20.93,f={d=544}},
   {k="accept",t="Accept Dalaran Patrols. (Only if you finished Prison Break In)",q=545,n="Dalaran Patrols",m=1424,x=61.49,y=20.93,f={d=544}},
   {k="goto",t="Kill Ricter, Alina and Dermot. Loot them for their Bloodstones. Along the way: Stone Tokens.",n="Prison Break In",m=1416,x=18.6,y=91.32},
@@ -1212,7 +1212,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g009-109-cit
   {k="turnin",t="Talk to Doctor Martin Felben. (Only if you have Source of Power)",q=96988,n="Source of Power",m=1458,x=46.6,y=74.11,f={o=96988}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g010-110-razorfen-downs",title="DungQuests - 30-50 - Razorfen Downs",mapID=1458,minLevel=1,summary="TrepGuides: 110 Razorfen Downs",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g010-110-razorfen-downs",title="DungQuests - 30-50 - Razorfen Downs",mapID=1458,minLevel=1,summary="TrepGuides: 10. Razorfen Downs",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Andrew. (Level 37+)",q=3341,n="Bring the End",m=1458,x=74.05,y=33.28},
   {k="accept",t="Talk to Varimathras. (Only if you finished the other part of An Unholy Alliance)",q=6521,n="An Unholy Alliance",m=1458,x=56.24,y=92.19,f={d=6522}},
   {k="note",t="Talk to Norman. This is so you can Hearth after completing the dungeon.",n="Set Hearthstone",m=1458,x=67.74,y=37.96,f={bind=true}},
@@ -1231,7 +1231,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g010-110-raz
   {k="turnin",t="Talk to Varimathras. This is the end of the Razorfen Downs guide. Please pick another guide to continue. (Only if you have An Unholy Alliance)",q=6521,n="An Unholy Alliance",m=1458,x=56.24,y=92.19,f={o=6521}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g011-111-the-drowned-city",title="DungQuests - 30-50 - The Drowned City",mapID=1434,minLevel=1,summary="TrepGuides: 111 The Drowned City",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g011-111-the-drowned-city",title="DungQuests - 30-50 - The Drowned City",mapID=1434,minLevel=1,summary="TrepGuides: 11. The Drowned City",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="fly",t="Fly to Grom'gol. Talk to Grakna in Rog'mar.",n="Flight",m=1434,x=32.5,y=29.3,fl="Grom'gol, Stranglethorn"},
   {k="goto",t="Go up the zeppelin tower to Nez'raz. Take the zeppelin from Grom'gol to Durotar. (Skip if you already finished Ancient Gurubashi Idol; skip if you already have Ancient Gurubashi Idol)",n="Travel",m=1434,x=31.43,y=29.91,f={u=96774}},
   {k="fly",t="Fly to Thunder Bluff. Talk to Bragok in Ratchet. (Skip if you already finished Ancient Gurubashi Idol; skip if you already have Ancient Gurubashi Idol)",n="Flight",m=1456,x=46.7,y=49.9,fl="Thunder Bluff, Mulgore",f={u=96774}},
@@ -1287,7 +1287,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g011-111-the
   {k="turnin",t="Talk to Mazu'kon on Skywatcher Plateau in Mulgore. (Only if you have Ancient Gurubashi Idol)",q=96774,n="Ancient Gurubashi Idol",m=1412,x=32.5,y=20.66,f={o=96774}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g012-112-scarlet-monastery",title="DungQuests - 30-50 - Scarlet Monastery",mapID=1456,minLevel=1,summary="TrepGuides: 112 Scarlet Monastery",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g012-112-scarlet-monastery",title="DungQuests - 30-50 - Scarlet Monastery",mapID=1456,minLevel=1,summary="TrepGuides: 12. Scarlet Monastery",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Sage.",q=1049,n="Compendium of the Fallen",m=1456,x=34.42,y=46.93,w={Not={Race="Scourge"}}},
   {k="accept",t="Talk to Varimathras.",q=1048,n="Into The Scarlet Monastery",m=1458,x=56.24,y=92.19},
   {k="accept",t="Talk to Faranell. -Start dungeon. (Only if you finished Going, Going, Guano!)",q=1113,n="Hearts of Zeal",m=1458,x=48.8,y=69.28,f={d=1109}},
@@ -1299,7 +1299,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g012-112-sca
   {k="turnin",t="Talk to Sage. This is the end of the Scarlet Monastery guide. Please pick another guide to continue. (Only if you have Compendium of the Fallen)",q=1049,n="Compendium of the Fallen",m=1456,x=34.42,y=46.93,w={Not={Race="Scourge"}},f={o=1049}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g013-113-uldaman",title="DungQuests - 30-50 - Uldaman",mapID=1458,minLevel=1,summary="TrepGuides: 113 Uldaman",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g013-113-uldaman",title="DungQuests - 30-50 - Uldaman",mapID=1458,minLevel=1,summary="TrepGuides: 13. Uldaman",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Patrick.",q=2342,n="Reclaimed Treasures",m=1458,x=62.31,y=48.59},
   {k="accept",t="Talk to Jarkal Mossmeld. This is a prerequisite quest for Uldaman.",q=2258,n="Badlands Reagent Run",m=1418,x=2.42,y=46.05},
   {k="goto",t="Kill Lesser Rock Elementals. Loot them for their Elemental Shards. (Only if you have Badlands Reagent Run)",n="Badlands Reagent Run",m=1418,x=23.41,y=45.26,f={o=2258}},
@@ -1362,7 +1362,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g013-113-uld
   {k="turnin",t="Talk to Jarkal Mossmeld. This is the end of the Uldaman guide. Please pick another guide to continue. (Only if you have Necklace Recovery, Take 3)",q=2341,n="Necklace Recovery, Take 3",m=1418,x=2.42,y=46.05,f={o=2341}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g014-114-krol-dok-stronghold",title="DungQuests - 30-50 - Krol'dok Stronghold",mapID=2548,minLevel=1,summary="TrepGuides: 114 Krol'dok Stronghold",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g014-114-krol-dok-stronghold",title="DungQuests - 30-50 - Krol'dok Stronghold",mapID=2548,minLevel=1,summary="TrepGuides: 14. Krol'dok Stronghold",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Krom'rosh.",q=93786,n="A Message in Blood",m=2548,x=59.39,y=45.64},
   {k="accept",t="Accept Food for the Taking.",q=93787,n="Food for the Taking",m=2548,x=59.39,y=45.64},
   {k="complete",t="Click on the Feed Satchels. Mostly found inside or next to the stables/buildings. Along the way: A Message in Blood. (Only if you have Food for the Taking)",q=93787,n="Food for the Taking",m=2548,x=48.36,y=83.56,f={o=93787}},
@@ -1444,7 +1444,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g014-114-kro
   {k="turnin",t="Talk to Kreza Darkthorn. (Only if you have Key Ingredients)",q=94974,n="Key Ingredients",m=2548,x=59.92,y=45.98,f={o=94974}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g015-115-zul-farrak",title="DungQuests - 30-50 - Zul'Farrak",mapID=1425,minLevel=1,summary="TrepGuides: 115 Zul'Farrak",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g015-115-zul-farrak",title="DungQuests - 30-50 - Zul'Farrak",mapID=1425,minLevel=1,summary="TrepGuides: 15. Zul'Farrak",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="note",t="Kill Qiaga the Keeper. Loot her for the [Sacred Mallet]. Qiaga the Keeper is a level 50 elite. Make sure you bring a group. Skip this step if you do not wish to do it or if somebody else in your group already has the [Mallet of Zul'Farrak]. (Depends on the items in your bags)",n="Collect items",m=1425,x=48.64,y=68.24,f={it={9241,1}}},
   {k="note",t="Use the [Sacred Mallet] at the altar in front of the cave to create the [Mallet of Zul'Farrak]. You will need to bypass a lot of level 46-50 elites. Make sure you bring a group. (Depends on the items in your bags)",n="Collect items",m=1425,x=59.7,y=77.81,f={it={9240,1}}},
   {k="accept",t="Talk to Mazu'kon. (Level 42+)",q=96775,n="Zum'rah's Head",m=1412,x=32.48,y=20.66},
@@ -1477,7 +1477,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g015-115-zul
   {k="turnin",t="Talk to Mazu'kon. This is the end of the Zul'Farrak guide. Please pick another guide to continue. (Only if you have Zum'rah's Head)",q=96775,n="Zum'rah's Head",m=1412,x=32.48,y=20.66,f={o=96775}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g016-116-maraudon",title="DungQuests - 30-50 - Maraudon",mapID=1454,minLevel=1,summary="TrepGuides: 116 Maraudon",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g016-116-maraudon",title="DungQuests - 30-50 - Maraudon",mapID=1454,minLevel=1,summary="TrepGuides: 16. Maraudon",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Uthel'nay.",q=7068,n="Shadowshard Fragments",m=1454,x=39.16,y=86.27},
   {k="accept",t="Talk to Vark at the top of the hut.",q=7029,n="Vyletongue Corruption",m=1443,x=23.22,y=70.33},
   {k="sethearth",t="Talk to Innkeeper Sikewa. This is so you can Hearth after completing the dungeon.",n="Set Hearthstone",m=1443,x=24.09,y=68.21,b="Shadowprey Village"},
@@ -1513,7 +1513,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g016-116-mar
   {k="turnin",t="Talk to the Keeper Remulos. This is the end of the Maraudon guide. Please pick another guide to continue. (Only if you have Seed of Life)",q=7066,n="Seed of Life",m=1450,x=36.18,y=41.8,f={o=7066}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g017-117-alcaz-prison",title="DungQuests - 30-50 - Alcaz Prison",mapID=1454,minLevel=1,summary="TrepGuides: 117 Alcaz Prison",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g017-117-alcaz-prison",title="DungQuests - 30-50 - Alcaz Prison",mapID=1454,minLevel=1,summary="TrepGuides: 17. Alcaz Prison",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Eitrigg.",q=95283,n="The Missing Kor'kron",m=1454,x=34.02,y=39.15},
   {k="fly",t="Fly to Brackenwall Village. Talk to Doras.",n="Flight",m=1445,x=35.6,y=31.8,fl="Brackenwall Village, Dustwallow Marsh"},
   {k="turnin",t="Talk to Nazeer Bloodpike.",q=95283,n="The Missing Kor'kron",m=1445,x=35.26,y=30.65},
@@ -1557,7 +1557,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g017-117-alc
   {k="turnin",t="Skip this step if you want to sell the [Document Box] for gold. Otherwise, turn it in for experience and progress toward the toy. You can also sell the [Fractured Insignia] on the Auction House. Check its price if you prefer gold. Talk to Nazgrel. (Depends on the items in your bags)",q=96376,n="State Secrets",m=1454,x=32.45,y=35.97},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g018-118-sunken-temple",title="DungQuests - 30-50 - Sunken Temple",mapID=1454,minLevel=1,summary="TrepGuides: 118 Sunken Temple",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g018-118-sunken-temple",title="DungQuests - 30-50 - Sunken Temple",mapID=1454,minLevel=1,summary="TrepGuides: 18. Sunken Temple",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Sagorne.",q=8410,n="Elemental Mastery",m=1454,x=38.66,y=35.91,w={Class="SHAMAN"}},
   {k="accept",t="Talk to Sorek.",q=8417,n="A Troubled Spirit",m=1454,x=80.39,y=32.38,w={Class="WARRIOR"}},
   {k="accept",t="Talk to Miles Dexter.",q=8233,n="A Simple Request",m=1458,x=85.2,y=71.57,w={Class="ROGUE"}},
@@ -1735,7 +1735,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g018-118-sun
   {k="turnin",t="Talk to Torwa Pathfinder. This is the end of the Sunken Temple guide. Please pick another guide to continue. (Only if you have A Better Ingredient)",q=9053,n="A Better Ingredient",m=1449,x=71.64,y=75.96,w={Class="DRUID"},f={o=9053}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g019-119-blackrock-depths",title="DungQuests - 50-60 - Blackrock Depths",mapID=1418,minLevel=1,summary="TrepGuides: 119 Blackrock Depths",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g019-119-blackrock-depths",title="DungQuests - 50-60 - Blackrock Depths",mapID=1418,minLevel=1,summary="TrepGuides: 19. Blackrock Depths",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Click the Wanted Poster.",q=4081,n="KILL ON SIGHT: Dark Iron Dwarves",m=1418,x=3.77,y=47.47},
   {k="accept",t="Talk to Thunderheart. Thunderheart might be patrolling around the mountain at Kargath. Find him or wait for him to return.",q=3906,n="Disharmony of Flame",m=1418,x=3.31,y=48.29},
   {k="accept",t="Talk to Vivian. Vivian might be patrolling around the mountain near Kargath. Find her or wait for her to return. (Only if you finished Disharmony of Flame)",q=7201,n="The Last Element",m=1418,x=2.9,y=47.76,f={d=3906}},
@@ -1806,7 +1806,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g019-119-bla
   {k="turnin",t="Talk to Thrall. This is the end of the Blackrock Depths guide. Please pick another guide to continue. (Only if you finished The Royal Rescue)",q=4004,n="The Princess Saved?",m=1454,x=31.74,y=37.82,f={d=4003}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g020-120-lower-blackrock-spire",title="DungQuests - 50-60 - Lower Blackrock Spire",mapID=1418,minLevel=1,summary="TrepGuides: 120 Lower Blackrock Spire",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g020-120-lower-blackrock-spire",title="DungQuests - 50-60 - Lower Blackrock Spire",mapID=1418,minLevel=1,summary="TrepGuides: 20. Lower Blackrock Spire",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="note",t="Talk to Warlord Goretooth to receive [Warlord Goretooth's Command]. Use it to accept the quest.",n="Collect items",m=1418,x=5.81,y=47.52,f={it={12563,1},iq={4903}}},
   {k="accept",t="Accept Warlord's Command.",q=4903,n="Warlord's Command",m=1418,x=5.81,y=47.52},
   {k="accept",t="Talk to Lexlort on top of the tower.",q=4981,n="Operative Bijou",m=1418,x=5.88,y=47.64},
@@ -1833,7 +1833,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g020-120-low
   {k="turnin",t="Talk to Kibler. This is the end of the Lower Blackrock Spire guide. Please pick another guide to continue. (Only if you have En-Ay-Es-Tee-Why)",q=4862,n="En-Ay-Es-Tee-Why",m=1428,x=65.8,y=22,f={o=4862}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g021-121-upper-blackrock-spire",title="DungQuests - 50-60 - Upper Blackrock Spire",mapID=1454,minLevel=1,summary="TrepGuides: 121 Upper Blackrock Spire",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g021-121-upper-blackrock-spire",title="DungQuests - 50-60 - Upper Blackrock Spire",mapID=1454,minLevel=1,summary="TrepGuides: 21. Upper Blackrock Spire",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="turnin",t="Talk to Eitrigg and go through the dialogue, then talk to Thrall. (Only if you have Eitrigg's Wisdom)",q=4941,n="Eitrigg's Wisdom",m=1454,x=31.74,y=37.82,f={o=4941}},
   {k="accept",t="Accept For The Horde! (Only if you finished Eitrigg's Wisdom)",q=4974,n="For The Horde!",m=1454,x=31.74,y=37.82,f={d=4941}},
   {k="accept",t="Talk to Eitrigg and go through the dialogue, then talk to Thrall. (Only if you finished Eitrigg's Wisdom)",q=4974,n="For The Horde!",m=1454,x=31.74,y=37.82,f={d=4941}},
@@ -1865,7 +1865,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g021-121-upp
   {k="turnin",t="Talk to Duke Hydraxis. This is the end of the Upper Blackrock Spire guide. Please pick another guide to continue.",q=6821,n="Eye of the Emberseer",m=1447,x=79.28,y=73.7},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g022-122-scholomance",title="DungQuests - 50-60 - Scholomance",mapID=1454,minLevel=1,summary="TrepGuides: 122 Scholomance",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g022-122-scholomance",title="DungQuests - 50-60 - Scholomance",mapID=1454,minLevel=1,summary="TrepGuides: 22. Scholomance",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="complete",t="Go to the Auction House in any Major city and buy an [Azerothian Diamond] and a [Pristine Black Diamond]. Skip this step if they are not available or if it's too expensive. (Level 58+)",q=7667,n="Material Assistance",w={Class="SHAMAN"}},
   {k="accept",t="Talk to Sagorne Creststrider. (Depends on the items in your bags; level 58+; situational)",q=7667,n="Material Assistance",m=1454,x=38.66,y=35.92,w={Class="SHAMAN"}},
   {k="turnin",t="Turn in Material Assistance. (Depends on the items in your bags; level 58+; situational)",q=7667,n="Material Assistance",m=1454,x=38.66,y=35.92,w={Class="SHAMAN"}},
@@ -1901,7 +1901,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g022-122-sch
   {k="turnin",t="Talk to Sagorne Creststrider. Select the \"Stratholme guide\" in order to continue with the quest chain of \"The Human, Ras Frostwhisper\". This is the end of the Scholomance guide. Please pick another guide to continue. (Only if you have The Darkreaver Menace)",q=8258,n="The Darkreaver Menace",m=1454,x=38.66,y=35.92,w={Class="SHAMAN"},f={o=8258}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g023-123-stratholme",title="DungQuests - 50-60 - Stratholme",mapID=1417,minLevel=1,summary="TrepGuides: 123 Stratholme",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g023-123-stratholme",title="DungQuests - 50-60 - Stratholme",mapID=1417,minLevel=1,summary="TrepGuides: 23. Stratholme",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="complete",t="Loot the Keepsake of Remembrance in Stromgarde Keep. It is a little red book which can be located in any of the fireplaces inside the keep. Also check the Ogre Tower and the intact houses. (Only if you have The Human, Ras Frostwhisper)",q=5461,n="The Human, Ras Frostwhisper",m=1417,x=28.26,y=62.33,f={o=5461}},
   {k="turnin",t="Talk to Magistrate Marduke. (Only if you have The Human, Ras Frostwhisper)",q=5461,n="The Human, Ras Frostwhisper",m=1422,x=70.54,y=73.99,f={o=5461}},
   {k="accept",t="Accept The Dying, Ras Frostwhisper. (Only if you finished The Human, Ras Frostwhisper)",q=5462,n="The Dying, Ras Frostwhisper",m=1422,x=70.54,y=73.99,f={d=5461}},
@@ -1981,7 +1981,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g023-123-str
   {k="turnin",t="Talk to Magistrate Marduke. This is the end of the Stratholme guide. Please pick another guide to continue. (Only if you have The Lich, Ras Frostwhisper)",q=5466,n="The Lich, Ras Frostwhisper",m=1422,x=70.54,y=73.99,f={o=5466}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g024-124-dire-maul-east",title="DungQuests - 50-60 - Dire Maul (East)",mapID=1444,minLevel=1,summary="TrepGuides: 124 Dire Maul (East)",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g024-124-dire-maul-east",title="DungQuests - 50-60 - Dire Maul (East)",mapID=1444,minLevel=1,summary="TrepGuides: 24. Dire Maul (East)",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Talo Thornhoof.",q=7489,n="Lethtendris's Web",m=1444,x=76.18,y=43.83},
   {k="accept",t="Talk to Azj'Tordin.",q=7441,n="Pusillin and the Elder Azj'Tordin",m=1444,x=76.91,y=37.35},
   {k="goto",t="Enter Dire Maul (East)",n="Travel",m=1414,x=43.83,y=67.4},
@@ -1996,7 +1996,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g024-124-dir
   {k="turnin",t="Talk to Rabine Saturna. This is the end of the Dire Maul (East) guide. Please pick another guide to continue. (Only if you have Shards of the Felvine)",q=5526,n="Shards of the Felvine",m=1450,x=51.68,y=45.1,f={o=5526}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g025-125-dire-maul-west",title="DungQuests - 50-60 - Dire Maul (West)",mapID=1444,minLevel=1,summary="TrepGuides: 125 Dire Maul (West)",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g025-125-dire-maul-west",title="DungQuests - 50-60 - Dire Maul (West)",mapID=1444,minLevel=1,summary="TrepGuides: 25. Dire Maul (West)",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="accept",t="Talk to Sage Korolusk. Sage Korolusk patrols slightly through Camp Mojache.",q=7481,n="Elven Legends",m=1444,x=74.15,y=44.79},
   {k="goto",t="Enter Dire Maul (West)",n="Travel",m=1414,x=42.97,y=67.79},
   {k="accept",t="Talk to the Shen'dralar Ancient. She is inside DM:West on the bridge in the upper section.",q=7461,n="The Madness Within"},
@@ -2009,7 +2009,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g025-125-dir
   {k="accept",t="Talk to Sage Korolusk. Sage Korolusk patrols slightly through Camp Mojache. This is the end of the Dire Maul (West) guide. Please pick another guide to continue. (Only if you have Elven Legends)",q=7481,n="Elven Legends",m=1444,x=74.15,y=44.79,f={o=7481}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g026-126-dire-maul-north",title="DungQuests - 50-60 - Dire Maul (North)",mapID=1444,minLevel=1,summary="TrepGuides: 126 Dire Maul (North)",pk="TrepGuides Dungeon Quests (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Quests (H)",faction="Horde",id="g026-126-dire-maul-north",title="DungQuests - 50-60 - Dire Maul (North)",mapID=1444,minLevel=1,summary="TrepGuides: 26. Dire Maul (North)",pk="TrepGuides Dungeon Quests (H)", steps = {
   {k="note",t="The following materials are required if you wish to complete a Tribute run. You will also need a Rogue with 300 Lockpicking skill OR a Powerful Seaforium Charge OR a Truesilver Skeleton Key. Skip buying the Bolt of Runecloth, Rugged Leather and Rune Thread if you decide to simply buy the Gordok Ogre Suit. Skip this step if you wish to complete the dungeon normally.",n="Vendor",f={it={18258,1,14048,4,8170,8,14341,2,15994,1,3829,1}}},
   {k="accept",t="Talk to Sage Korolusk. Sage Korolusk patrols slightly through Camp Mojache.",q=7481,n="Elven Legends",m=1444,x=74.15,y=44.79},
   {k="goto",t="Enter Dire Maul (North)",n="Travel",m=1414,x=43.45,y=66.52},
@@ -2226,7 +2226,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g021-21-23-ston
   {k="fly",t="Fly to Menethil Harbor. Talk to Gryth Thurden.",n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands",w={Class="WARLOCK"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g022-23-24-wetlands-hunter",title="SpeedRun - 23-24 - Wetlands",mapID=1437,minLevel=21,summary="TrepGuides: 23-24 Wetlands Hunter",w={Class="HUNTER"},lr={23,24},mode="speed",nx={"TrepGuides SpeedRun (A)/g024-24-27-duskwood-redridge"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g022-23-24-wetlands-hunter",title="SpeedRun - 23-24 - Wetlands",mapID=1437,minLevel=21,summary="TrepGuides: 23-24 Wetlands",w={Class="HUNTER"},lr={23,24},mode="speed",nx={"TrepGuides SpeedRun (A)/g024-24-27-duskwood-redridge"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="accept",t="Talk to James Halloran.",q=484,n="Young Crocolisk Skins",m=1437,x=8.51,y=55.7},
   {k="goto",t="Talk to Dewin Shimmerdawn. Buy as many [Healing Potions] that are available. This is a limited supply item. Skip this step if Dewin Shimmerdawn doesn't have any.",n="Travel",m=1437,x=7.95,y=56.38},
   {k="accept",t="Talk to Karl Boran.",q=279,n="Claws from the Deep",m=1437,x=8.36,y=58.53},
@@ -2987,7 +2987,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g026-29-30-ashe
   {k="fly",t="Fly to Ironforge. Talk to Thorgrum Borrelson.",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",w={Class="SHAMAN"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g027-29-32-duskwood",title="SpeedRun - 30-32 - Duskwood",mapID=1455,minLevel=27,summary="TrepGuides: 29-32 Duskwood",lr={29,32},mode="speed",nx={"TrepGuides SpeedRun (A)/g028-32-33-hillsbrad-arathi"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g027-29-32-duskwood",title="SpeedRun - 30-32 - Duskwood",mapID=1455,minLevel=28,summary="TrepGuides: 30-32 Duskwood",lr={30,32},mode="speed",nx={"TrepGuides SpeedRun (A)/g028-32-33-hillsbrad-arathi"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="fly",t="Fly to Ironforge. Talk to Shellei Brondir.",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",w={ClassNot={"HUNTER","MAGE"}}},
   {k="abandon",t="Abandon Highland Hides.",n="Highland Hides",aq=98815},
   {k="abandon",t="Abandon Horrors in the Highland.",n="Horrors in the Highland",aq=95646},
@@ -3906,7 +3906,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g034-38-39-swam
   {k="goto",t="Talk to Gyll.",n="Travel",m=1434,x=27.53,y=77.79},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g035-38-40-riverglades",title="SpeedRun - 39-40 - Riverglades",mapID=2548,minLevel=36,summary="TrepGuides: 38-40 Riverglades",lr={38,40},mode="speed",nx={"TrepGuides SpeedRun (A)/g036-39-40-alterac-arathi"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g035-38-40-riverglades",title="SpeedRun - 39-40 - Riverglades",mapID=2548,minLevel=37,summary="TrepGuides: 39-40 Riverglades",lr={39,40},mode="speed",nx={"TrepGuides SpeedRun (A)/g036-39-40-alterac-arathi"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="goto",t="Travel here.",n="Travel",m=2548,x=62.71,y=84.21},
   {k="accept",t="Talk to Sister Rowland.",q=95603,n="Bats in the Belfry",m=2548,x=61.82,y=83.2},
   {k="complete",t="Kill Roosting Duskbat.",q=95603,n="Bats in the Belfry",m=2548,x=60.44,y=84.56},
@@ -4089,7 +4089,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g035-38-40-rive
   {k="fly",t="Fly to Stormwind. Talk to Gretchen Mayberry.",n="Flight",m=1453,x=71.6,y=72.3,fl="Stormwind, Elwynn",w={ClassNot="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g036-39-40-alterac-arathi",title="SpeedRun - 40-41 - Alterac/Arathi",mapID=1453,minLevel=37,summary="TrepGuides: 39-40 Alterac/Arathi",lr={39,40},mode="speed",nx={"TrepGuides SpeedRun (A)/g037-40-40-dustwallow-marsh","TrepGuides SpeedRun (A)/g038-40-40-dustwallow-marsh2"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g036-39-40-alterac-arathi",title="SpeedRun - 40-41 - Alterac/Arathi",mapID=1453,minLevel=38,summary="TrepGuides: 40-41 Alterac/Arathi",lr={40,41},mode="speed",nx={"TrepGuides SpeedRun (A)/g037-40-40-dustwallow-marsh","TrepGuides SpeedRun (A)/g038-40-40-dustwallow-marsh2"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="goto",t="Talk to Jennea. Train your class spells.",n="Travel",m=1453,x=48.21,y=87.22,w={Class="MAGE"}},
   {k="note",t="Talk to Newton Burnside. Withdraw the following items from your bank:. [!Warlock !Shmaan] [Draught of Water Breathing]. [Decrypted Letter]. [Letter of Commendation]. [Karnitol's Satchel]. [Bag of Water Elemental Bracers]. [Encrusted Tail Fins]. [Mirefin Head].",tl={{t="Talk to Newton Burnside."},{t="Withdraw the following items from your bank:."},{cn="WARLOCK",t="[Draught of Water Breathing]."},{t="[Decrypted Letter]."},{t="[Letter of Commendation]."},{t="[Karnitol's Satchel]."},{t="[Bag of Water Elemental Bracers]."},{t="[Encrusted Tail Fins]."},{t="[Mirefin Head]."}},m=1453,x=63.83,y=80.96,w={ClassNot={"SHAMAN","WARLOCK"}},f={bw={6253,3518,5539,6245,3960,5796,5847,5996}}},
   {k="note",t="Talk to Newton Burnside. Withdraw the following items from your bank:. [!Warlock !Shmaan] [Draught of Water Breathing]. [Decrypted Letter]. [Letter of Commendation]. [Karnitol's Satchel]. [Bag of Water Elemental Bracers]. [Encrusted Tail Fins]. [Mirefin Head].",tl={{t="Talk to Newton Burnside."},{t="Withdraw the following items from your bank:."},{cn="WARLOCK",t="[Draught of Water Breathing]."},{t="[Decrypted Letter]."},{t="[Letter of Commendation]."},{t="[Karnitol's Satchel]."},{t="[Bag of Water Elemental Bracers]."},{t="[Encrusted Tail Fins]."},{t="[Mirefin Head]."}},m=1453,x=63.83,y=80.96,w={Not={ClassNot={"SHAMAN","WARLOCK"}},Class={"SHAMAN","WARLOCK"}},f={bw={6253,3518,5539,6245,3960,5796,5847}}},
@@ -4306,7 +4306,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g036-39-40-alte
   {k="fly",t="Fly to Menethil Harbor. [!Warlock !Paladin] Talk to Cedrik Prose. [Warlock] Talk to Gryth Thurden. [Paladin] Talk to Dungar Longdrink.",tl={{t="Fly to Menethil Harbor."},{cn={"PALADIN","WARLOCK"},t="Talk to Cedrik Prose."},{c="WARLOCK",t="Talk to Gryth Thurden."},{c="PALADIN",t="Talk to Dungar Longdrink."}},n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands",w={Hardcore=true,Not={ClassNot={"PALADIN","WARLOCK"}},Class="PALADIN"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g039-40-41-desolace",title="SpeedRun - 41-41 - Desolace",mapID=1443,minLevel=38,summary="TrepGuides: 40-41 Desolace",w={ClassNot="HUNTER"},lr={40,41},mode="speed",nx={"TrepGuides SpeedRun (A)/g040-41-41-badlands"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g039-40-41-desolace",title="SpeedRun - 41-41 - Desolace",mapID=1443,minLevel=39,summary="TrepGuides: 41-41 Desolace",w={ClassNot="HUNTER"},lr={41,41},mode="speed",nx={"TrepGuides SpeedRun (A)/g040-41-41-badlands"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="fly",t="Fly to Nijel's Point. Talk to Baldruc.",n="Flight",m=1443,x=64.7,y=10.4,fl="Nijel's Point, Desolace"},
   {k="sethearth",t="Talk to Innkeeper Lyshaerya.",n="Set Hearthstone",m=1443,x=66.27,y=6.55,b="Nijel's Point"},
   {k="accept",t="Talk to Brother Anton.",q=261,n="Down the Scarlet Path",m=1443,x=66.52,y=7.91},
@@ -4351,7 +4351,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g039-40-41-deso
   {k="fly",t="Fly to Ironforge. Talk to Shellei.",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",w={ClassNot="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g037-40-40-dustwallow-marsh",title="SpeedRun - 41-41 - Dustwallow Marsh",mapID=1437,minLevel=38,summary="TrepGuides: 40-40 Dustwallow Marsh",lr={40,40},mode="speed",nx={"TrepGuides SpeedRun (A)/g040-41-41-badlands"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g037-40-40-dustwallow-marsh",title="SpeedRun - 41-41 - Dustwallow Marsh",mapID=1437,minLevel=39,summary="TrepGuides: 41-41 Dustwallow Marsh",lr={41,41},mode="speed",nx={"TrepGuides SpeedRun (A)/g040-41-41-badlands"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="sethearth",t="Talk to Innkeeper Helbrek.",n="Set Hearthstone",m=1437,x=10.69,y=60.95,b="Menethil Harbor"},
   {k="goto",t="Level your [First Aid] while waiting. Take the boat to Theramore.",n="Travel",m=1437,x=5.08,y=63.41},
   {k="turnin",t="Talk to Menara Voidrender. (Only if you have Knowledge of the Orb of Orahil)",q=4965,n="Knowledge of the Orb of Orahil",m=1413,x=62.51,y=35.45,w={Class="WARLOCK"},f={o=4965}},
@@ -4474,7 +4474,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g038-40-40-dust
   {k="turnin",t="Talk to Captain Garran Vimes. (Only if you have The Deserters)",q=1287,n="The Deserters",m=1445,x=68.21,y=48.62,f={o=1287}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g040-41-41-badlands",title="SpeedRun - 41-42 - Badlands",mapID=1455,minLevel=39,summary="TrepGuides: 41-41 Badlands",lr={41,41},mode="speed",nx={"TrepGuides SpeedRun (A)/g041-41-43-stv-swamp-of-sorrows"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g040-41-41-badlands",title="SpeedRun - 41-42 - Badlands",mapID=1455,minLevel=39,summary="TrepGuides: 41-42 Badlands",lr={41,42},mode="speed",nx={"TrepGuides SpeedRun (A)/g041-41-43-stv-swamp-of-sorrows"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="turnin",t="Talk to Roetten Stonehammer. (Only if you have Reagents for Reclaimers Inc.)",q=1467,n="Reagents for Reclaimers Inc.",m=1455,x=69.93,y=21.25,f={o=1467}},
   {k="accept",t="Talk to Prospector Stormpike. (Only if you have Stormpike's Deciphering)",q=707,n="Ironband Wants You!",m=1455,x=74.64,y=11.74,f={o=554}},
   {k="turnin",t="Turn in Stormpike's Deciphering. (Only if you have Stormpike's Deciphering)",q=554,n="Stormpike's Deciphering",m=1455,x=74.64,y=11.74,f={o=554}},
@@ -4574,7 +4574,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g040-41-41-badl
   {k="goto",t="Talk to Dink. Train your class spells.",n="Travel",m=1455,x=27.17,y=8.58,w={Class="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g041-41-43-stv-swamp-of-sorrows",title="SpeedRun - 42-44 - STV/Swamp of Sorrows",mapID=1455,minLevel=39,summary="TrepGuides: 41-43 STV/Swamp of Sorrows",lr={41,43},mode="speed",nx={"TrepGuides SpeedRun (A)/g042-42-44-riverglades"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g041-41-43-stv-swamp-of-sorrows",title="SpeedRun - 42-44 - STV/Swamp of Sorrows",mapID=1455,minLevel=40,summary="TrepGuides: 42-44 STV/Swamp of Sorrows",lr={42,44},mode="speed",nx={"TrepGuides SpeedRun (A)/g042-42-44-riverglades"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="note",t="Talk to Bailey Stonemantle. Withdraw the following items from your bank: [Kravel's Scheme], [Sample Elven Gem]. [Perenolde Tiara] (If you have it) [Tomes of Alterac] (If you have it)",m=1455,x=35.9,y=60.17,f={bw={3684,3660,5826,4502}}},
   {k="goto",t="Talk to Eldrun Stormbreaker. Train your class spells.",n="Travel",m=1455,x=47.17,y=13.87,w={Class="SHAMAN"}},
   {k="goto",t="[Warlock] Talk to Briarthorn. [Rogue] Talk to Fenthwick. [Priest] Talk to Toldren Deepiron. [Paladin] Talk to Brandur Ironhammer. Train your class spells.",tl={{c="WARLOCK",t="Talk to Briarthorn."},{c="ROGUE",t="Talk to Fenthwick."},{c="PRIEST",t="Talk to Toldren Deepiron."},{c="PALADIN",t="Talk to Brandur Ironhammer."},{t="Train your class spells."}},n="Travel",m=1455,x=23.14,y=6.15,w={ClassNot={"DRUID","HUNTER","WARRIOR"}}},
@@ -4721,7 +4721,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g041-41-43-stv-
   {k="turnin",t="Talk to Dizzy One-Eye.",q=576,n="Keep An Eye Out",m=1434,x=28.59,y=75.9},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g042-42-44-riverglades",title="SpeedRun - 44-45 - Riverglades",mapID=1434,minLevel=40,summary="TrepGuides: 42-44 Riverglades",lr={42,44},mode="speed",nx={"TrepGuides SpeedRun (A)/g043-43-44-tanaris"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g042-42-44-riverglades",title="SpeedRun - 44-45 - Riverglades",mapID=1434,minLevel=42,summary="TrepGuides: 44-45 Riverglades",lr={44,45},mode="speed",nx={"TrepGuides SpeedRun (A)/g043-43-44-tanaris"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="goto",t="Talk to Gyll.",n="Travel",m=1434,x=27.53,y=77.79},
   {k="accept",t="Click on the Tanning Rack behind the boat.",q=95260,n="Terrors From the Deep",m=2548,x=72.32,y=61.92},
   {k="goto",t="Talk to Gritta Chumwater. Buy 1 [Fresh Chum] for 80 silver.",n="Goes Down Smooth",m=2548,x=78.44,y=55.05},
@@ -4874,7 +4874,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g042-42-44-rive
   {k="goto",t="Level your [First Aid] while waiting. Take the boat to Theramore. Along the way: Carving a Path.",n="Travel",m=1437,x=5.08,y=63.41},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g043-43-44-tanaris",title="SpeedRun - 45-46 - Tanaris",mapID=1445,minLevel=41,summary="TrepGuides: 43-44 Tanaris",lr={43,44},mode="speed",nx={"TrepGuides SpeedRun (A)/g044-44-48-feralas"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g043-43-44-tanaris",title="SpeedRun - 45-46 - Tanaris",mapID=1445,minLevel=43,summary="TrepGuides: 45-46 Tanaris",lr={45,46},mode="speed",nx={"TrepGuides SpeedRun (A)/g044-44-48-feralas"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="fly",t="Fly to Theramore. Talk to Bragok. (Situational)",n="Flight",m=1445,x=67.5,y=51.2,fl="Theramore, Dustwallow Marsh"},
   {k="turnin",t="Talk to Privateer Groy. Privateer Groy patrols through Theramore Isle. (Only if you have Akiris by the Bundle)",q=623,n="Akiris by the Bundle",m=1445,x=67.72,y=51.71,f={o=623}},
   {k="goto",t="Talk to Captain Evencane up stairs in the Keep. Train your class spells.",n="Travel",m=1445,x=67.88,y=48.41,w={Class="WARRIOR"}},
@@ -4935,7 +4935,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g043-43-44-tana
   {k="turnin",t="Turn in Water Pouch Bounty.",q=1707,n="Water Pouch Bounty",m=1446,x=52.49,y=28.45},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g044-44-48-feralas",title="SpeedRun - 46-47 - Feralas/Azshara",mapID=1444,minLevel=42,summary="TrepGuides: 44-48 Feralas",lr={44,48},mode="speed",nx={"TrepGuides SpeedRun (A)/g045-48-49-tanaris-hinterlands"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g044-44-48-feralas",title="SpeedRun - 46-47 - Feralas/Azshara",mapID=1444,minLevel=44,summary="TrepGuides: 46-47 Feralas/Azshara",lr={46,47},mode="speed",nx={"TrepGuides SpeedRun (A)/g045-48-49-tanaris-hinterlands"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="fly",t="Fly to Thalanaar. [Warlock] Talk to Bragok. [!Warlock] Talk to Bera Stonehammer.",tl={{t="Fly to Thalanaar."},{c="WARLOCK",t="Talk to Bragok."},{cn="WARLOCK",t="Talk to Bera Stonehammer."}},n="Flight",m=1444,x=89.5,y=45.9,fl="Thalanaar, Feralas",w={Hardcore=true,Class="WARLOCK",Not={ClassNot="WARLOCK"}}},
   {k="fly",t="Fly to Thalanaar. [Warlock] Talk to Bragok. [!Warlock] Talk to Bera Stonehammer.",tl={{t="Fly to Thalanaar."},{c="WARLOCK",t="Talk to Bragok."},{cn="WARLOCK",t="Talk to Bera Stonehammer."}},n="Flight",m=1444,x=89.5,y=45.9,fl="Thalanaar, Feralas",w={Hardcore=true,ClassNot="WARLOCK"}},
   {k="fly",t="Fly to Feathermoon. [Warlock] Talk to Bragok. [!Warlock] Talk to Bera Stonehammer. If you don't have Feathermoon Flight Path, fly to Thalanaar instead and then run there.",tl={{t="Fly to Feathermoon."},{c="WARLOCK",t="Talk to Bragok."},{cn="WARLOCK",t="Talk to Bera Stonehammer."},{t="If you don't have Feathermoon Flight Path, fly to Thalanaar instead and then run there."}},n="Flight",m=1444,x=30.3,y=43.3,fl="Feathermoon, Feralas",w={Hardcore=false,Class="WARLOCK",Not={ClassNot="WARLOCK"}}},
@@ -8503,7 +8503,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g021-23
   {k="note",t="Teleport to Stormwind.",n="Travel",w={Class="MAGE"},f={zn=1453}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g022-24-27-duskwood-redridge-stockades",title="DungLeveling - 24-28 - Duskwood/Redridge/Stockades",mapID=1453,minLevel=22,summary="TrepGuides: 24-27 Duskwood/Redridge/Stockades",lr={24,27},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g023-27-29-wetlands-excavation-site"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g022-24-27-duskwood-redridge-stockades",title="DungLeveling - 24-28 - Duskwood/Redridge/Stockades",mapID=1453,minLevel=22,summary="TrepGuides: 24-28 Duskwood/Redridge/Stockades",lr={24,28},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g023-27-29-wetlands-excavation-site"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="goto",t="Talk to Billibub Cogspinner. Buy a [Bronze Tube] from him if its up. This is a limited supply item. Skip this step if Billibub Cogspinner doesn't have one.",n="Travel",m=1453,x=62.4,y=29.88,w={ClassNot="MAGE"}},
   {k="note",t="Talk to Duthorian Rall. He will give you the [Tome of Valor]. Use the [Tome of Valor] to start the quest.",n="Collect items",m=1453,x=50.47,y=47.47,w={Class="PALADIN"},f={it={6776,1},iq={1649}}},
   {k="accept",t="Accept The Tome of Valor: right-click the [Tome of Valor] in your bags to start it.",q=1649,n="The Tome of Valor",m=1453,x=50.47,y=47.47,w={Class="PALADIN"}},
@@ -8777,7 +8777,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g022-24
   {k="fly",t="Fly to Stormwind. Talk to Ariena Stormfeather.",n="Flight",m=1453,x=71.6,y=72.3,fl="Stormwind, Elwynn"},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g023-27-29-wetlands-excavation-site",title="DungLeveling - 28-31 - Wetlands/Excavation Site",mapID=1453,minLevel=25,summary="TrepGuides: 27-29 Wetlands/Excavation Site",lr={27,29},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g024-29-30-ashenvale"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g023-27-29-wetlands-excavation-site",title="DungLeveling - 28-31 - Wetlands/Excavation Site",mapID=1453,minLevel=26,summary="TrepGuides: 28-31 Wetlands/Excavation Site",lr={28,31},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g024-29-30-ashenvale"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="abandon",t="Abandon A Watchful Eye.",n="A Watchful Eye",aq=94},
   {k="goto",t="Talk to Elsharin. Train your class spells. (Level 28+)",n="Travel",m=1453,x=48.21,y=87.22,w={Class="MAGE"}},
   {k="accept",t="Talk to Zardeth of the Black Claw.",q=335,n="A Noble Brew",m=1453,x=40.14,y=85.3,w={Class="MAGE"}},
@@ -9000,7 +9000,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g023-27
   {k="grind",t="Grind Murlocs to level 30. Grind until level 30. (Only if you have Call of Water)",n="Level up",m=1437,x=9.54,y=69.7,lv=30,w={Class="SHAMAN"},f={o=94500}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g024-29-30-ashenvale",title="DungLeveling - 31-31 - Ashenvale",mapID=1437,minLevel=27,summary="TrepGuides: 29-30 Ashenvale",lr={29,30},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g025-30-32-duskwood-gnomeregan"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g024-29-30-ashenvale",title="DungLeveling - 31-31 - Ashenvale",mapID=1437,minLevel=29,summary="TrepGuides: 31-31 Ashenvale",lr={31,31},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g025-30-32-duskwood-gnomeregan"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="goto",t="Take the boat to Darkshore. Level your [First Aid] while waiting.",n="Travel",m=1437,x=4.56,y=57.16},
   {k="turnin",t="Talk to Thundris Windweaver. (Only if you have Bloom of the Heavens)",q=98209,n="Bloom of the Heavens",m=1439,x=37.39,y=40.13,f={o=98209}},
   {k="fly",t="Fly to Stonetalon Peak. Talk to Caylais Moonfeather.",n="Flight",m=1442,x=36.5,y=7.2,fl="Stonetalon Peak, Stonetalon Mountains"},
@@ -9096,7 +9096,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g024-29
   {k="fly",t="Fly to Ironforge. Talk to Thorgrum Borrelson.",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",w={Class="SHAMAN"}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g025-30-32-duskwood-gnomeregan",title="DungLeveling - 31-33 - Duskwood/Gnomeregan",mapID=1455,minLevel=28,summary="TrepGuides: 30-32 Duskwood/Gnomeregan",lr={30,32},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g026-32-33-hillsbrad-arathi-dalaran"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g025-30-32-duskwood-gnomeregan",title="DungLeveling - 31-33 - Duskwood/Gnomeregan",mapID=1455,minLevel=29,summary="TrepGuides: 31-33 Duskwood/Gnomeregan",lr={31,33},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g026-32-33-hillsbrad-arathi-dalaran"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="fly",t="Fly to Ironforge. Talk to Shellei Brondir.",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",w={ClassNot="MAGE"}},
   {k="abandon",t="Abandon Defeat Nek'rosh.",n="Defeat Nek'rosh",aq=474},
   {k="abandon",t="Abandon Bring Back a Bang.",n="Bring Back a Bang",aq=88756},
@@ -9396,7 +9396,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g025-30
   {k="abandon",t="Abandon Essential Artificials.",n="Essential Artificials",aq=2924},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g026-32-33-hillsbrad-arathi-dalaran",title="DungLeveling - 33-34 - Hillsbrad/Arathi/Dalaran",mapID=1437,minLevel=30,summary="TrepGuides: 32-33 Hillsbrad/Arathi/Dalaran",lr={32,33},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g027-33-34-thousand-needles"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g026-32-33-hillsbrad-arathi-dalaran",title="DungLeveling - 33-34 - Hillsbrad/Arathi/Dalaran",mapID=1437,minLevel=31,summary="TrepGuides: 33-34 Hillsbrad/Arathi/Dalaran",lr={33,34},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g027-33-34-thousand-needles"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="turnin",t="Talk to Vincent Hyal.",q=1301,n="James Hyal",m=1437,x=10.83,y=60.4},
   {k="accept",t="Accept James Hyal.",q=1302,n="James Hyal",m=1437,x=10.83,y=60.4},
   {k="turnin",t="Talk to Mikhail. Accepting this quest will make Tapoke \"Slim\" Jahn by the Inn entrance [Stealth] and run away outside.",q=1248,n="The Missing Diplomat",m=1437,x=10.6,y=60.77},
@@ -9482,7 +9482,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g026-32
   {k="fly",t="Fly to Menethil Harbor. [!Hunter] Talk to Darla Harris or Cedrik Prose. [Hunter] Talk to Cedrik Prose.",tl={{t="Fly to Menethil Harbor."},{cn="HUNTER",t="Talk to Darla Harris or Cedrik Prose."},{c="HUNTER",t="Talk to Cedrik Prose."}},n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands"},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g027-33-34-thousand-needles",title="DungLeveling - 34-35 - Thousand Needles",mapID=1437,minLevel=31,summary="TrepGuides: 33-34 Thousand Needles",lr={33,34},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g028-34-35-stranglethorn-vale-i"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g027-33-34-thousand-needles",title="DungLeveling - 34-35 - Thousand Needles",mapID=1437,minLevel=32,summary="TrepGuides: 34-35 Thousand Needles",lr={34,35},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g028-34-35-stranglethorn-vale-i"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="goto",t="Take the boat to Theramore. Level your [First Aid] while waiting. (Situational)",n="Travel",m=1437,x=5.08,y=63.41},
   {k="getfp",t="Talk to Baldruc.",n="Flight path",m=1445,x=67.48,y=51.3,fl="Theramore, Dustwallow Marsh"},
   {k="goto",t="Talk to Jensen Farran. Restock on [Razor Arrows] if needed.",n="Travel",m=1445,x=67.8,y=49.8,w={Class="HUNTER"}},
@@ -9601,7 +9601,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g027-33
   {k="goto",t="Level your [First Aid] while waiting. Take the boat to Booty Bay.",n="Travel",m=1413,x=63.68,y=38.62},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g028-34-35-stranglethorn-vale-i",title="DungLeveling - 35-36 - Stranglethorn Vale I",mapID=1434,minLevel=32,summary="TrepGuides: 34-35 Stranglethorn Vale I",lr={34,35},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g030-36-38-stranglethorn-vale-ii"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g028-34-35-stranglethorn-vale-i",title="DungLeveling - 35-36 - Stranglethorn Vale I",mapID=1434,minLevel=33,summary="TrepGuides: 35-36 Stranglethorn Vale I",lr={35,36},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g030-36-38-stranglethorn-vale-ii"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="turnin",t="Talk to Wharfmaster Lozgil.",q=1180,n="Goblin Sponsorship",m=1434,x=26.34,y=73.56},
   {k="accept",t="Accept Goblin Sponsorship.",q=1181,n="Goblin Sponsorship",m=1434,x=26.34,y=73.56},
   {k="turnin",t="Talk to Scooty. (Only if you have A Fine Mess)",q=2904,n="A Fine Mess",m=1434,x=27.6,y=77.48,f={o=2904}},
@@ -9853,7 +9853,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g029-35
   {k="goto",t="Take the Boat to Booty Bay.",n="Travel",m=1413,x=63.74,y=38.66},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g030-36-38-stranglethorn-vale-ii",title="DungLeveling - 36-37 - Stranglethorn Vale II",mapID=1431,minLevel=34,summary="TrepGuides: 36-38 Stranglethorn Vale II",lr={36,38},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g031-38-39-swamp-of-sorrows"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g030-36-38-stranglethorn-vale-ii",title="DungLeveling - 36-37 - Stranglethorn Vale II",mapID=1431,minLevel=34,summary="TrepGuides: 36-37 Stranglethorn Vale II",lr={36,37},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g031-38-39-swamp-of-sorrows"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="turnin",t="Talk to Sven Yorgen. (Only if you have Armed and Ready)",q=325,n="Armed and Ready",m=1431,x=7.78,y=34.06,f={o=325}},
   {k="accept",t="Accept Morbent Fel. (Only if you finished Armed and Ready)",q=55,n="Morbent Fel",m=1431,x=7.78,y=34.06,f={d=325}},
   {k="accept",t="Talk to Sven Yorgen. (Only if you finished Armed and Ready; skip if you already finished Morbent Fel)",q=55,n="Morbent Fel",m=1431,x=7.78,y=34.06,f={d=325,u=55}},
@@ -9977,7 +9977,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g030-36
   {k="goto",t="Talk to Jennea. Train your class spells.",n="Travel",m=1453,x=48.21,y=87.22,w={Class="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g031-38-39-swamp-of-sorrows",title="DungLeveling - 37-38 - Swamp of Sorrows",mapID=1453,minLevel=36,summary="TrepGuides: 38-39 Swamp of Sorrows",lr={38,39},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g032-38-40-riverglades"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g031-38-39-swamp-of-sorrows",title="DungLeveling - 37-38 - Swamp of Sorrows",mapID=1453,minLevel=35,summary="TrepGuides: 37-38 Swamp of Sorrows",lr={37,38},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g032-38-40-riverglades"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="note",t="Talk to Newton Burnside. Deposit the following items into your bank:. All [Green Hills of Stranglethorn - Pages] you found. [Silk Cloth] - Ensure you have 15 for later. [Encrusted Tail Fins]. [Blue Pearls]. [Bag of Water Elemental Bracers]. [!Warlock !Shaman] [Draught of Water Breathing].",tl={{t="Talk to Newton Burnside."},{t="Deposit the following items into your bank:."},{t="All [Green Hills of Stranglethorn - Pages] you found."},{t="[Silk Cloth] - Ensure you have 15 for later."},{t="[Encrusted Tail Fins]."},{t="[Blue Pearls]."},{t="[Bag of Water Elemental Bracers]."},{cn={"SHAMAN","WARLOCK"},t="[Draught of Water Breathing]."}},m=1453,x=63.83,y=80.96,w={ClassNot="MAGE"},f={bd={4306,2725,2728,2730,2732,2734,2735,2738,2740,2742,2744,2745,2748,2749,2750,2751,5796,4611,3950,5596}}},
   {k="goto",t="Talk to Ursula Deline. Train your class spells.",n="Travel",m=1453,x=39.89,y=84.19,w={Class="WARLOCK"}},
   {k="goto",t="Talk to Spackle Thornberry. Buy [Grimoires] for your pets.",n="Travel",m=1453,x=39.54,y=84.52,w={Class="WARLOCK"}},
@@ -10050,7 +10050,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g031-38
   {k="goto",t="Talk to Gretchen Mayberry. Get the Farholde Keep flight path.",n="Travel",m=2548,x=60.66,y=81.49},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g032-38-40-riverglades",title="DungLeveling - 38-39 - Riverglades",mapID=2548,minLevel=36,summary="TrepGuides: 38-40 Riverglades",lr={38,40},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g033-39-40-alterac-arathi"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g032-38-40-riverglades",title="DungLeveling - 38-39 - Riverglades",mapID=2548,minLevel=36,summary="TrepGuides: 38-39 Riverglades",lr={38,39},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g033-39-40-alterac-arathi"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="goto",t="Travel here.",n="Travel",m=2548,x=62.71,y=84.21},
   {k="accept",t="Talk to Sister Rowland.",q=95603,n="Bats in the Belfry",m=2548,x=61.82,y=83.2},
   {k="complete",t="Kill Roosting Duskbat.",q=95603,n="Bats in the Belfry",m=2548,x=60.44,y=84.56},
@@ -10478,7 +10478,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g033-39
   {k="fly",t="Fly to Menethil Harbor. Talk to Gryth Thurden. (Situational)",n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands",w={Class="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g034-40-40-dustwallow-marsh-rfd",title="DungLeveling - 40-41 - Dustwallow Marsh/RFD",mapID=1437,minLevel=38,summary="TrepGuides: 40-40 Dustwallow Marsh/RFD",lr={40,40},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g036-41-41-badlands"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g034-40-40-dustwallow-marsh-rfd",title="DungLeveling - 40-41 - Dustwallow Marsh/RFD",mapID=1437,minLevel=38,summary="TrepGuides: 40-41 Dustwallow Marsh/RFD",lr={40,41},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g036-41-41-badlands"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="goto",t="Level your [First Aid] while waiting. Take the boat to Theramore.",n="Travel",m=1437,x=5.08,y=63.41},
   {k="sethearth",t="Talk to Innkeeper Janene.",n="Set Hearthstone",m=1445,x=66.59,y=45.22,b="Theramore Isle"},
   {k="turnin",t="Talk to Menara Voidrender. (Only if you have Knowledge of the Orb of Orahil)",q=4965,n="Knowledge of the Orb of Orahil",m=1413,x=62.51,y=35.45,w={Class="WARLOCK"},f={o=4965}},
@@ -10603,7 +10603,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g035-40
   {k="turnin",t="Talk to Librarian Mae Paledust.",q=1050,n="Mythology of the Titans",m=1455,x=74.98,y=12.49,d={"SM"}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g036-41-41-badlands",title="DungLeveling - 41-42 - Badlands",mapID=1445,minLevel=39,summary="TrepGuides: 41-41 Badlands",lr={41,41},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g037-41-43-stv-swamp-of-sorrows"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g036-41-41-badlands",title="DungLeveling - 41-42 - Badlands",mapID=1445,minLevel=39,summary="TrepGuides: 41-42 Badlands",lr={41,42},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g037-41-43-stv-swamp-of-sorrows"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="note",t="Teleport to Ironforge. (Situational)",n="Travel",w={Class="MAGE"},f={zn=1455}},
   {k="goto",t="Take the boat to Menethil Harbor. (Situational)",n="Travel",m=1445,x=71.4,y=56.1,w={ClassNot="MAGE"}},
   {k="fly",t="Fly to Ironforge. Talk to Shellei Brondir. (Situational)",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",w={ClassNot="MAGE"}},
@@ -10714,7 +10714,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g036-41
   {k="goto",t="Talk to Dink. Train your class spells.",n="Travel",m=1455,x=27.17,y=8.58,w={Class="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g037-41-43-stv-swamp-of-sorrows",title="DungLeveling - 42-44 - STV/Swamp of Sorrows",mapID=1455,minLevel=39,summary="TrepGuides: 41-43 STV/Swamp of Sorrows",lr={41,43},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g038-42-44-riverglades"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g037-41-43-stv-swamp-of-sorrows",title="DungLeveling - 42-44 - STV/Swamp of Sorrows",mapID=1455,minLevel=40,summary="TrepGuides: 42-44 STV/Swamp of Sorrows",lr={42,44},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g038-42-44-riverglades"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="note",t="Talk to Bailey Stonemantle. Withdraw the following items from your bank: [Kravel's Scheme], [Sample Elven Gem]. [Perenolde Tiara] (If you have it) [Tomes of Alterac] (If you have it)",m=1455,x=35.9,y=60.17,f={bw={3684,3660,5826,4502}}},
   {k="complete",t="Talk to an Ironforge Auctioneer. Buy the following items for a 3300XP quest turn in, only if you plan on completing the Krol'dok Stronghold dungeon soon. Skip this step if you wish to not buy any.",q=94981,n="Key Ingredients",m=1455,x=23.8,y=71.8},
   {k="goto",t="Talk to Eldrun Stormbreaker. Train your class spells.",n="Travel",m=1455,x=47.17,y=13.87,w={Class="SHAMAN"}},
@@ -10870,7 +10870,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g037-41
   {k="goto",t="Fly to Farhole Keep.",n="Travel",m=1419,x=65.53,y=24.34},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g038-42-44-riverglades",title="DungLeveling - 44-46 - Riverglades/Krol'dok",mapID=2548,minLevel=40,summary="TrepGuides: 42-44 Riverglades",lr={42,44},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g039-46-46-uldaman"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g038-42-44-riverglades",title="DungLeveling - 44-46 - Riverglades/Krol'dok",mapID=2548,minLevel=42,summary="TrepGuides: 44-46 Riverglades/Krol'dok",lr={44,46},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g039-46-46-uldaman"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="accept",t="Click on the Tanning Rack behind the boat.",q=95260,n="Terrors From the Deep",m=2548,x=72.32,y=61.92},
   {k="goto",t="Talk to Gritta Chumwater. Buy 1 [Fresh Chum] for 80 silver.",n="Goes Down Smooth",m=2548,x=78.44,y=55.05},
   {k="accept",t="Click on the Wanted Poster.",q=95254,n="WANTED: Trapclaw",m=2548,x=78.49,y=53.99},
@@ -14889,7 +14889,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g021-35-37-norther
   {k="turnin",t="Talk to Ajeck.",q=188,n="Tiger Mastery",m=1434,x=35.61,y=10.62},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g022-37-380-38-38-swamp-of-sorrows",title="SpeedRun - 37-38 - Swamp of Sorrows",mapID=1431,minLevel=35,summary="TrepGuides: 37-380_38-38 Swamp of Sorrows",lr={37,38},mode="speed",nx={"TrepGuides SpeedRun (H)/g023-38-38-dustwallow-marsh"},pk="TrepGuides SpeedRun (H)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g022-37-380-38-38-swamp-of-sorrows",title="SpeedRun - 37-38 - Swamp of Sorrows",mapID=1431,minLevel=35,summary="TrepGuides: 37-38 Swamp of Sorrows",lr={37,38},mode="speed",nx={"TrepGuides SpeedRun (H)/g023-38-38-dustwallow-marsh"},pk="TrepGuides SpeedRun (H)", steps = {
   {k="accept",t="Talk to Zraedus and Faustin.",q=1372,n="Nothing But The Truth",m=1431,x=87.45,y=35.25},
   {k="turnin",t="Turn in Nothing But The Truth.",q=1372,n="Nothing But The Truth",m=1431,x=87.45,y=35.25},
   {k="goto",t="Travel to Swamp of Sorrows.",n="Travel",m=1430,x=59.91,y=41.22},
@@ -17382,7 +17382,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g043-59-60-winters
   {k="turnin",t="Turn in A Donation of Runecloth.",q=7836,n="A Donation of Runecloth",m=1454,x=37.69,y=87.92},
 }}
 
-G[#G+1] = {pack="TrepGuides Riverglades (H)",faction="Horde",id="g001-40-42-riverglades-i",title="Riverglades - 40-42 - Riverglades I (Standalone)",mapID=2548,minLevel=38,summary="TrepGuides: 40-42 Riverglades I",lr={40,42},nx={"TrepGuides Riverglades (H)/g002-43-44-riverglades-ii"},pk="TrepGuides Riverglades (H)", steps = {
+G[#G+1] = {pack="TrepGuides Riverglades (H)",faction="Horde",id="g001-40-42-riverglades-i",title="Riverglades - 40-42 - Riverglades I (Standalone)",mapID=2548,minLevel=38,summary="TrepGuides: 40-42 Riverglades I (Standalone)",lr={40,42},nx={"TrepGuides Riverglades (H)/g002-43-44-riverglades-ii"},pk="TrepGuides Riverglades (H)", steps = {
   {k="turnin",t="Talk to Tan'jani. (Only if you have Finding Tan'jani)",q=95143,n="Finding Tan'jani",m=2548,x=58.14,y=45.31,f={o=95143}},
   {k="accept",t="Talk to Tan'jani.",q=95951,n="Fetch 'n' Fletch",m=2548,x=58.13,y=45.31},
   {k="accept",t="Accept On the Other Side.",q=95033,n="On the Other Side",m=2548,x=58.13,y=45.31},
@@ -17510,7 +17510,7 @@ G[#G+1] = {pack="TrepGuides Riverglades (H)",faction="Horde",id="g001-40-42-rive
   {k="abandon",t="Abandon WANTED: Ghostmaw.",n="WANTED: Ghostmaw",aq=95992},
 }}
 
-G[#G+1] = {pack="TrepGuides Riverglades (H)",faction="Horde",id="g002-43-44-riverglades-ii",title="Riverglades - 43-44 - Riverglades II (Standalone)",mapID=2548,minLevel=41,summary="TrepGuides: 43-44 Riverglades II",lr={43,44},pk="TrepGuides Riverglades (H)", steps = {
+G[#G+1] = {pack="TrepGuides Riverglades (H)",faction="Horde",id="g002-43-44-riverglades-ii",title="Riverglades - 43-44 - Riverglades II (Standalone)",mapID=2548,minLevel=41,summary="TrepGuides: 43-44 Riverglades II (Standalone)",lr={43,44},pk="TrepGuides Riverglades (H)", steps = {
   {k="accept",t="Talk to Wharfmaster Whizzbuzz.",q=95119,n="Unfriendly Competition",m=2548,x=79.45,y=52.69},
   {k="turnin",t="Talk to Friz Frazzlespark.",q=93976,n="The Goblin Trader",m=2548,x=77.1,y=52.9},
   {k="accept",t="Accept Smuggler's Paradise.",q=95288,n="Smuggler's Paradise",m=2548,x=77.1,y=52.9},
@@ -19556,7 +19556,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g029-35-37
   {k="turnin",t="Talk to Ajeck.",q=188,n="Tiger Mastery",m=1434,x=35.61,y=10.62},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g030-37-380-38-38-swamp-of-sorrows",title="DungLeveling - 37-38 - Swamp of Sorrows",mapID=1431,minLevel=35,summary="TrepGuides: 37-380_38-38 Swamp of Sorrows",lr={37,38},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g031-38-38-dustwallow-marsh"},pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g030-37-380-38-38-swamp-of-sorrows",title="DungLeveling - 37-38 - Swamp of Sorrows",mapID=1431,minLevel=35,summary="TrepGuides: 37-38 Swamp of Sorrows",lr={37,38},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g031-38-38-dustwallow-marsh"},pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="accept",t="Talk to Zraedus and Faustin.",q=1372,n="Nothing But The Truth",m=1431,x=87.45,y=35.25},
   {k="turnin",t="Turn in Nothing But The Truth.",q=1372,n="Nothing But The Truth",m=1431,x=87.45,y=35.25},
   {k="goto",t="Travel to Swamp of Sorrows.",n="Travel",m=1430,x=59.91,y=41.22},

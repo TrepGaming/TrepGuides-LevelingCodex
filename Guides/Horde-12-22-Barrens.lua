@@ -2,7 +2,7 @@
 local _, ns = ...
 local G = ns.G
 
-G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g012-12-17-the-barrens",title="SpeedRun - 14-18 - The Barrens",mapID=1411,minLevel=10,summary="TrepGuides: 12-17 The Barrens",lr={12,17},mode="speed",nx={"TrepGuides SpeedRun (H)/g013-17-22-stonetalon-barrens-ashenvale"},pk="TrepGuides SpeedRun (H)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g012-12-17-the-barrens",title="SpeedRun - 14-18 - The Barrens",mapID=1411,minLevel=12,summary="TrepGuides: 14-18 The Barrens",lr={14,18},mode="speed",nx={"TrepGuides SpeedRun (H)/g013-17-22-stonetalon-barrens-ashenvale"},pk="TrepGuides SpeedRun (H)", steps = {
   {k="accept",t="Talk to Takrin.",q=840,n="Conscript of the Horde",m=1411,x=50.8,y=43.6,w={Race="Tauren",Class="SHAMAN"}},
   {k="complete",t="Kill Cultists. Loot them for a Reagent Pouch.",q=1525,n="Call of Fire",m=1411,x=51.9,y=25.7,w={Race="Tauren",Class="SHAMAN"}},
   {k="turnin",t="Talk to Kargal.",q=840,n="Conscript of the Horde",m=1413,x=62.27,y=19.38,w={Race="Tauren",Class="SHAMAN"}},
@@ -315,7 +315,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g012-12-17-the-bar
   {k="accept",t="Accept Goblin Invaders.",q=1062,n="Goblin Invaders",m=1413,x=35.26,y=27.88},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g013-17-22-stonetalon-barrens-ashenvale",title="SpeedRun - 18-22 - Stonetalon/Barrens/Ashenvale",mapID=1442,minLevel=15,summary="TrepGuides: 17-22 Stonetalon/Barrens/Ashenvale",lr={17,22},mode="speed",nx={"TrepGuides SpeedRun (H)/g014-22-24-hillsbrad"},pk="TrepGuides SpeedRun (H)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g013-17-22-stonetalon-barrens-ashenvale",title="SpeedRun - 18-22 - Stonetalon/Barrens/Ashenvale",mapID=1442,minLevel=16,summary="TrepGuides: 18-22 Stonetalon/Barrens/Ashenvale",lr={18,22},mode="speed",nx={"TrepGuides SpeedRun (H)/g014-22-24-hillsbrad"},pk="TrepGuides SpeedRun (H)", steps = {
   {k="complete",t="Kill Grimtotem Ruffians and Grimtotem Mercenaries. (Only if you have Avenge My Village)",q=6548,n="Avenge My Village",m=1442,x=80.62,y=89.99,f={o=6548}},
   {k="turnin",t="Talk to Makaba. (Only if you have Avenge My Village)",q=6548,n="Avenge My Village",m=1413,x=35.19,y=27.79,f={o=6548}},
   {k="accept",t="Accept Kill Grundig Darkcloud. (Only if you finished Avenge My Village)",q=6629,n="Kill Grundig Darkcloud",m=1413,x=35.19,y=27.79,f={d=6548}},

@@ -2,7 +2,7 @@
 local _, ns = ...
 local G = ns.G
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g013-13-15-westfall",title="SpeedRun - 14-15 - Westfall",mapID=1453,minLevel=11,summary="TrepGuides: 13-15 Westfall",w={Not={Race="NightElf"}},lr={13,15},mode="speed",nx={"TrepGuides SpeedRun (A)/g014-14-16-darkshore"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g013-13-15-westfall",title="SpeedRun - 14-15 - Westfall",mapID=1453,minLevel=12,summary="TrepGuides: 14-15 Westfall",w={Not={Race="NightElf"}},lr={14,15},mode="speed",nx={"TrepGuides SpeedRun (A)/g014-14-16-darkshore"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly:. If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Westfall Stew",m=1453,x=61.16,y=70.68},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly:. If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Goretusk Liver Pie",m=1453,x=61.16,y=70.68},
@@ -106,7 +106,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g013-13-15-west
   {k="goto",t="Take the boat to Darkshore.",n="Travel",m=1453,x=22.61,y=56.08},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g014-14-16-darkshore",title="SpeedRun - 11-16 - Darkshore/Loch Modan",mapID=1439,minLevel=12,summary="TrepGuides: 14-16 Darkshore",lr={14,16},mode="speed",nx={"TrepGuides SpeedRun (A)/g016-16-19-darkshore"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g014-14-16-darkshore",title="SpeedRun - 11-16 - Darkshore/Loch Modan",mapID=1439,minLevel=9,summary="TrepGuides: 11-16 Darkshore/Loch Modan",lr={11,16},mode="speed",nx={"TrepGuides SpeedRun (A)/g016-16-19-darkshore"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="accept",t="Talk to Gwennyth Bly'Leggonde.",q=3524,n="Washed Ashore",m=1439,x=36.62,y=45.6,w={Race="NightElf"}},
   {k="turnin",t="Talk to Laird.",q=6342,n="Flight to Auberdine",m=1439,x=36.77,y=44.29,w={Race="NightElf",ClassNot="DRUID"}},
   {k="turnin",t="Talk to Laird.",q=6342,n="Flight to Auberdine",m=1439,x=36.77,y=44.29,w={Class="DRUID",Race="NightElf"}},

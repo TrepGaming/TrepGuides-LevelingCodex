@@ -246,7 +246,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g012-11
   {k="turnin",t="Talk to Prospector Stormpike.",q=301,n="Report to Ironforge",m=1455,x=74.64,y=11.74,w={Race="NightElf"}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g014-13-15-westfall",title="DungLeveling - 14-15 - Westfall",mapID=1453,minLevel=11,summary="TrepGuides: 13-15 Westfall",w={Not={Race="NightElf"}},lr={13,15},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g015-15-17-darkshore"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g014-13-15-westfall",title="DungLeveling - 14-15 - Westfall",mapID=1453,minLevel=12,summary="TrepGuides: 14-15 Westfall",w={Not={Race="NightElf"}},lr={14,15},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g015-15-17-darkshore"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly:. If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Westfall Stew",m=1453,x=61.16,y=70.68},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly:. If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Goretusk Liver Pie",m=1453,x=61.16,y=70.68},
@@ -481,7 +481,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g015-15
   {k="note",t="Take the tram and enter Ironforge.",n="Travel",f={zn=1455}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g016-17-18-hall-of-thanes",title="DungLeveling - 16-17 - Hall of Thanes",mapID=1455,minLevel=15,summary="TrepGuides: 17-18 Hall of Thanes",lr={17,18},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g017-18-19-ruins-of-lordaeron"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g016-17-18-hall-of-thanes",title="DungLeveling - 16-17 - Hall of Thanes",mapID=1455,minLevel=14,summary="TrepGuides: 16-17 Hall of Thanes",lr={16,17},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g017-18-19-ruins-of-lordaeron"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="getfp",t="Talk to Gryth Thurden.",n="Flight path",m=1455,x=55.5,y=47.74,fl="Ironforge, Dun Morogh",w={Race="Skyborne"}},
   {k="accept",t="Talk to Earthseer Farsen.",q=96392,n="Farsen's Watch",m=1426,x=64.9,y=58.5,w={Not={Race="NightElf"}}},
   {k="goto",t="Talk to Earthseer Farsen to view his farsight. You can cancel the Farsight once the objective completes. (Only if you have Farsen's Watch)",n="Travel",m=1426,x=64.9,y=58.5,w={Not={Race="NightElf"}},f={o=96392}},
@@ -519,7 +519,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g016-17
   {k="note",t="Talk to Buliwyf Stonehand.",n="Train spells",m=1455,x=61.18,y=89.51,w={Class="DRUID"},f={tr={199}}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g017-18-19-ruins-of-lordaeron",title="DungLeveling - 17-18 - Ruins of Lordaeron",mapID=1426,minLevel=16,summary="TrepGuides: 18-19 Ruins of Lordaeron",lr={18,19},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g018-19-20-deadmines"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g017-18-19-ruins-of-lordaeron",title="DungLeveling - 17-18 - Ruins of Lordaeron",mapID=1426,minLevel=15,summary="TrepGuides: 17-18 Ruins of Lordaeron",lr={17,18},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g018-19-20-deadmines"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="fly",t="Fly to Menethil Harbor. Talk to Gryth Thurden. If you do not have the Wetlands flight path, skip this step.",n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands"},
   {k="goto",t="Exit Ironforge. Travel to the Dun Morogh -> Wetlands deathskip location. (Situational)",n="Travel",m=1426,x=37.91,y=37.7},
   {k="goto",t="Travel here.",n="Travel",m=1415,x=44.91,y=52.03},
@@ -572,7 +572,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g017-18
   {k="goto",t="Talk to Brother Joshua. Train your class spells. (Level 20+)",n="Travel",m=1453,x=49.5,y=45.22,w={Class="PRIEST"}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g018-19-20-deadmines",title="DungLeveling - 18-20 - Deadmines/Redridge",mapID=1453,minLevel=17,summary="TrepGuides: 19-20 Deadmines",lr={19,20},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g019-20-21-darkshore-ashenvale"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g018-19-20-deadmines",title="DungLeveling - 18-20 - Deadmines/Redridge",mapID=1453,minLevel=16,summary="TrepGuides: 18-20 Deadmines/Redridge",lr={18,20},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g019-20-21-darkshore-ashenvale"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
   {k="accept",t="Talk to Gryan Stoutmantle.",q=65,n="The Defias Brotherhood",m=1436,x=56.33,y=47.52},
   {k="goto",t="Travel to Redridge Mountains. (Skip if you already finished The Defias Brotherhood)",n="Travel",m=1433,x=10.37,y=71.26,f={u=132}},

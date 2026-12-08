@@ -2,7 +2,7 @@
 local _, ns = ...
 local G = ns.G
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g012-12-16-the-barrens",title="DungLeveling - 14-16 - The Barrens",mapID=1411,minLevel=10,summary="TrepGuides: 12-16 The Barrens",lr={12,16},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g013-16-17-ragefire-chasm"},pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g012-12-16-the-barrens",title="DungLeveling - 14-16 - The Barrens",mapID=1411,minLevel=12,summary="TrepGuides: 14-16 The Barrens",lr={14,16},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g013-16-17-ragefire-chasm"},pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="accept",t="Talk to Takrin.",q=840,n="Conscript of the Horde",m=1411,x=50.8,y=43.6,w={Race="Tauren",Class="SHAMAN"}},
   {k="complete",t="Kill Cultists. Loot them for a Reagent Pouch.",q=1525,n="Call of Fire",m=1411,x=51.9,y=25.7,w={Race="Tauren",Class="SHAMAN"}},
   {k="turnin",t="Talk to Kargal.",q=840,n="Conscript of the Horde",m=1413,x=62.27,y=19.38,w={Race="Tauren",Class="SHAMAN"}},

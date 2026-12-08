@@ -2,7 +2,7 @@
 local _, ns = ...
 local G = ns.G
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g004-1-9-zephras-isle",title="SpeedRun - 1-9 - Skyborne",mapID=2521,minLevel=1,summary="TrepGuides: 1-9 Zephras Isle",lr={1,9},mode="speed",nx={"TrepGuides SpeedRun (A)/g008-9-13-zephras-isle"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g004-1-9-zephras-isle",title="SpeedRun - 1-9 - Skyborne",mapID=2521,minLevel=1,summary="TrepGuides: 1-9 Skyborne",lr={1,9},mode="speed",nx={"TrepGuides SpeedRun (A)/g008-9-13-zephras-isle"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="accept",t="Talk to Ailee Farheart.",q=92460,n="Coming of Age",m=2521,x=42.82,y=23.41},
   {k="turnin",t="Talk to Rorian the Dayseeker.",q=92460,n="Coming of Age",m=2521,x=42.07,y=23.49},
   {k="accept",t="Accept Harmony in Balance.",q=92461,n="Harmony in Balance",m=2521,x=42.07,y=23.49},
@@ -285,7 +285,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g004-1-9-zephra
   {k="accept",t="Accept Deliver the Signet.",q=93948,n="Deliver the Signet",m=2521,x=45.67,y=45.5},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g004-1-9-zephras-isle",title="SpeedRun - 1-9 - Skyborne",mapID=2521,minLevel=1,summary="TrepGuides: 1-9 Zephras Isle",lr={1,9},mode="speed",nx={"TrepGuides SpeedRun (H)/g008-9-13-zephras-isle"},pk="TrepGuides SpeedRun (H)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g004-1-9-zephras-isle",title="SpeedRun - 1-9 - Skyborne",mapID=2521,minLevel=1,summary="TrepGuides: 1-9 Skyborne",lr={1,9},mode="speed",nx={"TrepGuides SpeedRun (H)/g008-9-13-zephras-isle"},pk="TrepGuides SpeedRun (H)", steps = {
   {k="accept",t="Talk to Ailee Farheart.",q=92460,n="Coming of Age",m=2521,x=42.82,y=23.41},
   {k="turnin",t="Talk to Rorian the Dayseeker.",q=92460,n="Coming of Age",m=2521,x=42.07,y=23.49},
   {k="accept",t="Accept Harmony in Balance.",q=92461,n="Harmony in Balance",m=2521,x=42.07,y=23.49},
@@ -581,7 +581,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g004-1-9-zephras-i
   {k="accept",t="Accept Deliver the Signet.",q=93948,n="Deliver the Signet",m=2521,x=45.67,y=45.5},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g008-9-13-zephras-isle",title="SpeedRun - 9-13 - Skyborne",mapID=2521,minLevel=7,summary="TrepGuides: 9-13 Zephras Isle",lr={9,13},mode="speed",nx={"TrepGuides SpeedRun (A)/g013-13-15-westfall"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g008-9-13-zephras-isle",title="SpeedRun - 9-13 - Skyborne",mapID=2521,minLevel=7,summary="TrepGuides: 9-13 Skyborne",lr={9,13},mode="speed",nx={"TrepGuides SpeedRun (A)/g013-13-15-westfall"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="accept",t="Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",q=92701,n="To Valanaar",m=2521,x=45.67,y=45.5},
   {k="accept",t="Accept Deliver the Signet.",q=93948,n="Deliver the Signet",m=2521,x=45.67,y=45.5},
   {k="goto",t="Jump off the mountain and use [Walk on Air] to fly towards the waypoint location. (Skip if you already finished Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={u=93948}},
@@ -869,7 +869,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g008-9-13-zephr
   {k="goto",t="Take the boat to Darkshore.",n="Travel",m=1453,x=22.61,y=56.08,w={Class="HUNTER"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g008-9-13-zephras-isle",title="SpeedRun - 9-12 - Skyborne",mapID=2521,minLevel=7,summary="TrepGuides: 9-13 Zephras Isle",lr={9,13},mode="speed",nx={"TrepGuides SpeedRun (H)/g011-12-14-silverpine-forest"},pk="TrepGuides SpeedRun (H)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g008-9-13-zephras-isle",title="SpeedRun - 9-12 - Skyborne",mapID=2521,minLevel=7,summary="TrepGuides: 9-12 Skyborne",lr={9,12},mode="speed",nx={"TrepGuides SpeedRun (H)/g011-12-14-silverpine-forest"},pk="TrepGuides SpeedRun (H)", steps = {
   {k="accept",t="Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",q=92579,n="To Valanaar",m=2521,x=45.67,y=45.5},
   {k="accept",t="Accept Deliver the Signet.",q=93948,n="Deliver the Signet",m=2521,x=45.67,y=45.5},
   {k="goto",t="Jump off the mountain and use [Walk on Air] to fly towards the waypoint location. (Skip if you already finished Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={u=93948}},

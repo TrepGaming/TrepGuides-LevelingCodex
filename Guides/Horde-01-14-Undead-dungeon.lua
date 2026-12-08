@@ -103,7 +103,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g002-1-6-t
   {k="accept",t="Talk to Calvin.",q=8,n="A Rogue's Deal",m=1420,x=38.24,y=56.77},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g006-6-12-tirisfal-glades",title="DungLeveling - 6-13 - Tirisfal Glades",mapID=1420,minLevel=4,summary="TrepGuides: 6-12 Tirisfal Glades",lr={6,12},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g011-12-14-silverpine-forest","TrepGuides Dungeon Leveling (H)/g012-12-16-the-barrens"},pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g006-6-12-tirisfal-glades",title="DungLeveling - 6-13 - Tirisfal Glades",mapID=1420,minLevel=4,summary="TrepGuides: 6-13 Tirisfal Glades",lr={6,13},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g011-12-14-silverpine-forest","TrepGuides Dungeon Leveling (H)/g012-12-16-the-barrens"},pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="accept",t="Talk to Simmer.",q=365,n="Fields of Grief",m=1420,x=40.91,y=54.17},
   {k="accept",t="Talk to Gordo. He's an abomination that patrols along the road to Brill.",q=5481,n="Gordo's Task",m=1420,x=56.13,y=52.48},
   {k="note",t="Talk to Bowen.",n="Train spells",m=1420,x=52.59,y=55.53,w={Class="PRIEST"},f={tr={3908}}},
@@ -458,7 +458,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g006-6-12-
   {k="goto",t="Travel to Silverpine Forest.",n="Travel",m=1420,x=53.2,y=75.82},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g011-12-14-silverpine-forest",title="DungLeveling - 13-15 - Silverpine Forest",mapID=1421,minLevel=10,summary="TrepGuides: 12-14 Silverpine Forest",lr={12,14},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g012-12-16-the-barrens"},pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g011-12-14-silverpine-forest",title="DungLeveling - 13-15 - Silverpine Forest",mapID=1421,minLevel=11,summary="TrepGuides: 13-15 Silverpine Forest",lr={13,15},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g012-12-16-the-barrens"},pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="accept",t="Talk to Deathstalker Erland to begin the escort. If he is not there, skip this quest for now. Along the way: The Deathstalkers.",q=435,n="Escorting Erland",m=1421,x=56.18,y=9.18},
   {k="goto",t="Escort Erland safely to Rane Yorick. Worgs can spawn on top of each other, eat and drink whenever you are able to. Along the way: The Deathstalkers. (Only if you have Escorting Erland)",n="Escorting Erland",m=1421,x=53.46,y=13.45,f={o=435}},
   {k="turnin",t="Talk to Rane Yorick. Along the way: The Deathstalkers. (Only if you have Escorting Erland)",q=435,n="Escorting Erland",m=1421,x=53.46,y=13.45,f={o=435}},
