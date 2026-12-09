@@ -37,8 +37,8 @@ end
 
 function ns.autoNextOn() return ns.db().autoNext ~= false end
 
--- The key that holds back Codex's auto-accept and auto turn-in in TrepGuides guides (default Shift;
--- Alt always does, flights and binds included: that's Codex's own key).
+-- The key that holds back Codex's auto-accept and auto turn-in in TrepGuides guides, and TrepGuides'
+-- own auto-fly and auto-bind (AutoTravel.lua). Default Shift; Alt always does (Codex's own key).
 ns.HOLD_KEYS = { "Shift", "Ctrl", "Alt" }
 function ns.holdKey()
     local k = ns.db().holdKey

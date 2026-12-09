@@ -1,5 +1,11 @@
 # Version history
 
+## 2.13.0
+- **New: TrepGuides can set your hearthstone and take the guide's flights by itself**, so you can keep Leveling Codex's own "Auto-fly and bind" setting off. Two options in /tgc > General, both on by default:
+  - **Set your hearthstone at the guide's inn:** on a Set Hearthstone step, TrepGuides picks the bind option when you talk to that step's innkeeper. You still accept the game's popup yourself.
+  - **Take the guide's flights:** only on a Fly step. At the flight master the flight map opens; TrepGuides then waits 3 seconds, says where it will fly, and takes that flight. Hold your hold key (Shift by default) or Alt, or close the map, to pick your own flight instead. It never takes a flight just because the arrow suggests one.
+- **Your hold key now stops flights.** With Leveling Codex's own "Auto-fly and bind" on, only Alt held flights and binds back, whatever key you'd picked in /tgc. The new options above follow your /tgc hold key. If Leveling Codex's own setting is on, Codex keeps doing flights and binds its own way and the two new options do nothing; /tgc > General says so.
+
 ## 2.12.0
 - **Experimental: new order for the last levels (55-60).** This is a trial of a different guide flow and may be reverted in a later version, depending on how it plays. Mount Hyjal now comes right after the Plaguelands instead of after reaching 60, so its quest XP counts toward leveling. Blackrock Depths now comes after Mount Hyjal, to cap off the last levels while you farm it for gear anyway. Winterspring/Silithus stays at the end as a top-up if you're still short of 60.
   - Dungeon Leveling (Horde): Felwood/Winterspring > Western/Eastern Plaguelands > Mount Hyjal > Blackrock Depths > Winterspring/Silithus I > II

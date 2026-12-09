@@ -2,7 +2,7 @@
 ## Title: Leveling Codex - TrepGuides
 ## Notes: TrepGuides leveling routes for Leveling Codex (Quests > Packs). /tgc for settings.
 ## Author: TrepGaming
-## Version: 2.12.0
+## Version: 2.13.0
 ## X-Website: https://github.com/TrepGaming/TrepGuides-LevelingCodex
 ## Dependencies: LevelingCodex
 ## OptionalDeps: EllesmereUI, QuestieDB
@@ -47,3 +47,4 @@ Settings.lua
 AuctionScan.lua
 Flights.lua
 Travel.lua
+AutoTravel.lua

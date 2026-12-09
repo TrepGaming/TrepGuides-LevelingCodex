@@ -142,7 +142,9 @@ function ns.autoQuestLine()
     local a, t = settings()
     local db = core and core.db and try(core.db) or {}
     return "Auto-accept " .. (a and "on" or "off") .. ", auto turn-in " .. (t and "on" or "off")
-        .. ", auto-fly " .. (db.questAutoTravel and "on" or "off")
         .. " (Leveling Codex settings, done by Leveling Codex in TrepGuides guides; hold " .. ns.holdKey()
-        .. (ns.holdKey() ~= "Alt" and " or Alt" or "") .. " to stop it)"
+        .. (ns.holdKey() ~= "Alt" and " or Alt" or "") .. " to stop it). "
+        .. (db.questAutoTravel and "Flights and binds: Leveling Codex's own Auto-fly is on, so Codex does them (only Alt stops it)"
+            or ("Flights and binds by TrepGuides: auto-bind " .. (ns.autoBindOn and ns.autoBindOn() and "on" or "off")
+                .. ", auto-fly " .. (ns.autoFlyOn and ns.autoFlyOn() and "on" or "off") .. " (/tgc > General)"))
 end
