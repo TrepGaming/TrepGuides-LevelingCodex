@@ -6,7 +6,9 @@
 -- but treats every note of a guide pack as "click Next". The guide files say what to check on those
 -- notes (Register.lua files it in ns.checkOf), and this file checks the current step the way Codex
 -- checks its own steps. It also passes a Hearthstone step that has no inn to arrive at (the route
--- never set your hearthstone there) once you use your hearthstone; Codex would wait for Next.
+-- never set your hearthstone there) once you use your hearthstone; Codex would wait for Next. A Hearthstone
+-- step the guide meant only for those bound there ("Hearth to Camp Taurajo") is passed when yours is set
+-- somewhere else (2.11.0): the next steps say how to get on.
 -- Only the current step of one of our guides is ever passed, never while you look back at an
 -- earlier step, and Next still works.
 -- /tgc steps turns it off and on.
@@ -19,7 +21,7 @@ local function try(fn, ...)
     if ok then return a, b, c, d end
 end
 
-local KEYS = { "qa", "dx", "bd", "bw", "it", "tr", "ta", "lv", "ab", "eq", "zn", "hs", "dk", "fly", "fp", "bind" }
+local KEYS = { "qa", "dx", "bd", "bw", "it", "tr", "ta", "lv", "ab", "eq", "zn", "hs", "dk", "fly", "fp", "bind", "bo" }
 
 -- A step's f table holds a check (Register.lua asks before filing it).
 function ns.isCheck(f)
@@ -117,7 +119,14 @@ local function current()
     if not ok or not (section and section.id and ns.titles and ns.titles[section.id]) then return end
     local s = try(Q.autoStep)
     if type(s) ~= "table" then return end
-    if s.type == "hearth" and not s.map then return s, HEARTH_CHECK, Q end
+    if s.type == "hearth" then
+        local f = ns.checkOf and ns.checkOf[s]
+        if f and f.bo then   -- only for those bound there; without a waypoint also passed once you hearth
+            return s, s.map and f or { bo = f.bo, hs = true }, Q
+        end
+        if not s.map then return s, HEARTH_CHECK, Q end
+        return
+    end
     if s.type ~= "note" then return end
     local f = ns.checkOf and ns.checkOf[s]
     if f then return s, f, Q end
@@ -140,6 +149,13 @@ local mark = {}
 
 -- Checks that only need the game's state now. Returns why it is done, or nil.
 local function stateDone(f)
+    if f.bo then   -- "Hearth to Camp Taurajo" for those bound there: your hearthstone is set somewhere else
+        local bind = try(GetBindLocation)
+        if type(bind) == "string" and bind ~= "" and bind:lower() ~= tostring(f.bo):lower() then
+            return "your hearthstone is set to " .. bind .. ", not " .. tostring(f.bo)
+        end
+        return
+    end
     if f.qa then   -- an optional pickup (e.g. a quest started by a random drop): you have it, or it's done
         local inLog = questsInLog()
         for _, id in ipairs(f.qa) do

@@ -140,6 +140,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g001-1-10-a
   {k="accept",t="Accept A Swift Message.",q=6181,n="A Swift Message",m=1436,x=57,y=47.17},
   {k="turnin",t="Talk to Thor.",q=6181,n="A Swift Message",m=1436,x=56.56,y=52.64},
   {k="accept",t="Accept Continue to Stormwind.",q=6281,n="Continue to Stormwind",m=1436,x=56.56,y=52.64},
+  {k="fly",t="Fly to Stormwind. Talk to Thor.",n="Flight",m=1453,x=71.6,y=72.3,fl="Stormwind, Elwynn",fr="Sentinel Hill, Westfall"},
   {k="turnin",t="Talk to Morgan.",q=61,n="Shipment to Stormwind",m=1453,x=63.16,y=74.42},
   {k="goto",t="Talk to Keldric. Buy [Lesser Healing Potions] from him (if they're up)",n="Travel",m=1453,x=62.59,y=74.93},
   {k="turnin",t="Talk to Osric.",q=6281,n="Continue to Stormwind",m=1453,x=77.17,y=60.97},
@@ -332,6 +333,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g002-1-10-a
   {k="getfp",t="Talk to Thorgrum.",n="Flight path",m=1432,x=33.94,y=50.96,fl="Thelsamar, Loch Modan"},
   {k="turnin",t="Turn in Honor Students.",q=6387,n="Honor Students",m=1432,x=33.94,y=50.96},
   {k="accept",t="Accept Ride to Ironforge.",q=6391,n="Ride to Ironforge",m=1432,x=33.94,y=50.96},
+  {k="fly",t="Fly to Ironforge. Talk to Thorgrum.",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",fr="Thelsamar, Loch Modan"},
   {k="note",t="Travel to Ironforge. (Only if you have Ride to Ironforge)",n="Travel",f={o=6391,zn=1455}},
   {k="turnin",t="Talk to Golnir. Vendor Trash. (Only if you have The Reports)",q=6391,n="Ride to Ironforge",m=1455,x=51.54,y=26.3,f={o=291}},
   {k="accept",t="Accept Gryth Thurden. (Only if you have The Reports)",q=6388,n="Gryth Thurden",m=1455,x=51.54,y=26.3,f={o=291}},
@@ -398,7 +400,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g004-10-12-
   {k="note",t="===PAY ATTENTION===. Talk to Shaussiy. If this is your first time doing a Hearthstone Batch, watch the guide for it below. Open the \"Set Hearthstone\" menu, then cast [Hearthstone].",n="Hearthstone",m=1439,x=37.04,y=44.13,f={hs=true}},
   {k="goto",t="Talk to Dink. Train your class spells (Fireball r3, Dampen Magic) Total Cost: 12s. Remember you may want money for a [Bronze Tube] (8s each) and Thelsamar flying (1s 10c)",n="Travel",m=1455,x=27.17,y=8.58},
   {k="accept",t="Talk to Gryth.",q=6392,n="Return to Brock",m=1455,x=55.5,y=47.7,w={Race="Gnome"}},
-  {k="fly",t="Fly to Thelsamar. Talk to Gryth.",n="Flight",m=1432,x=33.9,y=50.8,fl="Thelsamar, Loch Modan"},
+  {k="fly",t="Fly to Thelsamar. Talk to Gryth.",n="Flight",m=1432,x=33.9,y=50.8,fl="Thelsamar, Loch Modan",fr="Ironforge, Dun Morogh"},
 }}
 
 G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g005-10-12-launch-adv-darkshore-1-mage-aoe",title="MageAoE - 10-12 - LAUNCH ADV Darkshore 1 Mage AoE",mapID=1426,minLevel=8,summary="TrepGuides: 10-12 LAUNCH ADV Darkshore 1 Mage AoE",w={Class="MAGE"},lr={10,12},mode="aoe",nx={"TrepGuides ADV Mage AoE (A)/g006-12-14-adv-loch-modan-mage-aoe"},pk="TrepGuides ADV Mage AoE (A)", steps = {
@@ -463,7 +465,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g005-10-12-
   {k="note",t="===PAY ATTENTION===. Talk to Shaussiy. If this is your first time doing a Hearthstone Batch, watch the guide for it below. Open the \"Set Hearthstone\" menu, then cast [Hearthstone].",n="Hearthstone",m=1439,x=37.04,y=44.13,f={hs=true}},
   {k="goto",t="Talk to Dink. Train your class spells (Fireball r3, Dampen Magic) Total Cost: 12s. Remember you may want money for a [Bronze Tube] (8s each) and Thelsamar flying (1s 10c)",n="Travel",m=1455,x=27.17,y=8.58},
   {k="accept",t="Talk to Gryth.",q=6392,n="Return to Brock",m=1455,x=55.5,y=47.7,w={Race="Gnome"}},
-  {k="fly",t="Fly to Thelsamar. Talk to Gryth.",n="Flight",m=1432,x=33.9,y=50.8,fl="Thelsamar, Loch Modan"},
+  {k="fly",t="Fly to Thelsamar. Talk to Gryth.",n="Flight",m=1432,x=33.9,y=50.8,fl="Thelsamar, Loch Modan",fr="Ironforge, Dun Morogh"},
 }}
 
 G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g006-12-14-adv-loch-modan-mage-aoe",title="MageAoE - 12-14 - ADV Loch Modan Mage AoE",mapID=1432,minLevel=10,summary="TrepGuides: 12-14 ADV Loch Modan Mage AoE",w={Class="MAGE"},lr={12,14},mode="aoe",nx={"TrepGuides ADV Mage AoE (A)/g007-14-16-adv-darkshore-2-mage-aoe"},pk="TrepGuides ADV Mage AoE (A)", steps = {
@@ -519,7 +521,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g006-12-14-
   {k="turnin",t="Turn in Thelsamar Blood Sausages.",q=418,n="Thelsamar Blood Sausages",m=1432,x=34.83,y=49.28},
   {k="note",t="Do NOT get rid of any of your extra [Chunks of Boar Meat]. Cook [Chunks of Boar Meat] into [Roasted Boar Meat] until your [Cooking] skill reaches 10.",n="Profession",m=1432,x=34.76,y=48.62},
   {k="goto",t="Talk to Yanni. Buy as many [Small Brown Pouches] as you need/can. Do NOT go below 45 Silver. Vendor Trash. (Only if you have Stormpike's Order)",n="Travel",m=1432,x=34.76,y=48.62,f={o=1338}},
-  {k="fly",t="Fly to Ironforge. Talk to Thorgrum. (Only if you have Stormpike's Order)",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",f={o=1338}},
+  {k="fly",t="Fly to Ironforge. Talk to Thorgrum. (Only if you have Stormpike's Order)",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",fr="Thelsamar, Loch Modan",f={o=1338}},
   {k="turnin",t="Talk to Stormpike. (Only if you have Report to Ironforge)",q=301,n="Report to Ironforge",m=1455,x=74.64,y=11.72,w={Race="Gnome"},f={o=301}},
   {k="goto",t="Talk to Cogspinner. Buy a [Bronze Tube] from him if its up. (Depends on the items in your bags)",n="Travel",m=1455,x=67.83,y=42.47},
   {k="accept",t="Go inside the Deeprun Tram. Talk to Monty.",q=6661,n="Deeprun Rat Roundup",m=1455,x=76.41,y=51.22,w={Race="Gnome"}},
@@ -638,7 +640,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g008-16-18-
   {k="turnin",t="Talk to Dungar.",q=6261,n="Dungar Longdrink",m=1453,x=70.95,y=72.5,w={Race="Human"}},
   {k="accept",t="Accept Return to Lewis.",q=6285,n="Return to Lewis",m=1453,x=70.95,y=72.5,w={Race="Human"}},
   {k="goto",t="Talk to Dungar. Get the Stormwind City flight path.",n="Travel",m=1453,x=70.95,y=72.5,w={Race="Gnome"}},
-  {k="fly",t="Fly to Sentinel Hill. Talk to Dungar.",n="Flight",m=1436,x=56.6,y=52.7,fl="Sentinel Hill, Westfall",w={Race="Human"}},
+  {k="fly",t="Fly to Sentinel Hill. Talk to Dungar.",n="Flight",m=1436,x=56.6,y=52.7,fl="Sentinel Hill, Westfall",fr="Stormwind, Elwynn",w={Race="Human"}},
   {k="goto",t="Talk to Dungar.",n="Travel",m=1453,x=70.95,y=72.5,w={Not={Race="Gnome"},AllOf={{Not={Race="Human"}}}}},
   {k="complete",t="Use [Jennea's Flask] at the waterfall. This has a 5 second cast time.",q=1861,n="Mirror Lake",m=1429,x=28.98,y=61.5,w={Race="Gnome"}},
   {k="accept",t="Talk to Farmer Furlbrow and Verna.",q=64,n="The Forgotten Heirloom",m=1436,x=59.91,y=19.41},
@@ -700,6 +702,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g008-16-18-
   {k="turnin",t="Turn in Patrolling Westfall. Along the way: Poor Old Blanchy, The Killing Fields. (Only if you have The People's Militia)",q=102,n="Patrolling Westfall",m=1436,x=56.42,y=47.62,f={o=12}},
   {k="turnin",t="Talk to Danuvin. Along the way: Poor Old Blanchy, The Killing Fields.",q=102,n="Patrolling Westfall",m=1436,x=56.42,y=47.62},
   {k="turnin",t="Talk to Galiaan. Along the way: Poor Old Blanchy, The Killing Fields.",q=153,n="Red Leather Bandanas",m=1436,x=53.98,y=52.99},
+  {k="fly",t="Fly to Stormwind. Talk to Thor.",n="Flight",m=1453,x=71.6,y=72.3,fl="Stormwind, Elwynn",fr="Sentinel Hill, Westfall"},
   {k="turnin",t="Talk to Jennea. Train your class spells (Fireball r4) Total Cost: 18s. Along the way: Poor Old Blanchy, The Killing Fields.",q=1861,n="Mirror Lake",m=1453,x=49.55,y=85.87},
   {k="goto",t="Enter the building. Talk to Charys. Buy [Lesser Mana Potions] and [Healing Potions] from her (if they're up) Along the way: Poor Old Blanchy, The Killing Fields.",n="Travel",m=1453,x=44.56,y=86.22},
   {k="accept",t="Talk to Argos. Along the way: Poor Old Blanchy, The Killing Fields.",q=3765,n="The Corruption Abroad",m=1453,x=36.25,y=67.61},
@@ -775,6 +778,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g009-18-20-
   {k="turnin",t="Talk to Delgren.",q=967,n="The Tower of Althalaxx",m=1440,x=26.19,y=38.7},
   {k="turnin",t="Talk to Therysil.",q=945,n="Therylune's Escape",m=1440,x=22.64,y=51.91},
   {k="note",t="Grind to 8720+/21300xp.",n="Level up",m=1440,x=34.41,y=47.99,f={lv=19,xp=8720}},
+  {k="fly",t="Fly to Auberdine. Talk to Daelyshia.",n="Flight",m=1439,x=36.4,y=45.6,fl="Auberdine, Darkshore",fr="Astranaar, Ashenvale"},
   {k="turnin",t="Talk to Gwennyth and Gubber.",q=4728,n="Beached Sea Creature",m=1439,x=36.09,y=44.93},
   {k="turnin",t="Turn in Beached Sea Creature.",q=4730,n="Beached Sea Creature",m=1439,x=36.09,y=44.93},
   {k="turnin",t="Turn in Beached Sea Turtle.",q=4731,n="Beached Sea Turtle",m=1439,x=36.09,y=44.93},
@@ -908,5 +912,6 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g010-20-22-
   {k="note",t="Withdraw the following items from your bank: [Mysterious Fossil].",m=1455,x=35.93,y=60.13,f={bw={4654}}},
   {k="note",t="Talk to Milstaff.",n="Train spells",m=1455,x=25.5,y=7.04,f={tr={3562}}},
   {k="note",t="Talk to Dink.",n="Train spells",m=1455,x=27.18,y=8.6,f={tr={10}}},
+  {k="fly",t="Fly to Menethil Harbor. Talk to Gryth.",n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands",fr="Ironforge, Dun Morogh"},
   {k="note",t="Travel to Wetlands.",n="Travel",f={zn=1437}},
 }}

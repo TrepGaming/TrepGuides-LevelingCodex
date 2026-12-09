@@ -378,5 +378,5 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g006-6-11-teldr
   {k="turnin",t="Talk to Nessa Shadowsong. (Only if you have Return to Nessa)",q=6343,n="Return to Nessa",m=1438,x=56.25,y=92.44,f={o=6343}},
   {k="turnin",t="Talk to Vesprystus.",q=6341,n="The Bounty of Teldrassil",m=1438,x=58.4,y=94.02},
   {k="accept",t="Accept Flight to Auberdine.",q=6342,n="Flight to Auberdine",m=1438,x=58.4,y=94.02},
-  {k="fly",t="Fly to Auberdine. Talk to Vesprystus.",n="Flight",m=1439,x=36.4,y=45.6,fl="Auberdine, Darkshore"},
+  {k="fly",t="Fly to Auberdine. Talk to Vesprystus.",n="Flight",m=1439,x=36.4,y=45.6,fl="Auberdine, Darkshore",fr="Rut'theran Village, Teldrassil"},
 }}

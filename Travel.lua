@@ -7,7 +7,8 @@
 --
 -- This file rewrites that text (Fly steps only, Codex's own guides and ours alike):
 --  * on the flight's continent: one sentence, "Talk to <flight master> and fly to Marshal's Refuge.",
---    plus the step's other notes. A flight path you don't have keeps Codex's own explanation.
+--    plus the step's other notes. The flight master the guide names (it stands where the guide takes
+--    off) only when you are at that flight point; elsewhere "the flight master". A flight path you don't have keeps Codex's own explanation.
 --  * on the other continent: it says so, then the way across. Your Hearthstone when it's set to a
 --    town on the flight's continent (with the wait if it's cooling down), else the boat or zeppelin
 --    that gets you closest: the dock nearest you whose landing is nearest the flight. Then the flight
@@ -51,6 +52,8 @@ local DOCKS = {
       place = "Auberdine's south pier in Darkshore", ride = "the ship to Stormwind" },
 }
 ns.TRAVEL_DOCKS = DOCKS
+ns.flyFrom = ns.flyFrom or setmetatable({}, { __mode = "k" })   -- our Fly step -> the flight point the guide takes off from (Register.lua)
+local AT_FLIGHT_POINT = 200   -- yards: standing at the guide's take-off flight point, its flight master is the one to talk to
 
 local function try(fn, ...)
     if type(fn) ~= "function" then return nil end
@@ -253,6 +256,18 @@ local function flyText(step, codexText)
     local gap = try(q.flightGap, step)
     if type(gap) == "table" and type(gap.text) == "string" then
         return join(gap.text, extra)
+    end
+    -- the guide names the flight master where it takes off (Omusa at Camp Taurajo): only right there
+    local from = ns.flyFrom[step]
+    if npc and from then
+        local here_ = false
+        for _, p in ipairs(flightPoints()) do
+            if p.name == from and p.continent == myC then
+                local d = yards(myY, myX, p.wy, p.wx)
+                here_ = d ~= nil and d <= AT_FLIGHT_POINT
+            end
+        end
+        if not here_ then npc = nil end
     end
     return join("Talk to " .. (npc or "the flight master") .. " and fly to " .. name .. ".", extra)
 end
