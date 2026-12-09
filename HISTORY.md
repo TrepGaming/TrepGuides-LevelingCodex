@@ -1,5 +1,15 @@
 # Version history
 
+## 2.12.0
+- **Experimental: new order for the last levels (55-60).** This is a trial of a different guide flow and may be reverted in a later version, depending on how it plays. Mount Hyjal now comes right after the Plaguelands instead of after reaching 60, so its quest XP counts toward leveling. Blackrock Depths now comes after Mount Hyjal, to cap off the last levels while you farm it for gear anyway. Winterspring/Silithus stays at the end as a top-up if you're still short of 60.
+  - Dungeon Leveling (Horde): Felwood/Winterspring > Western/Eastern Plaguelands > Mount Hyjal > Blackrock Depths > Winterspring/Silithus I > II
+  - Dungeon Leveling (Alliance): Winterspring > Western/Eastern Plaguelands > Mount Hyjal > Burning Steppes/Blackrock Depths > Winterspring/Silithus part 1 > part 2
+  - SpeedRun (Horde): Felwood/Winterspring > Western/Eastern Plaguelands > Mount Hyjal > Winterspring/Silithus I > II
+  - SpeedRun (Alliance): Winterspring > Burning Steppes > Western/Eastern Plaguelands > Mount Hyjal > Winterspring/Silithus part 1 > part 2
+  - After the last guide the route still goes on into the Level 60 Prep guides. The Mage AoE route is unchanged.
+- **Mount Hyjal is now a 57-60 guide** (it was 60-60) and can be started from level 55. None of its quests needs more than level 57.
+- Your progress in these guides is kept. The guide list may still show Mount Hyjal at the bottom; the next-guide order is the one above.
+
 ## 2.11.0
 - **Fly steps know which continent you're on.** When a Fly step's flight is on the other continent, the step says so and gives the way across: your Hearthstone when it's set to a town on that continent (or how long until it's ready), otherwise the boat or zeppelin that gets you closest (for example "Go to the Booty Bay docks and take the boat to Ratchet"), then which flight master to fly from when you land. This works inside dungeons too, and on Leveling Codex's own guides as well as TrepGuides'.
 - **Fly steps say it once.** "Fly to Marshal's Refuge. Talk to the flight master and choose Marshal's Refuge, Un'Goro Crater." now reads "Talk to the flight master and fly to Marshal's Refuge." (the step's header already names the flight point). A flight path you don't have yet still gets Leveling Codex's explanation of how to reach and learn it.

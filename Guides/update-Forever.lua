@@ -6250,7 +6250,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g057-56-57-burn
   {k="turnin",t="Talk to Royal Historian Archesonus.",q=3701,n="The Smoldering Ruins of Thaurissan",m=1455,x=38.36,y=55.3},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g058-57-59-western-eastern-plaguelands",title="SpeedRun - 57-59 - Western/Eastern Plaguelands",mapID=1424,minLevel=55,summary="TrepGuides: 57-59 Western/Eastern Plaguelands",lr={57,59},mode="speed",nx={"TrepGuides SpeedRun (A)/g059-59-59-winterspring-silithus-part-1"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g058-57-59-western-eastern-plaguelands",title="SpeedRun - 57-59 - Western/Eastern Plaguelands",mapID=1424,minLevel=55,summary="TrepGuides: 57-59 Western/Eastern Plaguelands",lr={57,59},mode="speed",nx={"TrepGuides SpeedRun (A)/g061-60-60-mount-hyjal"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="fly",t="Fly to Southshore. Talk to Gryth Thurden.",n="Flight",m=1424,x=49.4,y=52.1,fl="Southshore, Hillsbrad",fr="Ironforge, Dun Morogh"},
   {k="sethearth",t="Talk to Innkeeper Anderson.",n="Set Hearthstone",m=1424,x=51.17,y=58.93,b="Southshore"},
   {k="fly",t="Fly to Chillwind Camp. Talk to Darla Harris.",n="Flight",m=1422,x=42.9,y=85,fl="Chillwind Camp, Western Plaguelands",fr="Southshore, Hillsbrad",w={Hardcore=true}},
@@ -6439,7 +6439,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g058-57-59-west
   {k="goto",t="Enter the Deeprun Tram. Take the tram to Stormwind.",n="Travel",m=1455,x=78,y=52,w={ClassNot="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g061-60-60-mount-hyjal",title="SpeedRun - 60-60 - Mount Hyjal",mapID=1452,minLevel=58,summary="TrepGuides: 60-60 Mount Hyjal",lr={60,60},mode="speed",pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g061-60-60-mount-hyjal",title="SpeedRun - 57-60 - Mount Hyjal",mapID=1452,minLevel=55,summary="TrepGuides: 57-60 Mount Hyjal",lr={57,60},mode="speed",nx={"TrepGuides SpeedRun (A)/g059-59-59-winterspring-silithus-part-1"},pk="TrepGuides SpeedRun (A)", steps = {
   {k="sethearth",t="Talk to Innkeeper Vizzie.",n="Set Hearthstone",m=1452,x=61.35,y=38.84,b="Everlook"},
   {k="accept",t="Talk to Witch Doctor Mau'ari.",q=969,n="Luck Be With You",m=1452,x=61.92,y=38.3},
   {k="fly",t="Fly to Tainted Foothills. Talk to Maethrya. (Only if you have Shroud of the Winter Wilds; skip if you already finished Venom Maws; depends on the items in your bags)",n="Flight",m=2482,x=55.1,y=82.5,fl="Tainted Foothills, Mount Hyjal",fr="Everlook, Winterspring",f={o=92859,u=96833}},
@@ -6992,7 +6992,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g059-59-59-wint
   {k="turnin",t="Talk to Tran'rek.",q=4504,n="Super Sticky",m=1446,x=51.57,y=26.76},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g060-59-60-winterspring-silithus-part-2",title="SpeedRun - 59-60 - Winterspring/Silithus part 2",mapID=1449,minLevel=57,summary="TrepGuides: 59-60 Winterspring/Silithus part 2",lr={59,60},mode="speed",nx={"TrepGuides SpeedRun (A)/g061-60-60-mount-hyjal"},pk="TrepGuides SpeedRun (A)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g060-59-60-winterspring-silithus-part-2",title="SpeedRun - 59-60 - Winterspring/Silithus part 2",mapID=1449,minLevel=57,summary="TrepGuides: 59-60 Winterspring/Silithus part 2",lr={59,60},mode="speed",pk="TrepGuides SpeedRun (A)", steps = {
   {k="fly",t="Fly to Marshal's Refuge. Talk to Cloud Skydancer.",n="Flight",m=1449,x=45.3,y=6,fl="Marshal's Refuge, Un'Goro Crater",fr="Cenarion Hold, Silithus",w={Hardcore=true}},
   {k="turnin",t="Talk to Linken. (Only if you have It's Dangerous to Go Alone)",q=3962,n="It's Dangerous to Go Alone",m=1449,x=44.66,y=8.1,w={Hardcore=true},f={o=3962}},
   {k="fly",t="Fly to Marshal's Refuge. Talk to Cloud Skydancer.",n="Flight",m=1449,x=45.3,y=6,fl="Marshal's Refuge, Un'Goro Crater",fr="Cenarion Hold, Silithus",w={Hardcore=false}},
@@ -7987,7 +7987,7 @@ G[#G+1] = {pack="TrepGuides Riverglades (A)",faction="Alliance",id="g003-44-45-r
   {k="turnin",t="Talk to Ember Bladewhisper. Along the way: Carving a Path. (Depends on the items in your bags)",q=95184,n="The Sharpest of Blades",m=2548,x=66.14,y=79.6},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g058-60-60-mount-hyjal",title="DungLeveling - 60-60 - Mount Hyjal",mapID=1452,minLevel=58,summary="TrepGuides: 60-60 Mount Hyjal",lr={60,60},mode="dung",pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g058-60-60-mount-hyjal",title="DungLeveling - 57-60 - Mount Hyjal",mapID=1452,minLevel=55,summary="TrepGuides: 57-60 Mount Hyjal",lr={57,60},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g054-56-57-burning-steppes-blackrock-depths"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="sethearth",t="Talk to Innkeeper Vizzie.",n="Set Hearthstone",m=1452,x=61.35,y=38.84,b="Everlook"},
   {k="accept",t="Talk to Witch Doctor Mau'ari.",q=969,n="Luck Be With You",m=1452,x=61.92,y=38.3},
   {k="fly",t="Fly to Tainted Foothills. Talk to Maethrya. (Only if you have Shroud of the Winter Wilds; skip if you already finished Venom Maws; depends on the items in your bags)",n="Flight",m=2482,x=55.1,y=82.5,fl="Tainted Foothills, Mount Hyjal",fr="Everlook, Winterspring",f={o=92859,u=96833}},
@@ -12447,7 +12447,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g052-54
   {k="complete",t="Click the Highborne Relic Fragments on the ground.",q=5245,n="Troubled Spirits of Kel'Theril",m=1452,x=55.13,y=42.98},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g053-55-56-winterspring",title="DungLeveling - 55-56 - Winterspring",mapID=1452,minLevel=53,summary="TrepGuides: 55-56 Winterspring",lr={55,56},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g054-56-57-burning-steppes-blackrock-depths"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g053-55-56-winterspring",title="DungLeveling - 55-56 - Winterspring",mapID=1452,minLevel=53,summary="TrepGuides: 55-56 Winterspring",lr={55,56},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g055-57-59-western-eastern-plaguelands"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="sethearth",t="Talk to Innkeeper Vizzie.",n="Set Hearthstone",m=1452,x=61.36,y=38.84,b="Everlook"},
   {k="accept",t="Talk to Gregor Greystone. Do not accept Sister Pamela from Jessica Redpath.",q=6028,n="The Everlook Report",m=1452,x=61.35,y=38.97},
   {k="accept",t="Accept Duke Nicholas Zverenhoff.",q=6030,n="Duke Nicholas Zverenhoff",m=1452,x=61.35,y=38.97},
@@ -12500,7 +12500,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g053-55
   {k="fly",t="Fly to Ironforge. Talk to Shellei.",n="Flight",m=1455,x=55.9,y=47.9,fl="Ironforge, Dun Morogh",fr="Menethil Harbor, Wetlands",w={ClassNot="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g054-56-57-burning-steppes-blackrock-depths",title="DungLeveling - 56-57 - Burning Steppes/Blackrock Depths",mapID=1455,minLevel=54,summary="TrepGuides: 56-57 Burning Steppes/Blackrock Depths",lr={56,57},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g055-57-59-western-eastern-plaguelands"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g054-56-57-burning-steppes-blackrock-depths",title="DungLeveling - 56-57 - Burning Steppes/Blackrock Depths",mapID=1455,minLevel=54,summary="TrepGuides: 56-57 Burning Steppes/Blackrock Depths",lr={56,57},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g056-59-59-winterspring-silithus-part-1"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="accept",t="Talk to Royal Historian Archesonus.",q=3702,n="The Smoldering Ruins of Thaurissan",m=1455,x=38.37,y=55.3},
   {k="complete",t="Talk to Royal Historian Archesonus.",q=3702,n="The Smoldering Ruins of Thaurissan",m=1455,x=38.37,y=55.3},
   {k="turnin",t="Talk to Royal Historian Archesonus.",q=3702,n="The Smoldering Ruins of Thaurissan",m=1455,x=38.37,y=55.3},
@@ -12764,7 +12764,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g054-56
   {k="turnin",t="Talk to Curator Thorius. Curator Thorius patrols through the Hall of Explorers. (Only if you have Rise, Obsidion!)",q=3566,n="Rise, Obsidion!",m=1455,x=71.83,y=16.12,f={o=3566}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g055-57-59-western-eastern-plaguelands",title="DungLeveling - 57-59 - Western/Eastern Plaguelands",mapID=1424,minLevel=55,summary="TrepGuides: 57-59 Western/Eastern Plaguelands",lr={57,59},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g056-59-59-winterspring-silithus-part-1"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g055-57-59-western-eastern-plaguelands",title="DungLeveling - 57-59 - Western/Eastern Plaguelands",mapID=1424,minLevel=55,summary="TrepGuides: 57-59 Western/Eastern Plaguelands",lr={57,59},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g058-60-60-mount-hyjal"},pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="fly",t="Fly to Southshore. Talk to Gryth Thurden.",n="Flight",m=1424,x=49.4,y=52.1,fl="Southshore, Hillsbrad",fr="Ironforge, Dun Morogh"},
   {k="sethearth",t="Talk to Innkeeper Anderson.",n="Set Hearthstone",m=1424,x=51.17,y=58.93,b="Southshore"},
   {k="goto",t="Travel to Ravenholdt Manor. (Only if you have The Azure Key)",n="Travel",m=1416,x=86.03,y=78.88,w={Class="ROGUE"},f={o=8236},d={"ST"}},
@@ -13132,7 +13132,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g056-59
   {k="turnin",t="Talk to Tran'rek.",q=4504,n="Super Sticky",m=1446,x=51.57,y=26.76},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g057-59-60-winterspring-silithus-part-2",title="DungLeveling - 59-60 - Winterspring/Silithus part 2",mapID=1449,minLevel=57,summary="TrepGuides: 59-60 Winterspring/Silithus part 2",lr={59,60},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g058-60-60-mount-hyjal"},pk="TrepGuides Dungeon Leveling (A)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g057-59-60-winterspring-silithus-part-2",title="DungLeveling - 59-60 - Winterspring/Silithus part 2",mapID=1449,minLevel=57,summary="TrepGuides: 59-60 Winterspring/Silithus part 2",lr={59,60},mode="dung",pk="TrepGuides Dungeon Leveling (A)", steps = {
   {k="fly",t="Fly to Marshal's Refuge. Talk to Cloud Skydancer.",n="Flight",m=1449,x=45.3,y=6,fl="Marshal's Refuge, Un'Goro Crater",fr="Cenarion Hold, Silithus",w={Hardcore=true}},
   {k="turnin",t="Talk to Linken. (Only if you have It's Dangerous to Go Alone)",q=3962,n="It's Dangerous to Go Alone",m=1449,x=44.66,y=8.1,w={Hardcore=true},f={o=3962}},
   {k="fly",t="Fly to Marshal's Refuge. Talk to Cloud Skydancer.",n="Flight",m=1449,x=45.3,y=6,fl="Marshal's Refuge, Un'Goro Crater",fr="Cenarion Hold, Silithus",w={Hardcore=false}},
@@ -13530,7 +13530,7 @@ G[#G+1] = {pack="TrepGuides Riverglades (A)",faction="Alliance",id="g004-44-45-r
   {k="turnin",t="Talk to Melanie Sable inside the house. Along the way: Carving a Path.",q=94998,n="Curios of Curiosity",m=2548,x=66.27,y=83.27},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g044-60-60-mount-hyjal",title="SpeedRun - 60-60 - Mount Hyjal",mapID=1452,minLevel=58,summary="TrepGuides: 60-60 Mount Hyjal",lr={60,60},mode="speed",pk="TrepGuides SpeedRun (H)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g044-60-60-mount-hyjal",title="SpeedRun - 57-60 - Mount Hyjal",mapID=1452,minLevel=55,summary="TrepGuides: 57-60 Mount Hyjal",lr={57,60},mode="speed",nx={"TrepGuides SpeedRun (H)/g042-58-59-winterspring-silithus-i"},pk="TrepGuides SpeedRun (H)", steps = {
   {k="sethearth",t="Talk to Innkeeper Vizzie.",n="Set Hearthstone",m=1452,x=61.35,y=38.84,b="Everlook"},
   {k="accept",t="Talk to Witch Doctor Mau'ari.",q=969,n="Luck Be With You",m=1452,x=61.92,y=38.3},
   {k="fly",t="Fly to Tainted Foothills. Talk to Maethrya. (Only if you have Shroud of the Winter Wilds; skip if you already finished Venom Maws; depends on the items in your bags)",n="Flight",m=2482,x=55.1,y=82.5,fl="Tainted Foothills, Mount Hyjal",fr="Everlook, Winterspring",f={o=92859,u=96833}},
@@ -17240,7 +17240,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g040-55-56-felwood
   {k="goto",t="Go up the Zeppelin Tower. Take the Zeppelin to Tirisfal Glades. [Mage] Cast [Teleport: Undercity].",tl={{t="Go up the Zeppelin Tower."},{t="Take the Zeppelin to Tirisfal Glades."},{c="MAGE",t="Cast [Teleport: Undercity]."}},n="Travel",m=1411,x=50.8,y=13.8,w={ClassNot="MAGE"}},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g041-56-58-western-pl-eastern-pl",title="SpeedRun - 56-58 - Western PL/Eastern PL",mapID=1420,minLevel=54,summary="TrepGuides: 56-58 Western PL/Eastern PL",lr={56,58},mode="speed",nx={"TrepGuides SpeedRun (H)/g042-58-59-winterspring-silithus-i"},pk="TrepGuides SpeedRun (H)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g041-56-58-western-pl-eastern-pl",title="SpeedRun - 56-58 - Western PL/Eastern PL",mapID=1420,minLevel=54,summary="TrepGuides: 56-58 Western PL/Eastern PL",lr={56,58},mode="speed",nx={"TrepGuides SpeedRun (H)/g044-60-60-mount-hyjal"},pk="TrepGuides SpeedRun (H)", steps = {
   {k="turnin",t="Travel to the Bulwark, then talk to Derrington.",q=5095,n="A Call to Arms: The Plaguelands!",m=1420,x=83.15,y=68.92},
   {k="accept",t="Accept Scarlet Diversions.",q=5096,n="Scarlet Diversions",m=1420,x=83.15,y=68.92},
   {k="goto",t="Click the Box of Incendiaries by the fire.",n="Scarlet Diversions",m=1422,x=26.55,y=56.18},
@@ -17603,7 +17603,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g042-58-59-winters
   {k="accept",t="Accept Calm Before the Storm.",q=4509,n="Calm Before the Storm",m=1446,x=50.88,y=26.96},
 }}
 
-G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g043-59-60-winterspring-silithus-ii",title="SpeedRun - 59-60 - Winterspring/Silithus II",mapID=1449,minLevel=57,summary="TrepGuides: 59-60 Winterspring/Silithus II",lr={59,60},mode="speed",nx={"TrepGuides SpeedRun (H)/g044-60-60-mount-hyjal"},pk="TrepGuides SpeedRun (H)", steps = {
+G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g043-59-60-winterspring-silithus-ii",title="SpeedRun - 59-60 - Winterspring/Silithus II",mapID=1449,minLevel=57,summary="TrepGuides: 59-60 Winterspring/Silithus II",lr={59,60},mode="speed",pk="TrepGuides SpeedRun (H)", steps = {
   {k="fly",t="Fly to Marshal's Refuge. Talk to Runk.",n="Flight",m=1449,x=45.3,y=6,fl="Marshal's Refuge, Un'Goro Crater",fr="Cenarion Hold, Silithus",w={Hardcore=false}},
   {k="turnin",t="Talk to Linken.",q=3962,n="It's Dangerous to Go Alone",m=1449,x=44.65,y=8.09,w={Hardcore=false}},
   {k="fly",t="Fly to Gadgetzan. Talk to Gryfe.",n="Flight",m=1446,x=51.6,y=25.5,fl="Gadgetzan, Tanaris",fr="Marshal's Refuge, Un'Goro Crater"},
@@ -18298,7 +18298,7 @@ G[#G+1] = {pack="TrepGuides Mage AoE (H)",faction="Horde",id="g005-36-60-mage-ao
   {k="turnin",t="Turn in A Donation of Runecloth.",q=7823,n="A Donation of Runecloth",m=1456,x=43.05,y=42.73},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g056-60-60-mount-hyjal",title="DungLeveling - 60-60 - Mount Hyjal",mapID=1452,minLevel=58,summary="TrepGuides: 60-60 Mount Hyjal",lr={60,60},mode="dung",pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g056-60-60-mount-hyjal",title="DungLeveling - 57-60 - Mount Hyjal",mapID=1452,minLevel=55,summary="TrepGuides: 57-60 Mount Hyjal",lr={57,60},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g052-56-57-blackrock-depths"},pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="sethearth",t="Talk to Innkeeper Vizzie.",n="Set Hearthstone",m=1452,x=61.35,y=38.84,b="Everlook"},
   {k="accept",t="Talk to Witch Doctor Mau'ari.",q=969,n="Luck Be With You",m=1452,x=61.92,y=38.3},
   {k="fly",t="Fly to Tainted Foothills. Talk to Maethrya. (Only if you have Shroud of the Winter Wilds; skip if you already finished Venom Maws; depends on the items in your bags)",n="Flight",m=2482,x=55.1,y=82.5,fl="Tainted Foothills, Mount Hyjal",fr="Everlook, Winterspring",f={o=92859,u=96833}},
@@ -22079,7 +22079,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g050-54-55
   {k="fly",t="Fly to Ratchet. Talk to Tal.",n="Flight",m=1413,x=63.1,y=37.1,fl="Ratchet, The Barrens",fr="Thunder Bluff, Mulgore"},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g051-55-56-felwood-winterspring",title="DungLeveling - 55-56 - Felwood/Winterspring",mapID=1413,minLevel=53,summary="TrepGuides: 55-56 Felwood/Winterspring",lr={55,56},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g052-56-57-blackrock-depths"},pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g051-55-56-felwood-winterspring",title="DungLeveling - 55-56 - Felwood/Winterspring",mapID=1413,minLevel=53,summary="TrepGuides: 55-56 Felwood/Winterspring",lr={55,56},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g053-57-59-western-pl-eastern-pl"},pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="note",t="Now you should be looking for a group to Sunken Temple.",d={"ST"}},
   {k="turnin",t="Talk to Liv.",q=4502,n="Volcanic Activity",m=1413,x=62.5,y=38.7},
   {k="turnin",t="Turn in Marvon's Workshop.",q=4147,n="Marvon's Workshop",m=1413,x=62.5,y=38.7},
@@ -22279,7 +22279,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g051-55-56
   {k="turnin",t="Talk to Jes'rimon. He is located at the top of the building.",q=4300,n="Bone-Bladed Weapons",m=1454,x=55.6,y=34.2},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g052-56-57-blackrock-depths",title="DungLeveling - 56-57 - Blackrock Depths",mapID=1454,minLevel=54,summary="TrepGuides: 56-57 Blackrock Depths",lr={56,57},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g053-57-59-western-pl-eastern-pl"},pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g052-56-57-blackrock-depths",title="DungLeveling - 56-57 - Blackrock Depths",mapID=1454,minLevel=54,summary="TrepGuides: 56-57 Blackrock Depths",lr={56,57},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g054-59-59-winterspring-silithus-i"},pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="goto",t="Talk to Karus. Take out [Black Dragonflight Molt] from your bank if you completed the quest in Searing Gorge for it earlier. You will need it. (Only if you finished Trinkets...)",n="A Taste of Flame",m=1454,x=49.57,y=69.07,f={d=3481}},
   {k="sethearth",t="Talk to Innkeeper Gryshka.",n="Set Hearthstone",m=1454,x=54.1,y=68.42,b="Orgrimmar",w={ClassNot="MAGE"}},
   {k="goto",t="Go up the Zeppelin Tower. Take the Zeppelin to Stranglethorn Vale. (Situational)",n="Travel",m=1411,x=50.8,y=13.8},
@@ -22355,7 +22355,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g052-56-57
   {k="turnin",t="Talk to Thrall. (Only if you finished The Royal Rescue)",q=4004,n="The Princess Saved?",m=1454,x=31.74,y=37.82,f={d=4003}},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g053-57-59-western-pl-eastern-pl",title="DungLeveling - 57-59 - Western PL/Eastern PL",mapID=1458,minLevel=55,summary="TrepGuides: 57-59 Western PL/Eastern PL",lr={57,59},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g054-59-59-winterspring-silithus-i"},pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g053-57-59-western-pl-eastern-pl",title="DungLeveling - 57-59 - Western PL/Eastern PL",mapID=1458,minLevel=55,summary="TrepGuides: 57-59 Western PL/Eastern PL",lr={57,59},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g056-60-60-mount-hyjal"},pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="note",t="Talk to Anastasia. (Level 56+)",n="Train spells",m=1458,x=85.15,y=10.05,w={Class="MAGE"},f={tr={10157}}},
   {k="note",t="Talk to Anastasia. (Level 58+)",n="Train spells",m=1458,x=85.15,y=10.05,w={Class="MAGE"},f={tr={10054}}},
   {k="note",t="Talk to Hannah Akeley. Buy at least two [Rune of Teleportation].",n="Vendor",m=1458,x=82.79,y=15.82,w={Class="MAGE"},f={it={17031,2}}},
@@ -22724,7 +22724,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g054-59-59
   {k="accept",t="Accept Calm Before the Storm.",q=4509,n="Calm Before the Storm",m=1446,x=50.88,y=26.96},
 }}
 
-G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g055-59-60-winterspring-silithus-ii",title="DungLeveling - 59-60 - Winterspring/Silithus II",mapID=1449,minLevel=57,summary="TrepGuides: 59-60 Winterspring/Silithus II",lr={59,60},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g056-60-60-mount-hyjal"},pk="TrepGuides Dungeon Leveling (H)", steps = {
+G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g055-59-60-winterspring-silithus-ii",title="DungLeveling - 59-60 - Winterspring/Silithus II",mapID=1449,minLevel=57,summary="TrepGuides: 59-60 Winterspring/Silithus II",lr={59,60},mode="dung",pk="TrepGuides Dungeon Leveling (H)", steps = {
   {k="fly",t="Fly to Marshal's Refuge. Talk to Runk.",n="Flight",m=1449,x=45.3,y=6,fl="Marshal's Refuge, Un'Goro Crater",fr="Cenarion Hold, Silithus",w={Hardcore=false}},
   {k="turnin",t="Talk to Linken.",q=3962,n="It's Dangerous to Go Alone",m=1449,x=44.65,y=8.09,w={Hardcore=false}},
   {k="fly",t="Fly to Gadgetzan. Talk to Gryfe.",n="Flight",m=1446,x=51.6,y=25.5,fl="Gadgetzan, Tanaris",fr="Marshal's Refuge, Un'Goro Crater"},
