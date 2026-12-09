@@ -582,8 +582,8 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g004-1-9-z
 }}
 
 G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g008-9-13-zephras-isle",title="DungLeveling - 9-13 - Skyborne",mapID=2521,minLevel=7,summary="TrepGuides: 9-13 Skyborne",lr={9,13},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g014-13-15-westfall"},pk="TrepGuides Dungeon Leveling (A)", steps = {
-  {k="note",t="Accept To Valanaar if you don't have it yet. Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",n="To Valanaar",m=2521,x=45.67,y=45.5,f={qa={92701}}},
-  {k="note",t="Accept Deliver the Signet if you don't have it yet.",n="Deliver the Signet",m=2521,x=45.67,y=45.5,f={qa={93948}}},
+  {k="note",t="Accept To Valanaar if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself. Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",n="To Valanaar",m=2521,x=45.67,y=45.5,f={qa={92701}}},
+  {k="note",t="Accept Deliver the Signet if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself.",n="Deliver the Signet",m=2521,x=45.67,y=45.5,f={qa={93948}}},
   {k="goto",t="Jump off the mountain and use [Walk on Air] to fly towards the waypoint location. (Skip if you already finished Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={u=93948}},
   {k="turnin",t="Talk to Fenn Fairweather. (Only if you know the previous rank; only if you have Camping 101: Fishing; situational)",q=97967,n="Camping 101: Fishing",m=2521,x=45.03,y=48.45,f={o=97967}},
   {k="goto",t="Die at the exact waypoint location. Use the sit macro in combat to die faster. Otherwise, you may be sent to a different graveyard. Be careful if you go straight through the field; you can easily die. (Only if you have Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={o=93948}},
@@ -870,8 +870,8 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g008-9-
 }}
 
 G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g008-9-13-zephras-isle",title="DungLeveling - 9-12 - Skyborne",mapID=2521,minLevel=7,summary="TrepGuides: 9-12 Skyborne",lr={9,12},mode="dung",nx={"TrepGuides Dungeon Leveling (H)/g011-12-14-silverpine-forest"},pk="TrepGuides Dungeon Leveling (H)", steps = {
-  {k="note",t="Accept To Valanaar if you don't have it yet. Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",n="To Valanaar",m=2521,x=45.67,y=45.5,f={qa={92579}}},
-  {k="note",t="Accept Deliver the Signet if you don't have it yet.",n="Deliver the Signet",m=2521,x=45.67,y=45.5,f={qa={93948}}},
+  {k="note",t="Accept To Valanaar if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself. Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",n="To Valanaar",m=2521,x=45.67,y=45.5,f={qa={92579}}},
+  {k="note",t="Accept Deliver the Signet if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself.",n="Deliver the Signet",m=2521,x=45.67,y=45.5,f={qa={93948}}},
   {k="goto",t="Jump off the mountain and use [Walk on Air] to fly towards the waypoint location. (Skip if you already finished Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={u=93948}},
   {k="turnin",t="Talk to Fenn Fairweather. (Only if you know the previous rank; only if you have Camping 101: Fishing; situational)",q=97967,n="Camping 101: Fishing",m=2521,x=45.03,y=48.45,f={o=97967}},
   {k="goto",t="Die at the exact waypoint location. Use the sit macro in combat to die faster. Otherwise, you may be sent to a different graveyard. Be careful if you go straight through the field; you can easily die. (Only if you have Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={o=93948}},
@@ -1103,7 +1103,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g008-9-13-
   {k="turnin",t="Talk to Thrall.",q=95350,n="Welcome to Azeroth",m=1454,x=31.78,y=37.82,d={"!RFC"}},
   {k="accept",t="Accept Journey to the Crossroads.",q=98024,n="Journey to the Crossroads",m=1454,x=31.78,y=37.82,d={"!RFC"}},
   {k="turnin",t="Talk to Thrall.",q=95350,n="Welcome to Azeroth",m=1454,x=31.78,y=37.82,d={"RFC"}},
-  {k="note",t="Accept Journey to the Crossroads if you don't have it yet.",n="Journey to the Crossroads",m=1454,x=31.78,y=37.82,d={"RFC"},f={qa={98024}}},
+  {k="note",t="Accept Journey to the Crossroads if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself.",n="Journey to the Crossroads",m=1454,x=31.78,y=37.82,d={"RFC"},f={qa={98024}}},
   {k="accept",t="Accept Hidden Enemies.",q=5726,n="Hidden Enemies",m=1454,x=31.78,y=37.82,d={"RFC"}},
   {k="accept",t="Talk to Zor Lonetree. (Level 13+)",q=1061,n="The Spirits of Stonetalon",m=1454,x=38.94,y=38.39},
   {k="note",t="Talk to Kardris Dreamseeker. (Level 12+)",n="Train spells",m=1454,x=38.82,y=36.41,w={Class="SHAMAN"},f={tr={408341}}},
