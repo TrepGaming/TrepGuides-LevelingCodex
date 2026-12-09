@@ -1,5 +1,9 @@
 # Version history
 
+## 2.11.0
+- **Fly steps know which continent you're on.** When a Fly step's flight is on the other continent, the step says so and gives the way across: your Hearthstone when it's set to a town on that continent (or how long until it's ready), otherwise the boat or zeppelin that gets you closest (for example "Go to the Booty Bay docks and take the boat to Ratchet"), then which flight master to fly from when you land. This works inside dungeons too, and on Leveling Codex's own guides as well as TrepGuides'.
+- **Fly steps say it once.** "Fly to Marshal's Refuge. Talk to the flight master and choose Marshal's Refuge, Un'Goro Crater." now reads "Talk to the flight master and fly to Marshal's Refuge." (the step's header already names the flight point). A flight path you don't have yet still gets Leveling Codex's explanation of how to reach and learn it.
+
 ## 2.10.3
 - **Every quest step inside a dungeon now has a waypoint.** In 2.10.2 this only worked where the guide marked the step as part of a dungeon. Now it also covers the guides that are a whole dungeon run (Dungeon Quests, 60Prep, Ragefire Chasm, Wailing Caverns, Maraudon, Zul'Farrak, Razorfen Kraul/Downs, Dire Maul, Uldaman, Sunken Temple, the WoW: Forever dungeons and more): about 380 steps that showed no arrow now point to the dungeon's entrance.
 - **Bank and "buy these items" lists read cleanly.** Lines such as "Withdraw the following items from your bank:. [Draught of Water Breathing]" lost the stray period (about 110 lines).
