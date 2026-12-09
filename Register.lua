@@ -159,7 +159,13 @@ local function register()
     local order, byPack, packTitle = {}, {}, {}
     for _, g in ipairs(ns.G) do
         if forMe(g) and onRoute(g) then
-            local steps, checks, objs, froms = {}, {}, {}, {}
+            local steps, checks, objs, froms, carried = {}, {}, {}, {}, {}
+            -- quests this guide picks up itself; a hand-in or objective for any other quest is carried in
+            -- from an earlier guide (2.12.0, see the patch after registering)
+            local picks = {}
+            for _, e in ipairs(g.steps) do
+                if e.k == "accept" and e.q and applies(e.w) and dungeonsAllow(e.d) then picks[e.q] = true end
+            end
             for _, e in ipairs(g.steps) do
                 if applies(e.w) and dungeonsAllow(e.d) then
                     if ns.noteRouteStep then ns.noteRouteStep(g, e) end   -- BagAdvisor.lua: quests on your route
@@ -169,6 +175,7 @@ local function register()
                     if e.k == "hearth" and e.bo and e.b then checks[#steps] = { bo = e.b } end
                     if e.oi and e.k == "complete" then objs[#steps] = e.oi end   -- one objective of the quest only
                     if e.fr and e.k == "fly" then froms[#steps] = e.fr end   -- Travel.lua: where the guide takes off
+                    if (e.k == "turnin" or e.k == "complete") and e.q and not picks[e.q] then carried[#steps] = true end
                 end
             end
             if #steps > 0 then
@@ -176,12 +183,13 @@ local function register()
                 local parts = math.ceil(#steps / MAX_STEPS)
                 local top = g.lr and g.lr[2] or nil
                 for p = 1, parts do
-                    local chunk, chunkChecks, chunkObjs, chunkFroms = {}, {}, {}, {}
+                    local chunk, chunkChecks, chunkObjs, chunkFroms, chunkCarried = {}, {}, {}, {}, {}
                     for i = (p - 1) * MAX_STEPS + 1, math.min(p * MAX_STEPS, #steps) do
                         chunk[#chunk + 1] = steps[i]
                         chunkChecks[#chunk] = checks[i]
                         chunkObjs[#chunk] = objs[i]
                         chunkFroms[#chunk] = froms[i]
+                        chunkCarried[#chunk] = carried[i]
                     end
                     local guide = {
                         id = parts > 1 and (g.id:sub(1, 58) .. "-p" .. p) or g.id,
@@ -198,6 +206,7 @@ local function register()
                     guide._checks = chunkChecks
                     guide._objs = chunkObjs
                     guide._froms = chunkFroms
+                    guide._carried = chunkCarried
                     if not byPack[pk] then byPack[pk] = {}; order[#order + 1] = pk; packTitle[pk] = g.pack end
                     table.insert(byPack[pk], guide)
                 end
@@ -381,6 +390,18 @@ local function register()
                 for i, fr in pairs(guide._froms or {}) do
                     local step = section.steps[i]
                     if step and step.type == "fly" and ns.flyFrom then ns.flyFrom[step] = fr end
+                end
+                -- A hand-in or objective for a quest picked up in an earlier guide (Bone-Bladed Weapons, handed
+                -- in in Azshara and again at the end of Felwood/Winterspring) is Codex's "carried hand-in":
+                -- optional, so it shows only while the quest is in your log. Codex passes a guide's travel
+                -- and notes once any LATER step of it is done, and doesn't count optional steps, so an old
+                -- hand-in at the end of a guide no longer skips the travel and notes before it (2.12.0).
+                for i in pairs(guide._carried or {}) do
+                    local step = section.steps[i]
+                    if step and step.quest and (step.type == "turnin" or step.type == "complete") then
+                        step.optional = true
+                        ns.carriedSteps = (ns.carriedSteps or 0) + 1
+                    end
                 end
                 for i, oi in pairs(guide._objs or {}) do
                     local step = section.steps[i]

@@ -7,6 +7,7 @@
   - SpeedRun (Horde): Felwood/Winterspring > Western/Eastern Plaguelands > Mount Hyjal > Winterspring/Silithus I > II
   - SpeedRun (Alliance): Winterspring > Burning Steppes > Western/Eastern Plaguelands > Mount Hyjal > Winterspring/Silithus part 1 > part 2
   - After the last guide the route still goes on into the Level 60 Prep guides. The Mage AoE route is unchanged.
+- **Fixed: the route skipping its travel and notes after an old hand-in.** When a guide hands in a quest you already handed in during an earlier guide, Leveling Codex treated every travel and note step before that hand-in as done. For example, Bone-Bladed Weapons is handed in in Azshara and again at the end of Felwood/Winterspring, so after Cleansed Water Returns to Felwood the route jumped straight to "Accept A Strange Red Key", skipping the trip to Jaedenar and how to get the Blood Red Key. Hand-ins and objectives for quests picked up in an earlier guide now only show while that quest is in your quest log, and no longer make the route skip ahead.
 - **Mount Hyjal is now a 57-60 guide** (it was 60-60) and can be started from level 55. None of its quests needs more than level 57.
 - Your progress in these guides is kept. The guide list may still show Mount Hyjal at the bottom; the next-guide order is the one above.
 
