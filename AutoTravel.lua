@@ -88,11 +88,14 @@ local function whyNot()
     if try(InCombatLockdown) ~= false then return "in combat" end
     if heldBack() then return "hold key or Alt held" end
     local s = try(q.autoStep)
-    if type(s) ~= "table" then return "no current step" end
+    if type(s) ~= "table" then return "no current step (viewing an earlier step that isn't a Fly step?)" end
 end
 
--- The current step, when this file may act on it now.
-local function stepToAutomate()
+-- The current step, when this file may act on it now. With `viewed`, a Fly step you went Back to look at
+-- counts too: Codex's autoStep() is empty while you view an earlier step (owner, 10 Dec 2026: at the
+-- Tainted Foothills flight master on the Fly step he had gone back to, the trace said "no current step"),
+-- and opening the flight map there means you want that flight.
+local function stepToAutomate(viewed)
     local q = Q()
     if not (q and q.autoStep and q.questAutomationAllowed) then return end
     if ns.codexTravelOn() then return end                        -- Codex does it
@@ -100,7 +103,12 @@ local function stepToAutomate()
     if not (ns.inOurGuide and ns.inOurGuide()) then return end
     if try(InCombatLockdown) ~= false or heldBack() then return end
     local s = try(q.autoStep)
-    return type(s) == "table" and s or nil
+    if type(s) == "table" then return s end
+    if viewed and q.current then
+        local row = try(q.current)
+        local v = type(row) == "table" and row.step
+        if type(v) == "table" and v.type == "fly" then return v, true end
+    end
 end
 
 -- At the step's own inn: within twice Codex's arrival distance of the step (as Codex does).
@@ -172,7 +180,7 @@ local function recentFly()
 end
 
 local function onGossip()
-    local s = stepToAutomate()
+    local s = stepToAutomate(true)
     rememberFly(s)
     if not s then
         if ns.autoFlyOn() and try(UnitExists, "npc") then note("Talked to an NPC, nothing done: " .. (whyNot() or "?")) end
@@ -263,10 +271,11 @@ end
 
 local function onTaxiMap()
     cancel()
-    local s = stepToAutomate()
+    local s, viewed = stepToAutomate(true)
     if not ns.autoFlyOn() then return end
     if not s then note("Flight map opened, nothing done: " .. (whyNot() or "?")); return end
-    note("Flight map opened on a " .. tostring(s.type) .. " step" .. (s.flight and (" (" .. s.flight .. ")") or ""))
+    note("Flight map opened on a " .. (viewed and "viewed " or "") .. tostring(s.type) .. " step"
+        .. (s.flight and (" (" .. s.flight .. ")") or ""))
     local target
     local recent = recentFly()
     if flyStep(s) then
