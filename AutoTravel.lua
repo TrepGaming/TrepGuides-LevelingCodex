@@ -12,7 +12,7 @@
 --    the map for the travel plan (Q.flightTarget, the one lit up). At the flight master it opens the
 --    flight map (also on a flight path step, so the path is learned); on the map it waits FLY_WAIT
 --    seconds, saying where it will fly, then takes that flight. Holding the hold key (/tgc > General, Shift by default), Alt or your quest tracker's
---    key at any point, closing the map, or the step changing cancels it.
+--    key at any point, or closing the map, cancels it.
 -- Nothing in combat. When Codex's own "Auto-fly and bind" is on, Codex does all this its own way and
 -- this file does nothing. Each part has its own switch in /tgc > General (both on by default).
 local _, ns = ...
@@ -132,8 +132,23 @@ local function flyStep(s)
     return s.type == "fly" and type(s.flight) == "string" and not (q and try(q.inFlight))
 end
 
+-- The last Fly step that was current, and when. Leveling Codex can pass a Fly step the moment the
+-- flight map opens (owner report 10 Dec 2026: "Fly to Marshal's Refuge" at Gadgetzan moved on to
+-- "Turn in Linken's Sword" as the map opened, before TrepGuides saw the map), so the flight map uses
+-- a Fly step that was current a few seconds ago.
+local FLY_MEMORY = 20   -- seconds
+local lastFly
+local function rememberFly(s)
+    if s and flyStep(s) then lastFly = { step = s, flight = s.flight, at = tonumber(try(GetTime)) or 0 } end
+end
+local function recentFly()
+    local now = tonumber(try(GetTime)) or 0
+    if lastFly and now - lastFly.at <= FLY_MEMORY then return lastFly end
+end
+
 local function onGossip()
     local s = stepToAutomate()
+    rememberFly(s)
     if not s then return end
     if s.type == "sethearth" and ns.autoBindOn() and nearStep(s) then
         if pickGossip("binder") then note("Picked the bind option (accept the popup yourself)") end
@@ -197,20 +212,32 @@ local function tick()
     local q = Q()
     if heldBack() then return cancel("held") end
     if try(InCombatLockdown) ~= false then return cancel("combat") end
-    if (q and try(q.autoStep)) ~= p.step then return cancel("the step changed") end
     if (tonumber(try(NumTaxiNodes)) or 0) == 0 then return cancel("the map closed") end
     p.left = p.left - TICK
     if p.left <= 0 then return takeOff() end
     showLabel(("Flying to %s in %d... hold %s to pick your own"):format(p.short, math.ceil(p.left), ns.holdKey()))
 end
 
+-- the Fly step takes off from the flight master whose map this is (Register.lua's ns.flyFrom; unknown: yes)
+local function fromHere(step)
+    local from = ns.flyFrom and ns.flyFrom[step]
+    if not from then return true end
+    local i = nodeIndex(plain(from))
+    return i ~= nil and try(TaxiNodeGetType, i) == "CURRENT"
+end
+
 local function onTaxiMap()
     cancel()
     local s = stepToAutomate()
     if not (s and ns.autoFlyOn()) then return end
+    note("Flight map opened on a " .. tostring(s.type) .. " step")
     local target
+    local recent = recentFly()
     if flyStep(s) then
         target = s.flight
+    elseif recent and fromHere(recent.step) then
+        target = recent.flight
+        note("Using the Fly step that was current " .. math.floor((tonumber(try(GetTime)) or 0) - recent.at) .. " s ago")
     elseif ns.planFlyOn() then
         -- the flight Codex lights up on the map for this step (its travel plan), from the map's own nodes
         local q, seen = Q(), {}
@@ -231,11 +258,21 @@ local function onTaxiMap()
     local short = name:match("^[^,]+") or name
     local T = C_Timer
     if not (T and T.NewTicker) then return end
+    lastFly = nil
     pending = { step = s, want = want, name = name, short = short, left = FLY_WAIT }
     ns.say(("Flying to %s in %d seconds. Hold %s or close the map to pick your own flight."):format(short, FLY_WAIT, ns.holdKey()))
     note("Waiting to fly to " .. name)
     pending.ticker = T.NewTicker(TICK, tick)
     tick()
+end
+
+-- keep track of the current Fly step (cheap: one table read a second)
+if C_Timer and C_Timer.NewTicker then
+    C_Timer.NewTicker(1, function()
+        local q = Q()
+        local s = q and q.autoStep and try(q.autoStep)
+        if type(s) == "table" then rememberFly(s) end
+    end)
 end
 
 local ev = CreateFrame("Frame")
