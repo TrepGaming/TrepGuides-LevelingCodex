@@ -82,13 +82,54 @@ local function note(line)
 end
 
 -- TAXIMAP_OPENED: keep this continent's flight map
+local oneWayPoints
 local function remember()
     local pts = flightPoints()
     local nodes, current = snapshot()
     local p = current and pts and pts[current]
     if not p then return end
+    -- the Nighthaven druid flight master's map only lists its own flight: not kept as the continent's map
+    if (oneWayPoints() or {})[current] then return end
     store()[p.continent] = { from = current, nodes = nodes, at = now() }
     note("Flight map at " .. current .. " remembered")
+end
+
+-- Flight points no flight point flies to: the druid flight masters in Nighthaven, Moonglade, who only
+-- fly to Thunder Bluff (Horde) or Rut'theran Village (Alliance). Codex's trip planner, with no flight
+-- map opened at a flight point this session, assumes you can fly from it to anywhere its flight paths
+-- lead on to, so it sent druids to Nighthaven to "Fly to Everlook". The game doesn't route flights
+-- through these flight masters (they aren't even on the other flight maps), so once Codex already
+-- has a flight map on that continent, it gets one for each of these too: only their own flights.
+-- name -> { continent = c, to = { names } }, read from Codex's flight data (no names written here).
+local ends
+function oneWayPoints()
+    if ends then return ends end
+    local c = codex()
+    local data, world = c and c.questFlightNodes, c and c.questWorld
+    local faction = try(UnitFactionGroup, "player")
+    local letter = faction == "Alliance" and "A" or faction == "Horde" and "H"
+    if type(data) ~= "table" or type(world) ~= "table" or not letter then return nil end
+    local mine, linked = {}, {}
+    for id, d in pairs(data) do
+        if type(d) == "table" and type(d[1]) == "string" and type(d[2]) == "string" and d[2]:find(letter, 1, true)
+            and world[d[3]] and type(d[6]) == "table" then
+            mine[id] = d
+        end
+    end
+    for _, d in pairs(mine) do
+        for _, to in ipairs(d[6]) do linked[to] = true end
+    end
+    ends = {}
+    for id, d in pairs(mine) do
+        if not linked[id] and #d[6] > 0 then
+            local to = {}
+            for _, l in ipairs(d[6]) do
+                if mine[l] then to[#to + 1] = mine[l][1] end
+            end
+            ends[d[1]] = { continent = world[d[3]][1], to = to }
+        end
+    end
+    return ends
 end
 
 -- NEW_TAXI_PATH: the flight master you stand next to is a flight path you now have
@@ -110,6 +151,11 @@ local function learned()
     if not best then return end
     local continent = pts[best].continent
     local saved = store()[continent]
+    if (oneWayPoints() or {})[best] then   -- a Nighthaven druid flight master: no other flight map flies there
+        try(q.learnFlights, { [best] = "REACHABLE" })   -- remembered as yours, but not added to the saved maps
+        note("Learned " .. best)
+        return
+    end
     if saved and saved.nodes and saved.nodes[best] ~= "CURRENT" then saved.nodes[best] = "REACHABLE" end
     -- the map handed to Codex after the login says you can fly there now too (Codex plans with it)
     if given[continent] and given[continent][best] ~= "CURRENT" then given[continent][best] = "REACHABLE" end
@@ -128,7 +174,8 @@ local function restore()
             local nodes = {}
             for name, state in pairs(saved.nodes) do nodes[name] = state end
             for name, p in pairs(pts) do
-                if p.continent == continent and not nodes[name] and try(q.knownFlight, name) then nodes[name] = "REACHABLE" end
+                if p.continent == continent and not nodes[name] and try(q.knownFlight, name)
+                    and not (oneWayPoints() or {})[name] then nodes[name] = "REACHABLE" end
             end
             nodes[from] = "CURRENT"
             if pcall(q.learnFlights, nodes) then n, given[continent] = n + 1, nodes end
@@ -139,17 +186,50 @@ local function restore()
 end
 ns.restoreFlightMaps = restore
 
+-- Codex trusts your list of flight paths on a continent once it has a flight map there.
+local function mapped(q, continent)
+    if try(q.flightsListed) then return true end
+    for name, p in pairs(flightPoints() or {}) do
+        if p.continent == continent and try(q.flightMapFrom, name) then return true end
+    end
+    return false
+end
+
+local function oneWay()
+    local q, list = Q(), oneWayPoints()
+    if not (q and list and type(q.learnFlights) == "function" and type(q.flightMapFrom) == "function") then return 0 end
+    local n = 0
+    for name, p in pairs(list) do
+        if try(q.knownFlight, name) and not try(q.flightMapFrom, name) and mapped(q, p.continent) then
+            local nodes = { [name] = "CURRENT" }
+            for _, to in ipairs(p.to) do
+                if try(q.knownFlight, to) then nodes[to] = "REACHABLE" end
+            end
+            if pcall(q.learnFlights, nodes) then
+                n = n + 1
+                note(name:match("^[^,]+") .. " only flies to " .. (#p.to > 0 and table.concat(p.to, ", ") or "nothing you have"))
+            end
+        end
+    end
+    return n
+end
+ns.oneWayFlights = oneWay
+
+local function later(fn, s) if C_Timer and C_Timer.After then C_Timer.After(s, fn) else fn() end end
+
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "TAXIMAP_OPENED", "NEW_TAXI_PATH" }) do pcall(ev.RegisterEvent, ev, e) end
 ev:SetScript("OnEvent", function(_, e)
     local ok, err = pcall(function()
-        if e == "TAXIMAP_OPENED" then remember()
+        if e == "TAXIMAP_OPENED" then
+            remember()
+            later(oneWay, 0.2)   -- after Codex has read this flight map
         elseif e == "NEW_TAXI_PATH" then
             -- after Codex has read the event; the flight map, if it opens, takes over
-            if C_Timer and C_Timer.After then C_Timer.After(0.5, learned) else learned() end
+            later(function() learned(); oneWay() end, 0.5)
         elseif e == "PLAYER_ENTERING_WORLD" then
             -- once Codex has built its route and read its own list of flight paths
-            if C_Timer and C_Timer.After then C_Timer.After(3, restore) else restore() end
+            later(function() restore(); oneWay() end, 3)
         end
     end)
     if not ok then note("Error (" .. e .. "): " .. tostring(err)) end
