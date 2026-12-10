@@ -388,6 +388,31 @@ local function register()
             if nx and tuneLater[nx] and not onPath[nx] then walk[#walk + 1] = nx end
         end
     end
+    -- the order you meet the guides in: how many guides come before each one along the chains of next
+    -- guides (the longest way there, so a guide where two starting zones meet comes after both), then level
+    local depth, count = {}, 0
+    for sid in pairs(onPath) do depth[sid] = 0; count = count + 1 end
+    for _ = 1, count do
+        local changed = false
+        for sid in pairs(onPath) do
+            local nx = nextOf[sid]
+            if nx and onPath[nx] and depth[nx] < depth[sid] + 1 and depth[sid] < count then
+                depth[nx] = depth[sid] + 1; changed = true
+            end
+        end
+        if not changed then break end
+    end
+    local function lo(sid) local g = tuneLater[sid]; return g and (g._lr and g._lr[1] or g.minLevel) or 0 end
+    local ranked = {}
+    for sid in pairs(onPath) do ranked[#ranked + 1] = sid end
+    table.sort(ranked, function(a, b)
+        if depth[a] ~= depth[b] then return depth[a] < depth[b] end
+        if lo(a) ~= lo(b) then return lo(a) < lo(b) end
+        return a < b
+    end)
+    ns.routeOrder = {}
+    for k, sid in ipairs(ranked) do ns.routeOrder[sid] = k end
+
     ns.questStops = {}
     for sid, guide in pairs(tuneLater) do
         for i, st in pairs(guide._stops or {}) do
@@ -397,9 +422,10 @@ local function register()
                                 lo = guide._lr and guide._lr[1] or guide.minLevel or 0 }
         end
     end
-    for _, list in pairs(ns.questStops) do   -- route order: guide level, then title, then step
+    for _, list in pairs(ns.questStops) do   -- route order (other lists by level after it), then step
         table.sort(list, function(a, b)
-            if a.lo ~= b.lo then return a.lo < b.lo end
+            local oa, ob = ns.routeOrder[a.sid] or (100000 + a.lo), ns.routeOrder[b.sid] or (100000 + b.lo)
+            if oa ~= ob then return oa < ob end
             if a.sid ~= b.sid then return (ns.titles[a.sid] or a.sid) < (ns.titles[b.sid] or b.sid) end
             return a.i < b.i
         end)

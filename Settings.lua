@@ -155,6 +155,7 @@ local function refresh()
     if panel.autoBind and ns.autoBindOn then panel.autoBind:SetChecked(ns.autoBindOn()) end
     if panel.autoFly and ns.autoFlyOn then panel.autoFly:SetChecked(ns.autoFlyOn()) end
     if panel.questTips and ns.questTipsOn then panel.questTips:SetChecked(ns.questTipsOn()) end
+    if panel.stepNumber and ns.stepNumberOn then panel.stepNumber:SetChecked(ns.stepNumberOn()) end
     if panel.travelNote and ns.codexTravelOn then
         panel.travelNote:SetText(ns.codexTravelOn()
             and "|cffff7f00Leveling Codex's own \"Auto-fly and bind\" is on: Codex does these its own way (only Alt stops it). Turn it off to use these two.|r"
@@ -473,6 +474,9 @@ local function build()
     heading(st, "EXAMPLE", 0, -270)
     f.stepPreview = text(st, "GameFontHighlightSmall", "light")
     f.stepPreview:SetPoint("TOPLEFT", 4, -290); f.stepPreview:SetWidth(W - 50); f.stepPreview:SetJustifyH("LEFT")
+    f.stepNumber = option(st, "Show which step you're on", "\"Step 38 of 115\" above each TrepGuides step, counted the way Codex's step bar counts.",
+        false, function() ns.setStepNumber(not ns.stepNumberOn()); refresh(); ns.redrawSteps() end)
+    f.stepNumber:SetPoint("TOPLEFT", 4, -352)
 
     -- About
     local a = f.pages.About

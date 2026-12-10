@@ -682,6 +682,22 @@ local function enrich(step, out)
     for j, b in ipairs(along) do table.insert(out, at + j - 1, b) end
 end
 
+-- "Step 38 of 115" above the step's instructions (and above the chain line), dim: the step's number among
+-- the guide's steps that count, as Codex's step bar counts them (QuestTips.lua, ns.stepPlace).
+function ns.stepNumberOn() return ns.db().stepNumber ~= false end
+function ns.setStepNumber(on) ns.db().stepNumber = on and true or false end
+local function stepNumber(step, out)
+    if not ns.stepPlace then return end
+    local n, total = ns.stepPlace(step)
+    if not (n and total) then return end
+    local at
+    for i, b in ipairs(out) do
+        if b.chain or b.kind == "text" then at = i; break end
+    end
+    local text = "Step " .. n .. " of " .. total
+    table.insert(out, at or 1, { kind = "note", tone = "dim", text = text, flat = text, stepNumber = true })
+end
+
 ns.stepTextHooked = false
 local function hook()
     local Q = quests()
@@ -695,6 +711,10 @@ local function hook()
         local out = detailBlocks(step, ...)
         if type(out) == "table" and type(step) == "table" and ns.ourSteps[step] and ns.stepTextOn() then
             local ok, err = pcall(enrich, step, out)
+            if not ok then ns.stepTextError = tostring(err) end
+        end
+        if type(out) == "table" and type(step) == "table" and ns.ourSteps[step] and ns.stepNumberOn() then
+            local ok, err = pcall(stepNumber, step, out)
             if not ok then ns.stepTextError = tostring(err) end
         end
         return out
