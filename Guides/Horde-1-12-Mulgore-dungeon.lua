@@ -195,7 +195,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g007-6-12-
   {k="turnin",t="Talk to Wiserunner.",q=772,n="Rite of Vision",m=1412,x=34.32,y=43.29},
   {k="accept",t="Accept Rite of Wisdom.",q=773,n="Rite of Wisdom",m=1412,x=34.32,y=43.29},
   {k="accept",t="Talk to Boarton Shadetotem. He is [Stealthed].",q=76156,n="Stalk With The Earthmother",m=1456,x=39.49,y=65.88},
-  {k="sethearth",t="Talk to Innkeeper Pala.",n="Set Hearthstone",m=1456,x=45.83,y=64.74,b="Thunder Bluff"},
+  {k="sethearth",t="Talk to Innkeeper Pala. Set your Hearthstone to Thunder Bluff.",n="Set Hearthstone",m=1456,x=45.83,y=64.74,b="Thunder Bluff"},
   {k="accept",t="Keep an eye out for Ghost Howl. Loot him for his [Demon Scarred Cloak]. Use it to start the quest. Be careful as Ghost Howl is difficult due to being level 12. Along the way: Mazzranache.",q=770,n="The Demon Scarred Cloak"},
   {k="accept",t="Talk to Raintotem. Along the way: Swoop Hunting.",q=833,n="A Sacred Burial",m=1412,x=56.97,y=34.55},
   {k="turnin",t="Talk to the Ancestral Spirit. Along the way: A Sacred Burial.",q=773,n="Rite of Wisdom",m=1412,x=58.31,y=30.7},

@@ -4,7 +4,7 @@ local G = ns.G
 
 G[#G+1] = {pack="TrepGuides Mage AoE (A)",faction="Alliance",id="g004-12-18-darkshore-mage-aoe",title="MageAoE - 12-18 - Darkshore Mage AoE",mapID=1439,minLevel=10,summary="TrepGuides: 12-18 Darkshore Mage AoE",w={Class="MAGE"},lr={12,18},mode="aoe",nx={"TrepGuides Mage AoE (A)/g005-18-21-redridge-mage-aoe"},pk="TrepGuides Mage AoE (A)", steps = {
   {k="accept",t="Go upstairs to the top floor. Talk to Wizbang Cranktoggle.",q=983,n="Buzzbox 827",m=1439,x=36.98,y=44.14},
-  {k="sethearth",t="Jump down to the 1st floor.",n="Set Hearthstone",m=1439,x=37.04,y=44.13,b="Auberdine"},
+  {k="sethearth",t="Jump down to the 1st floor. Set your Hearthstone to Auberdine.",n="Set Hearthstone",m=1439,x=37.04,y=44.13,b="Auberdine"},
   {k="accept",t="Talk to Barithras Moonshade.",q=947,n="Cave Mushrooms",m=1439,x=37.32,y=43.64},
   {k="accept",t="Talk to Sentinel Glynda Nal'Shea.",q=4811,n="The Red Crystal",m=1439,x=37.68,y=43.38},
   {k="accept",t="Talk to Tharnariun Treetender.",q=2118,n="Plagued Lands",m=1439,x=38.84,y=43.41},

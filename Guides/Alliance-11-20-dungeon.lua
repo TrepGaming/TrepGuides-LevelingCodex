@@ -9,7 +9,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g012-11
   {k="note",t="Accept Return to Nessa if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself.",n="Return to Nessa",m=1439,x=36.77,y=44.29,w={Class="DRUID",Race="NightElf"},f={qa={6343}}},
   {k="accept",t="Talk to Cerellean Whiteclaw. (Level 11+)",q=963,n="For Love Eternal",m=1439,x=35.74,y=43.71,w={Not={Race="NightElf"}}},
   {k="accept",t="Talk to Wizbang Cranktoggle upstairs.",q=983,n="Buzzbox 827",m=1439,x=36.98,y=44.14},
-  {k="sethearth",t="Talk to Shaussiy downstairs.",n="Set Hearthstone",m=1439,x=37.04,y=44.13,b="Auberdine"},
+  {k="sethearth",t="Talk to Shaussiy downstairs. Set your Hearthstone to Auberdine.",n="Set Hearthstone",m=1439,x=37.04,y=44.13,b="Auberdine"},
   {k="accept",t="Talk to Barithras Moonshade. (Level 12+)",q=947,n="Cave Mushrooms",m=1439,x=37.32,y=43.64},
   {k="accept",t="Talk to Sentinel Glynda Nal'Shea. (Level 12+)",q=4811,n="The Red Crystal",m=1439,x=37.7,y=43.39},
   {k="accept",t="Talk to Tharnariun Treetender.",q=2118,n="Plagued Lands",m=1439,x=38.84,y=43.42},
@@ -173,7 +173,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g012-11
   {k="goto",t="Talk to Bilban Tosslespanner. Train your class spells.",n="Travel",m=1455,x=65.9,y=88.41,w={Class="WARRIOR"}},
   {k="note",t="Talk to Bixi Wobblebonk and Buliwyf Stonehand. Train Thrown and 2h Maces if you didn't earlier.",n="Train spells",m=1455,x=61.18,y=89.51,w={Class="WARRIOR"},f={tr={2567,199}}},
   {k="note",t="Talk to Brenwyn Wintersteel downstairs. Buy the [Keen Throwing Knives] from her. (Only if it is an upgrade)",n="Vendor",m=1455,x=62.38,y=88.67,w={Class="WARRIOR"},f={it={3107,1}}},
-  {k="sethearth",t="Talk to Innkeeper Firebrew.",n="Set Hearthstone",m=1455,x=18.1,y=51.6,b="Ironforge"},
+  {k="sethearth",t="Talk to Innkeeper Firebrew. Set your Hearthstone to Ironforge.",n="Set Hearthstone",m=1455,x=18.1,y=51.6,b="Ironforge"},
   {k="goto",t="Run up the ramp to Vagash.",n="Travel",m=1426,x=62.1,y=47.3},
   {k="accept",t="Talk to Rudra Amberstill.",q=314,n="Protecting the Herd",m=1426,x=63.08,y=49.85},
   {k="complete",t="Kite Vagash into the Dun Morogh Mountaineer. Make sure you deal at least 50% damage to him.",q=314,n="Protecting the Herd",m=1426,x=62.8,y=54.6},
@@ -247,7 +247,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g012-11
 }}
 
 G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g014-13-15-westfall",title="DungLeveling - 14-15 - Westfall",mapID=1453,minLevel=12,summary="TrepGuides: 14-15 Westfall",w={Not={Race="NightElf"}},lr={14,15},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g015-15-17-darkshore"},pk="TrepGuides Dungeon Leveling (A)", steps = {
-  {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
+  {k="sethearth",t="Talk to Innkeeper Allison. Set your Hearthstone to Stormwind City.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly: If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Westfall Stew",m=1453,x=61.16,y=70.68},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly: If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Goretusk Liver Pie",m=1453,x=61.16,y=70.68},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly: If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Harvesting the Harvesters",m=1453,x=61.16,y=70.68},
@@ -336,7 +336,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g014-13
   {k="goto",t="Talk to Arthur the Faithful. Train your class spells. (Skip if you already know it)",n="Travel",m=1453,x=49.6,y=49.83,w={Class="PALADIN"}},
   {k="abandon",t="Abandon Red Leather Bandanas.",n="Red Leather Bandanas",aq=153},
   {k="abandon",t="Abandon Murloc Gills.",n="Murloc Gills",aq=92744},
-  {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
+  {k="sethearth",t="Talk to Innkeeper Allison. Set your Hearthstone to Stormwind City.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
   {k="complete",t="Talk to Auctioneer Jaxon. Buy [Chunks of Boar Meat] and/or [Stringy Wolf Meat] to level your [Cooking] with later. Your [Cooking] skill must be 10 for the turn in at Darkshore for [Strider Meat]. If you don't want to or can't do this, skip this step. Buy the following items for faster turn ins at Darkshore shortly: [Strider Meat], [Darkshore Grouper], [Chunks of Boar Meat], [Stringy Wolf Meat]. (Depends on your profession skill)",q=2178,n="Easy Strider Living",m=1453,x=61.16,y=70.68},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy [Chunks of Boar Meat] and/or [Stringy Wolf Meat] to level your [Cooking] with later. Your [Cooking] skill must be 10 for the turn in at Darkshore for [Strider Meat]. If you don't want to or can't do this, skip this step. Buy the following items for faster turn ins at Darkshore shortly: [Strider Meat], [Darkshore Grouper], [Chunks of Boar Meat], [Stringy Wolf Meat]. (Depends on your profession skill)",n="The Family and the Fishing Pole",m=1453,x=61.16,y=70.68},
   {k="complete",t="Talk to Auctioneer Jaxon. If you don't want to or can't do this, skip this step. Buy the following items for faster turn ins at Darkshore shortly: [Darkshore Grouper]. (Only if you have The Family and the Fishing Pole)",q=1141,n="The Family and the Fishing Pole",m=1453,x=61.16,y=70.68,f={o=1141}},
@@ -551,7 +551,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g017-18
   {k="note",t="Talk to Osborne. Ensure you train [Lockpicking] as you will need it for your Rogue class quest soon. (Level 18+)",n="Train spells",m=1453,x=77.43,y=65.31,w={Race="NightElf",Class="ROGUE"},f={tr={1804}}},
   {k="note",t="Talk to Osborne. Ensure you train [Lockpicking] as you will need it for your Rogue class quest soon. Train your class spells. (Level 20+)",n="Train spells",m=1453,x=77.43,y=65.31,w={Race="NightElf",Class="ROGUE"},f={tr={1804}}},
   {k="accept",t="Talk to Renzik \"The Shiv\". Along the way: Bloodied Insignia.",q=2281,n="Redridge Rendezvous",m=1453,x=78.29,y=71.13,w={Race="NightElf",Class="ROGUE"}},
-  {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City",w={Race="NightElf"}},
+  {k="sethearth",t="Talk to Innkeeper Allison. Set your Hearthstone to Stormwind City.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City",w={Race="NightElf"}},
   {k="getfp",t="Talk to Dungar Longdrink.",n="Flight path",m=1453,x=71.29,y=72.23,fl="Stormwind, Elwynn",w={Race="NightElf"}},
   {k="turnin",t="Talk to General Marcus Jonathan. (Only if you have Bloodied Insignia)",q=95195,n="Bloodied Insignia",m=1453,x=69.18,y=82.73,w={Race="NightElf"},f={o=95195}},
   {k="turnin",t="Talk to Orphan Matron Nightingale. (Only if you have Remember That I Love You)",q=92415,n="Remember That I Love You",m=1453,x=56.32,y=53.98,w={Not={Race="NightElf"}},f={o=92415}},
@@ -575,7 +575,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g017-18
 }}
 
 G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g018-19-20-deadmines",title="DungLeveling - 18-20 - Deadmines/Redridge",mapID=1453,minLevel=16,summary="TrepGuides: 18-20 Deadmines/Redridge",lr={18,20},mode="dung",nx={"TrepGuides Dungeon Leveling (A)/g019-20-21-darkshore-ashenvale"},pk="TrepGuides Dungeon Leveling (A)", steps = {
-  {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
+  {k="sethearth",t="Talk to Innkeeper Allison. Set your Hearthstone to Stormwind City.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
   {k="fly",t="Fly to Sentinel Hill. Talk to Dungar Longdrink.",n="Flight",m=1436,x=56.6,y=52.7,fl="Sentinel Hill, Westfall",fr="Stormwind, Elwynn",w={AnyOf={{Not={Race="NightElf"},AllOf={{Not={Race="Dwarf"}}}},{ClassNot="HUNTER"}}}},
   {k="note",t="Accept The Defias Brotherhood if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself. Talk to Gryan Stoutmantle.",n="The Defias Brotherhood",m=1436,x=56.33,y=47.52,f={qa={65}}},
   {k="goto",t="Travel to Redridge Mountains. (Skip if you already finished The Defias Brotherhood)",n="Travel",m=1433,x=10.37,y=71.26,f={u=132}},
@@ -606,7 +606,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g018-19
   {k="fly",t="Fly to Sentinel Hill. Talk to Dungar Longdrink.",n="Flight",m=1436,x=56.6,y=52.7,fl="Sentinel Hill, Westfall",fr="Stormwind, Elwynn"},
   {k="turnin",t="Talk to Gryan Stoutmantle.",q=141,n="The Defias Brotherhood",m=1436,x=56.33,y=47.52},
   {k="accept",t="Accept The Defias Brotherhood.",q=142,n="The Defias Brotherhood",m=1436,x=56.33,y=47.52},
-  {k="sethearth",t="Talk to Innkeeper Heather.",n="Set Hearthstone",m=1436,x=52.86,y=53.71,b="Sentinel Hill",w={Class="DRUID"}},
+  {k="sethearth",t="Talk to Innkeeper Heather. Set your Hearthstone to Sentinel Hill.",n="Set Hearthstone",m=1436,x=52.86,y=53.71,b="Sentinel Hill",w={Class="DRUID"}},
   {k="complete",t="Kill the Defias Messenger. Loot him for his Mysterious Message. The Defias Messenger spawns in Moonbrook. He walks along the road north of Moonbrook, to the Gold Coast Quarry and Jangolode Mine. If you don't see him along the road, wait for him to spawn in Moonbrook.",q=142,n="The Defias Brotherhood",m=1436,x=44.5,y=69.62},
   {k="turnin",t="Talk to Gryan Stoutmantle.",q=142,n="The Defias Brotherhood",m=1436,x=56.33,y=47.52},
   {k="accept",t="Talk to The Defias Traitor. You may need to wait for The Defias Traitor to spawn if he's not there.",q=155,n="The Defias Brotherhood",m=1436,x=55.68,y=47.5},
@@ -826,7 +826,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (A)",faction="Alliance",id="g019-20
   {k="accept",t="Talk to Faldreas Goeth'Shael.",q=1056,n="Journey to Stonetalon Peak",m=1440,x=35.76,y=49.1},
   {k="accept",t="Talk to Raene Wolfrunner.",q=991,n="Raene's Cleansing",m=1440,x=36.61,y=49.58},
   {k="accept",t="Accept Culling the Threat.",q=1054,n="Culling the Threat",m=1440,x=36.61,y=49.58},
-  {k="sethearth",t="Talk to Innkeeper Kimlya.",n="Set Hearthstone",m=1440,x=36.99,y=49.22,b="Astranaar"},
+  {k="sethearth",t="Talk to Innkeeper Kimlya. Set your Hearthstone to Astranaar.",n="Set Hearthstone",m=1440,x=36.99,y=49.22,b="Astranaar"},
   {k="turnin",t="Talk to Pelturas Whitemoon.",q=1020,n="Orendil's Cure",m=1440,x=37.36,y=51.79},
   {k="accept",t="Accept Elune's Tear.",q=1033,n="Elune's Tear",m=1440,x=37.36,y=51.79},
 }}

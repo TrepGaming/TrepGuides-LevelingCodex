@@ -217,7 +217,7 @@ G[#G+1] = {pack="TrepGuides Mage AoE (A)",faction="Alliance",id="g002-1-10-dun-m
   {k="grind",t="Grind to 6.",n="Level up",m=1426,x=48.3,y=57,lv=6},
   {k="turnin",t="Talk to Tannok Frosthammer. Along the way: Stocking Jetsteam.",q=2160,n="Supplies to Tannok",m=1426,x=47.22,y=52.2},
   {k="goto",t="Upstairs. Train your class spells. Along the way: Stocking Jetsteam.",n="Travel",m=1426,x=47.5,y=52.1},
-  {k="sethearth",t="Buy as much level 5 drink as you can afford.",n="Set Hearthstone",m=1426,x=47.4,y=52.5,b="Thunderbrew Distillery"},
+  {k="sethearth",t="Buy as much level 5 drink as you can afford. Set your Hearthstone to Thunderbrew Distillery.",n="Set Hearthstone",m=1426,x=47.4,y=52.5,b="Thunderbrew Distillery"},
   {k="accept",t="Talk to Tharek Blackstone. Along the way: Stocking Jetsteam.",q=400,n="Tools for Steelgrill",m=1426,x=46.02,y=51.68},
   {k="accept",t="DON'T kill bears en route. Talk to Pilot Bellowfiz.",q=317,n="Stocking Jetsteam",m=1426,x=49.43,y=48.41},
   {k="accept",t="Talk to Pilot Stonegear. Along the way: Stocking Jetsteam.",q=313,n="The Grizzled Den",m=1426,x=49.62,y=48.61},

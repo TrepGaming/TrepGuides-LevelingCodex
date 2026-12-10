@@ -8,7 +8,7 @@ G[#G+1] = {pack="TrepGuides Mage AoE (H)",faction="Horde",id="g001-12-17-the-bar
   {k="accept",t="Accept Plainstrider Menace.",q=844,n="Plainstrider Menace",m=1413,x=52.2,y=31},
   {k="accept",t="Talk to Zargh.",q=6365,n="Meats to Orgrimmar",m=1413,x=52.5,y=29.8,w={Race="Troll",Class="MAGE"}},
   {k="accept",t="Talk to Gazrog.",q=869,n="Raptor Thieves",m=1413,x=51.9,y=30.3},
-  {k="sethearth",t="Talk to Innkeeper Boorand.",n="Set Hearthstone",m=1413,x=51.99,y=29.89,b="The Crossroads"},
+  {k="sethearth",t="Talk to Innkeeper Boorand. Set your Hearthstone to The Crossroads.",n="Set Hearthstone",m=1413,x=51.99,y=29.89,b="The Crossroads"},
   {k="accept",t="Talk to Thork.",q=871,n="Disrupt the Attacks",m=1413,x=51.5,y=30.8},
   {k="accept",t="Accept Supplies for the Crossroads.",q=5041,n="Supplies for the Crossroads",m=1413,x=51.5,y=30.8},
   {k="goto",t="Get the The Crossroads flight path.",n="Travel",m=1413,x=51.5,y=30.4},

@@ -3,7 +3,7 @@ local _, ns = ...
 local G = ns.G
 
 G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g013-13-15-westfall",title="SpeedRun - 14-15 - Westfall",mapID=1453,minLevel=12,summary="TrepGuides: 14-15 Westfall",w={Not={Race="NightElf"}},lr={14,15},mode="speed",nx={"TrepGuides SpeedRun (A)/g014-14-16-darkshore"},pk="TrepGuides SpeedRun (A)", steps = {
-  {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
+  {k="sethearth",t="Talk to Innkeeper Allison. Set your Hearthstone to Stormwind City.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City"},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly: If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Westfall Stew",m=1453,x=61.16,y=70.68},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly: If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Goretusk Liver Pie",m=1453,x=61.16,y=70.68},
   {k="goto",t="Talk to Auctioneer Jaxon. Buy the following items for faster turn ins at Westfall shortly: If you don't want to or can't do this, skip this step. [Stringy Vulture Meat]. [Murloc Eye]. [Goretusk Snout]. [Okra]. [Goretusk Liver]. [Golem Isospring].",n="Harvesting the Harvesters",m=1453,x=61.16,y=70.68},
@@ -74,7 +74,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g013-13-15-west
   {k="hearth",t="Use your Hearthstone. (Situational)",n="Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City",bo=1,w={Not={Race="Skyborne"}}},
   {k="fly",t="Fly to Stormwind. Talk to Thor. (Situational)",n="Flight",m=1453,x=71.6,y=72.3,fl="Stormwind, Elwynn",fr="Sentinel Hill, Westfall"},
   {k="goto",t="Talk to Marda Weller. Buy a [Scimitar] from her or something better from the Auction House and equip it your off-hand. (Only if you can afford it; only if it is an upgrade)",n="Travel",m=1453,x=64.07,y=68.36,w={Race="Human",Class="ROGUE"}},
-  {k="sethearth",t="Talk to Innkeeper Allison.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City",w={Race="Skyborne"}},
+  {k="sethearth",t="Talk to Innkeeper Allison. Set your Hearthstone to Stormwind City.",n="Set Hearthstone",m=1453,x=60.39,y=75.27,b="Stormwind City",w={Race="Skyborne"}},
   {k="note",t="Accept Deeprun Rat Roundup if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself. Take the Deeprun Tram to the Ironforge side. Talk to Monty on the middle platform on the Ironforge side of the Deeprun Tram.",n="Deeprun Rat Roundup",w={Race="Skyborne"},f={qa={6661}}},
   {k="complete",t="Use the [Rat Catcher's Flute] on Deeprun Rats inside the Deeprun Tram.",q=6661,n="Deeprun Rat Roundup",m=1453,x=66.8,y=33.62,w={Race="Skyborne"}},
   {k="turnin",t="Talk to Monty inside the Deeprun Tram.",q=6661,n="Deeprun Rat Roundup",w={Race="Skyborne"}},
@@ -114,7 +114,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g014-14-16-dark
   {k="note",t="Accept Return to Nessa if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself.",n="Return to Nessa",m=1439,x=36.77,y=44.29,w={Class="DRUID",Race="NightElf"},f={qa={6343}}},
   {k="accept",t="Talk to Cerellean Whiteclaw. (Level 11+)",q=963,n="For Love Eternal",m=1439,x=35.74,y=43.71,w={Not={Race="NightElf"}}},
   {k="accept",t="Talk to Wizbang Cranktoggle upstairs.",q=983,n="Buzzbox 827",m=1439,x=36.98,y=44.14},
-  {k="sethearth",t="Talk to Shaussiy downstairs.",n="Set Hearthstone",m=1439,x=37.04,y=44.13,b="Auberdine"},
+  {k="sethearth",t="Talk to Shaussiy downstairs. Set your Hearthstone to Auberdine.",n="Set Hearthstone",m=1439,x=37.04,y=44.13,b="Auberdine"},
   {k="accept",t="Talk to Barithras Moonshade. (Level 12+)",q=947,n="Cave Mushrooms",m=1439,x=37.32,y=43.64},
   {k="accept",t="Talk to Sentinel Glynda Nal'Shea. (Level 12+)",q=4811,n="The Red Crystal",m=1439,x=37.7,y=43.39},
   {k="accept",t="Talk to Tharnariun Treetender.",q=2118,n="Plagued Lands",m=1439,x=38.84,y=43.42},
@@ -703,7 +703,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g017-19-20-redr
   {k="accept",t="Accept Murloc Poachers. (Level 20+)",q=150,n="Murloc Poachers",m=1433,x=22.63,y=47.38},
   {k="turnin",t="Turn in Murloc Poachers. (Level 20+)",q=150,n="Murloc Poachers",m=1433,x=22.63,y=47.38},
   {k="turnin",t="Talk to Dockmaster Baren.",q=127,n="Selling Fish",m=1433,x=22.63,y=47.38},
-  {k="sethearth",t="Talk to Innkeeper Brianna.",n="Set Hearthstone",m=1433,x=21.71,y=44.8,b="Lakeshire",w={Class="DRUID"}},
+  {k="sethearth",t="Talk to Innkeeper Brianna. Set your Hearthstone to Lakeshire.",n="Set Hearthstone",m=1433,x=21.71,y=44.8,b="Lakeshire",w={Class="DRUID"}},
   {k="turnin",t="Talk to Chef Breanna. (Only if you have Redridge Goulash; depends on the items in your bags; situational)",q=92,n="Redridge Goulash",m=1433,x=17.58,y=43.83,f={o=92}},
   {k="turnin",t="Talk to Martie Jainrose.",q=130,n="Visit the Herbalist",m=1433,x=16.77,y=46.33},
   {k="accept",t="Accept Delivering Daffodils.",q=131,n="Delivering Daffodils",m=1433,x=16.77,y=46.33},
@@ -848,7 +848,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g018-19-21-dark
   {k="accept",t="Talk to Faldreas Goeth'Shael.",q=1056,n="Journey to Stonetalon Peak",m=1440,x=35.76,y=49.1},
   {k="accept",t="Talk to Raene Wolfrunner.",q=991,n="Raene's Cleansing",m=1440,x=36.61,y=49.58},
   {k="accept",t="Accept Culling the Threat.",q=1054,n="Culling the Threat",m=1440,x=36.61,y=49.58},
-  {k="sethearth",t="Talk to Innkeeper Kimlya.",n="Set Hearthstone",m=1440,x=36.99,y=49.22,b="Astranaar",w={Race="NightElf",Class="HUNTER"}},
+  {k="sethearth",t="Talk to Innkeeper Kimlya. Set your Hearthstone to Astranaar.",n="Set Hearthstone",m=1440,x=36.99,y=49.22,b="Astranaar",w={Race="NightElf",Class="HUNTER"}},
   {k="goto",t="Talk to Maliynn. Buy food and water if necessary.",n="Travel",m=1440,x=36.6,y=49.8},
   {k="turnin",t="Talk to Pelturas Whitemoon.",q=1020,n="Orendil's Cure",m=1440,x=37.36,y=51.79},
   {k="accept",t="Accept Elune's Tear.",q=1033,n="Elune's Tear",m=1440,x=37.36,y=51.79},
@@ -967,7 +967,7 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g019-20-21-dark
   {k="accept",t="Talk to Faldreas Goeth'Shael.",q=1056,n="Journey to Stonetalon Peak",m=1440,x=35.76,y=49.1},
   {k="accept",t="Talk to Raene Wolfrunner.",q=991,n="Raene's Cleansing",m=1440,x=36.61,y=49.58},
   {k="accept",t="Accept Culling the Threat.",q=1054,n="Culling the Threat",m=1440,x=36.61,y=49.58},
-  {k="sethearth",t="Talk to Innkeeper Kimlya.",n="Set Hearthstone",m=1440,x=36.99,y=49.22,b="Astranaar",w={ClassNot="WARLOCK"}},
+  {k="sethearth",t="Talk to Innkeeper Kimlya. Set your Hearthstone to Astranaar.",n="Set Hearthstone",m=1440,x=36.99,y=49.22,b="Astranaar",w={ClassNot="WARLOCK"}},
   {k="turnin",t="Talk to Pelturas Whitemoon.",q=1020,n="Orendil's Cure",m=1440,x=37.36,y=51.79},
   {k="accept",t="Accept Elune's Tear.",q=1033,n="Elune's Tear",m=1440,x=37.36,y=51.79},
 }}

@@ -155,7 +155,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g001-1-10-a
   {k="goto",t="Talk to Cogspinner. Buy a [Bronze Tube] from him if its up. (Depends on the items in your bags; skip if you already finished Look To The Stars)",n="Travel",m=1455,x=67.83,y=42.47,f={u=174}},
   {k="getfp",t="Talk to Gryth.",n="Flight path",m=1455,x=55.5,y=47.7,fl="Ironforge, Dun Morogh"},
   {k="goto",t="Talk to Dink. Train your class spells (Frost Armor r2, Frost Nova, Polymorph, Conjure Water r1 & r2) Total Cost: 15s. Remember you may want money for Healing Potions (3s each), Bronze Tube (8s each), and level 5 food (20c per 5)",n="Travel",m=1455,x=27.17,y=8.58},
-  {k="sethearth",t="Talk to Firebrew.",n="Set Hearthstone",m=1455,x=18.14,y=51.45,b="Ironforge"},
+  {k="sethearth",t="Talk to Firebrew. Set your Hearthstone to Ironforge.",n="Set Hearthstone",m=1455,x=18.14,y=51.45,b="Ironforge"},
   {k="note",t="Talk to Bailey. Deposit the following items into the bank: [Bronze Tube], [Osric's Crate].",m=1455,x=35.93,y=60.13,f={bd={4371,16115}}},
   {k="goto",t="Exit Ironforge.",n="Travel",m=1426,x=59.84,y=49.56},
 }}
@@ -340,7 +340,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g002-1-10-a
   {k="turnin",t="Talk to Gryth.",q=6388,n="Gryth Thurden",m=1455,x=55.5,y=47.7},
   {k="turnin",t="Talk to Barin.",q=291,n="The Reports",m=1455,x=39.55,y=57.49},
   {k="goto",t="Talk to Dink. Train your class spells (Frost Armor r2, Frost Nova, Polymorph, Conjure Water r1 & r2) Total Cost: 15s. Remember you may want money for Healing Potions (3s each), Bronze Tube (8s each), and level 5 food (20c per 5)",n="Travel",m=1455,x=27.17,y=8.58},
-  {k="sethearth",t="Talk to Firebrew.",n="Set Hearthstone",m=1455,x=18.14,y=51.45,b="Ironforge"},
+  {k="sethearth",t="Talk to Firebrew. Set your Hearthstone to Ironforge.",n="Set Hearthstone",m=1455,x=18.14,y=51.45,b="Ironforge"},
 }}
 
 G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g004-10-12-adv-darkshore-1-mage-aoe",title="MageAoE - 10-12 - ADV Darkshore 1 Mage AoE",mapID=1426,minLevel=8,summary="TrepGuides: 10-12 ADV Darkshore 1 Mage AoE",w={Class="MAGE"},lr={10,12},mode="aoe",nx={"TrepGuides ADV Mage AoE (A)/g006-12-14-adv-loch-modan-mage-aoe"},pk="TrepGuides ADV Mage AoE (A)", steps = {
@@ -819,7 +819,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g010-20-22-
   {k="accept",t="Accept Brother Paxton.",q=344,n="Brother Paxton",m=1453,x=77.08,y=30.2},
   {k="complete",t="Talk to Felicia. Buy the [Stormwind Seasoning Herbs] from her.",q=90,n="Seasoned Wolf Kabobs",m=1453,x=69.33,y=71.33},
   {k="goto",t="Talk to Dobbins. Buy a [Skin of Sweet Rum] from him.",n="Dry Times",m=1429,x=44,y=65.69},
-  {k="sethearth",t="Talk to Farley.",n="Set Hearthstone",m=1429,x=43.77,y=65.8,b="Goldshire"},
+  {k="sethearth",t="Talk to Farley. Set your Hearthstone to Goldshire.",n="Set Hearthstone",m=1429,x=43.77,y=65.8,b="Goldshire"},
   {k="turnin",t="Talk to Paxton.",q=344,n="Brother Paxton",m=1429,x=49.61,y=40.41},
   {k="accept",t="Accept Ink Supplies.",q=345,n="Ink Supplies",m=1429,x=49.61,y=40.41},
   {k="goto",t="Talk to Dawn upstairs. Buy non-intellect [Scrolls], [Minor Mana Potions], and [Lesser Healing Potions] from her (if they're up) DON'T go below 11s 38c. (Only if you can afford it; depends on the items in your bags)",n="Travel",m=1429,x=64.88,y=69.19},
