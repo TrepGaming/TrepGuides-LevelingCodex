@@ -704,7 +704,9 @@ local function hook()
     if ns.stepTextHooked or type(Q) ~= "table" or type(Q.detailBlocks) ~= "function" or type(Q.plain) ~= "function" then return end
     local plain, detailBlocks = Q.plain, Q.detailBlocks
     Q.plain = function(value, ...)
-        if type(value) == "string" and rich[value] then return value end
+        -- a secret string (Forever hands some gossip and quest text out as secret values) can't be a
+        -- table key: indexing with it errors and broke Codex's gossip picking (BugGrabber, StepText.lua:691)
+        if type(value) == "string" and not (issecretvalue and issecretvalue(value)) and rich[value] then return value end
         return plain(value, ...)
     end
     Q.detailBlocks = function(step, ...)

@@ -43,15 +43,27 @@ function ns.codexTravelOn()
     return type(db) == "table" and db.questAutoTravel and true or false
 end
 
+-- The trace is also kept in the saved variables (LevelingCodexTGDB.travelLog, last 40 lines), so what
+-- happened at a flight master can be read after a /reload without copying /tgc debug by hand.
 ns.travelTrace = {}
 local function note(line)
     local t = ns.travelTrace
-    t[#t + 1] = (date and date("%H:%M:%S ") or "") .. line
+    line = (date and date("%H:%M:%S ") or "") .. line
+    t[#t + 1] = line
     while #t > 8 do table.remove(t, 1) end
+    local db = ns.db and ns.db()
+    if type(db) == "table" then
+        db.travelLog = type(db.travelLog) == "table" and db.travelLog or {}
+        local log = db.travelLog
+        log[#log + 1] = (date and date("%m-%d ") or "") .. line
+        while #log > 40 do table.remove(log, 1) end
+    end
 end
 
+local function secret(v) return issecretvalue and try(issecretvalue, v) and true or false end
+
 local function plain(s)
-    if type(s) ~= "string" then return "" end
+    if type(s) ~= "string" or secret(s) then return "" end
     s = s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
     return (s:gsub("^%s+", ""):gsub("%s+$", "")):lower()
 end
@@ -64,6 +76,19 @@ local function heldBack()
     local c = core()
     local qs = c and c.questSupport
     return qs and qs.modifierHeld and try(qs.modifierHeld) and true or false
+end
+
+-- Why this file can't act now (for the trace), or nil when it can.
+local function whyNot()
+    local q = Q()
+    if not (q and q.autoStep and q.questAutomationAllowed) then return "Leveling Codex isn't loaded" end
+    if ns.codexTravelOn() then return "Leveling Codex's own Auto-fly and bind is on" end
+    if not try(q.questAutomationAllowed) then return "Leveling Codex isn't automating this guide (guidance mode?)" end
+    if not (ns.inOurGuide and ns.inOurGuide()) then return "not in a TrepGuides guide" end
+    if try(InCombatLockdown) ~= false then return "in combat" end
+    if heldBack() then return "hold key or Alt held" end
+    local s = try(q.autoStep)
+    if type(s) ~= "table" then return "no current step" end
 end
 
 -- The current step, when this file may act on it now.
@@ -149,11 +174,14 @@ end
 local function onGossip()
     local s = stepToAutomate()
     rememberFly(s)
-    if not s then return end
+    if not s then
+        if ns.autoFlyOn() and try(UnitExists, "npc") then note("Talked to an NPC, nothing done: " .. (whyNot() or "?")) end
+        return
+    end
     if s.type == "sethearth" and ns.autoBindOn() and nearStep(s) then
         if pickGossip("binder") then note("Picked the bind option (accept the popup yourself)") end
     elseif (flyStep(s) or s.type == "getfp") and ns.autoFlyOn() then
-        if pickGossip("taxi") then note("Opened the flight map") end
+        if pickGossip("taxi") then note("Opened the flight map") else note("Fly step, but no flight option in this NPC's gossip") end
     elseif ns.autoFlyOn() and ns.planFlyOn() then
         local q = Q()
         if q and try(q.atPlannedFlightMaster) and pickGossip("taxi") then note("Opened the flight map (travel plan)") end
@@ -203,7 +231,14 @@ local function takeOff()
     local button = _G["TaxiButton" .. i]
     if button and type(TaxiNodeOnButtonEnter) == "function" then try(TaxiNodeOnButtonEnter, button) end
     note("Flying to " .. p.name)
-    try(TakeTaxiNode, i)
+    local ok, err = pcall(TakeTaxiNode, i)
+    if not ok then note("TakeTaxiNode failed: " .. tostring(err)); return end
+    -- did the game take the flight? (a flight started from a timer might not be allowed)
+    if C_Timer and C_Timer.After then
+        C_Timer.After(1.5, function()
+            note(try(UnitOnTaxi, "player") and "In flight" or "Not in flight 1.5 s after TakeTaxiNode")
+        end)
+    end
 end
 
 local function tick()
@@ -229,8 +264,9 @@ end
 local function onTaxiMap()
     cancel()
     local s = stepToAutomate()
-    if not (s and ns.autoFlyOn()) then return end
-    note("Flight map opened on a " .. tostring(s.type) .. " step")
+    if not ns.autoFlyOn() then return end
+    if not s then note("Flight map opened, nothing done: " .. (whyNot() or "?")); return end
+    note("Flight map opened on a " .. tostring(s.type) .. " step" .. (s.flight and (" (" .. s.flight .. ")") or ""))
     local target
     local recent = recentFly()
     if flyStep(s) then
@@ -252,8 +288,9 @@ local function onTaxiMap()
     end
     local want = plain(target)
     local i = nodeIndex(want)
-    if not i then note("The guide's flight " .. target .. " isn't on this map"); return end
-    if try(TaxiNodeGetType, i) ~= "REACHABLE" then return end   -- here already, or not learned (Codex's step says so)
+    if not i then note("The guide's flight " .. target .. " isn't on this map (" .. (tonumber(try(NumTaxiNodes)) or 0) .. " nodes)"); return end
+    local kind = try(TaxiNodeGetType, i)
+    if kind ~= "REACHABLE" then note("The flight to " .. target .. " is " .. tostring(kind) .. ", not REACHABLE"); return end
     local name = try(TaxiNodeName, i) or target
     local short = name:match("^[^,]+") or name
     local T = C_Timer
