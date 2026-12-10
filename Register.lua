@@ -206,6 +206,7 @@ local function register()
                     if g.title:match("^60Prep %- ") then guide.prep = true end
                     guide._ref, guide._nx, guide._nxm, guide._mode, guide._lr = pk .. "/" .. g.id, g.nx, g.nxm, g.mode, g.lr
                     guide._adv = pk:find("ADV") ~= nil
+                    guide._was = parts == 1 and g.was or nil   -- the guide's old id, if it moved (moveSaved)
                     guide._checks = chunkChecks
                     guide._objs = chunkObjs
                     guide._froms = chunkFroms
@@ -230,6 +231,10 @@ local function register()
             for i = (c - 1) * MAX_GUIDES + 1, math.min(c * MAX_GUIDES, #list) do
                 local guide = list[i]
                 guide._pack, guide._chunk = id, c
+                if type(guide._was) == "string" then   -- moved to a new id (list order, 2.13.0): see moveSaved()
+                    ns.idMoves = ns.idMoves or {}
+                    ns.idMoves["pack:" .. id:lower() .. ":" .. guide._was:lower()] = "pack:" .. id:lower() .. ":" .. guide.id:lower()
+                end
                 local sid = "pack:" .. id:lower() .. ":" .. guide.id:lower()
                 sidOf[guide], guideOf[sid] = sid, guide
                 if not chains[guide._ref] then
@@ -486,6 +491,46 @@ local function register()
         .. (failed > 0 and (", " .. failed .. " pack(s) rejected") or "") .. ". Open /codex > Quests > Packs."
 end
 
+-- A guide that got a new id (Leveling Codex lists a pack's guides by id, so the guides the route order moved
+-- were renumbered in 2.13.0) would lose Codex's saved place in it and the steps you passed. Codex keys both by
+-- section id (charDB.questPlace, charDB.questSkips "pack:<pack>:<guide>:..."), and reads them only after
+-- login, so rename the old section ids in this character's Codex data here, once.
+local function moveSaved()
+    local moves, cdb = ns.idMoves, _G.LevelingCodexCharDB
+    if not moves or type(cdb) ~= "table" then return 0 end
+    local function moved(v)
+        if type(v) ~= "string" or v:sub(1, 5) ~= "pack:" then return v end
+        for old, new in pairs(moves) do
+            if v == old then return new end
+            if v:sub(1, #old + 1) == old .. ":" then return new .. v:sub(#old + 1) end
+        end
+        return v
+    end
+    local count = 0
+    local function walk(t, depth)
+        if depth > 6 then return end
+        local renames = {}
+        for k, v in pairs(t) do
+            if type(v) == "table" then walk(v, depth + 1)
+            elseif type(v) == "string" then
+                local nv = moved(v)
+                if nv ~= v then t[k] = nv; count = count + 1 end
+            end
+            local nk = moved(k)
+            if nk ~= k then renames[k] = nk end
+        end
+        for k, nk in pairs(renames) do
+            if t[nk] == nil then t[nk] = t[k] end
+            t[k] = nil
+            count = count + 1
+        end
+    end
+    for _, key in ipairs({ "questPlace", "questSkips" }) do
+        if type(cdb[key]) == "table" then walk(cdb[key], 1) end
+    end
+    return count
+end
+
 -- Saved variables are readable from ADDON_LOADED on; Codex accepts packs until PLAYER_LOGIN.
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
@@ -498,5 +543,7 @@ frame:SetScript("OnEvent", function(self, _, name)
         ns.status = "NOT registered: error while registering."
         problem("Error while registering guides: " .. tostring(err))
     end
+    local okMove, moved = pcall(moveSaved)
+    if okMove then ns.savedMoved = moved else problem("Error while moving saved guide places: " .. tostring(moved)) end
     ns.G = nil
 end)
