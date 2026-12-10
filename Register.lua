@@ -159,7 +159,7 @@ local function register()
     local order, byPack, packTitle = {}, {}, {}
     for _, g in ipairs(ns.G) do
         if forMe(g) and onRoute(g) then
-            local steps, checks, objs, froms, carried = {}, {}, {}, {}, {}
+            local steps, checks, objs, froms, carried, stops = {}, {}, {}, {}, {}, {}
             -- quests this guide picks up itself; a hand-in or objective for any other quest is carried in
             -- from an earlier guide (2.12.0, see the patch after registering)
             local picks = {}
@@ -176,6 +176,8 @@ local function register()
                     if e.oi and e.k == "complete" then objs[#steps] = e.oi end   -- one objective of the quest only
                     if e.fr and e.k == "fly" then froms[#steps] = e.fr end   -- Travel.lua: where the guide takes off
                     if (e.k == "turnin" or e.k == "complete") and e.q and not picks[e.q] then carried[#steps] = true end
+                    -- QuestTips.lua: where the route picks up and hands in each quest
+                    if (e.k == "turnin" or e.k == "accept") and e.q then stops[#steps] = { e.k, e.q } end
                 end
             end
             if #steps > 0 then
@@ -183,13 +185,14 @@ local function register()
                 local parts = math.ceil(#steps / MAX_STEPS)
                 local top = g.lr and g.lr[2] or nil
                 for p = 1, parts do
-                    local chunk, chunkChecks, chunkObjs, chunkFroms, chunkCarried = {}, {}, {}, {}, {}
+                    local chunk, chunkChecks, chunkObjs, chunkFroms, chunkCarried, chunkStops = {}, {}, {}, {}, {}, {}
                     for i = (p - 1) * MAX_STEPS + 1, math.min(p * MAX_STEPS, #steps) do
                         chunk[#chunk + 1] = steps[i]
                         chunkChecks[#chunk] = checks[i]
                         chunkObjs[#chunk] = objs[i]
                         chunkFroms[#chunk] = froms[i]
                         chunkCarried[#chunk] = carried[i]
+                        chunkStops[#chunk] = stops[i]
                     end
                     local guide = {
                         id = parts > 1 and (g.id:sub(1, 58) .. "-p" .. p) or g.id,
@@ -207,6 +210,7 @@ local function register()
                     guide._objs = chunkObjs
                     guide._froms = chunkFroms
                     guide._carried = chunkCarried
+                    guide._stops = chunkStops
                     if not byPack[pk] then byPack[pk] = {}; order[#order + 1] = pk; packTitle[pk] = g.pack end
                     table.insert(byPack[pk], guide)
                 end
@@ -365,6 +369,40 @@ local function register()
                 problem(title .. " (" .. c .. ") rejected by Leveling Codex: " .. tostring(reason))
             end
         end
+    end
+
+    -- QuestTips.lua: every quest's pick-ups and hand-ins in the guides registered for this character.
+    -- "On your route" = a Speed/Dungeon/AoE leveling guide, or a guide the route goes on into by itself
+    -- (the level 60 prep guides after the last leveling guide); the lists shown for everyone (Dungeon
+    -- Quests) that the route never reaches are kept apart.
+    local onPath = {}
+    local walk = {}
+    for sid, guide in pairs(tuneLater) do
+        if guide._mode then walk[#walk + 1] = sid end
+    end
+    while #walk > 0 do
+        local sid = table.remove(walk)
+        if not onPath[sid] then
+            onPath[sid] = true
+            local nx = nextOf[sid]
+            if nx and tuneLater[nx] and not onPath[nx] then walk[#walk + 1] = nx end
+        end
+    end
+    ns.questStops = {}
+    for sid, guide in pairs(tuneLater) do
+        for i, st in pairs(guide._stops or {}) do
+            local list = ns.questStops[st[2]]
+            if not list then list = {}; ns.questStops[st[2]] = list end
+            list[#list + 1] = { sid = sid, i = i, kind = st[1], route = onPath[sid] or false,
+                                lo = guide._lr and guide._lr[1] or guide.minLevel or 0 }
+        end
+    end
+    for _, list in pairs(ns.questStops) do   -- route order: guide level, then title, then step
+        table.sort(list, function(a, b)
+            if a.lo ~= b.lo then return a.lo < b.lo end
+            if a.sid ~= b.sid then return (ns.titles[a.sid] or a.sid) < (ns.titles[b.sid] or b.sid) end
+            return a.i < b.i
+        end)
     end
 
     -- Codex copies our steps into its own tables. AutoSteps.lua needs to know which of those note steps

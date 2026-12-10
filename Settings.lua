@@ -154,6 +154,7 @@ local function refresh()
     if panel.steps and ns.autoStepsOn then panel.steps:SetChecked(ns.autoStepsOn()) end
     if panel.autoBind and ns.autoBindOn then panel.autoBind:SetChecked(ns.autoBindOn()) end
     if panel.autoFly and ns.autoFlyOn then panel.autoFly:SetChecked(ns.autoFlyOn()) end
+    if panel.questTips and ns.questTipsOn then panel.questTips:SetChecked(ns.questTipsOn()) end
     if panel.travelNote and ns.codexTravelOn then
         panel.travelNote:SetText(ns.codexTravelOn()
             and "|cffff7f00Leveling Codex's own \"Auto-fly and bind\" is on: Codex does these its own way (only Alt stops it). Turn it off to use these two.|r"
@@ -401,6 +402,10 @@ local function build()
     local bnote = text(bg, "GameFontHighlightSmall", "dim")
     bnote:SetPoint("TOPLEFT", 4, -302); bnote:SetWidth(W - 50); bnote:SetJustifyH("LEFT")
     bnote:SetText("Prices are kept per house: scan at your faction's house and at Blackwater to compare them (after the 5% and 15% cuts).")
+    heading(bg, "QUEST TOOLTIPS", 0, -340)
+    f.questTips = option(bg, "Show where your route turns a quest in", "On quest tooltips: the guide and step of your route that hands it in, or that it isn't on your route.",
+        false, function() ns.setQuestTips(not ns.questTipsOn()); refresh() end)
+    f.questTips:SetPoint("TOPLEFT", 4, -364)
 
     -- Step text
     local st = f.pages["Step text"]

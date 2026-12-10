@@ -141,6 +141,12 @@ SlashCmdList.TREPGUIDESCODEX = function(msg)
         if not ns.stepTrace or #ns.stepTrace == 0 then ns.say("No steps passed by themselves yet.") end
         for _, line in ipairs(ns.stepTrace or {}) do ns.say(line) end
         if ns.lastBagError then ns.say("Last bag advice error: " .. ns.lastBagError) end
+        if ns.questTipsOn then
+            local n = 0 for _ in pairs(ns.questStops or {}) do n = n + 1 end
+            ns.say("Quest tooltips: " .. (ns.questTipsOn() and "on" or "off") .. ", " .. n .. " quests indexed, shown on "
+                .. (ns.questTipHooks or "nothing (no quest tooltip found to hook)"))
+            if ns.questTipError then ns.say("Last quest tooltip error: " .. ns.questTipError) end
+        end
         ns.say("Step window colours: " .. (ns.stepTextOn and ns.stepTextOn() and "on" or "off")
             .. (ns.stepTextHooked and "" or " (not hooked: this Leveling Codex has no step window to change)"))
         if ns.stepTextError then ns.say("Last step window error: " .. ns.stepTextError) end

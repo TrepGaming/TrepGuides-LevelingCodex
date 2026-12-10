@@ -48,3 +48,4 @@ AuctionScan.lua
 Flights.lua
 Travel.lua
 AutoTravel.lua
+QuestTips.lua
