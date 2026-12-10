@@ -22,7 +22,7 @@ local function euiOn()
     return E and E.on and E.on() or false
 end
 
-local W, H = 460, 570
+local W, H = 460, 612
 local panel, painted, activeTab
 local paint = {}   -- { obj, colorKey, how }
 
@@ -154,12 +154,16 @@ local function refresh()
     if panel.steps and ns.autoStepsOn then panel.steps:SetChecked(ns.autoStepsOn()) end
     if panel.autoBind and ns.autoBindOn then panel.autoBind:SetChecked(ns.autoBindOn()) end
     if panel.autoFly and ns.autoFlyOn then panel.autoFly:SetChecked(ns.autoFlyOn()) end
+    if panel.planFly and ns.planFlyOn then
+        panel.planFly:SetChecked(ns.autoFlyOn() and ns.planFlyOn())
+        if panel.planFly.SetEnabled then panel.planFly:SetEnabled(ns.autoFlyOn()) end
+    end
     if panel.questTips and ns.questTipsOn then panel.questTips:SetChecked(ns.questTipsOn()) end
     if panel.stepNumber and ns.stepNumberOn then panel.stepNumber:SetChecked(ns.stepNumberOn()) end
     if panel.travelNote and ns.codexTravelOn then
         panel.travelNote:SetText(ns.codexTravelOn()
-            and "|cffff7f00Leveling Codex's own \"Auto-fly and bind\" is on: Codex does these its own way (only Alt stops it). Turn it off to use these two.|r"
-            or "Keep Leveling Codex's own \"Auto-fly and bind\" off for these two.")
+            and "|cffff7f00Leveling Codex's own \"Auto-fly and bind\" is on: Codex does these its own way (only Alt stops it). Turn it off to use these.|r"
+            or "Keep Leveling Codex's own \"Auto-fly and bind\" off for these.")
     end
     if panel.stepText and ns.stepTextOn then panel.stepText:SetChecked(ns.stepTextOn()) end
     for _, row in ipairs(panel.colourRows or {}) do
@@ -321,13 +325,16 @@ local function build()
     f.autoBind = option(g, "Set your hearthstone at the guide's inn", "On a Set Hearthstone step, picks the bind option at that innkeeper. Accept the game's popup yourself.",
         false, function() ns.setAutoBind(not ns.autoBindOn()); refresh() end)
     f.autoBind:SetPoint("TOPLEFT", 4, y - 108)
-    f.autoFly = option(g, "Take the guide's flights", "Only on a Fly step: waits 3 seconds on the flight map, then flies. Hold your key below or close the map to stop it.",
+    f.autoFly = option(g, "Take the guide's flights", "On a Fly step: waits 3 seconds on the flight map, then flies. Hold your key below or close the map to stop it.",
         false, function() ns.setAutoFly(not ns.autoFlyOn()); refresh() end)
     f.autoFly:SetPoint("TOPLEFT", 4, y - 150)
+    f.planFly = option(g, "Also the flight Leveling Codex marks", "On other steps, the flight lit up on the map for your next step, with the same 3-second wait.",
+        false, function() ns.setPlanFly(not ns.planFlyOn()); refresh() end)
+    f.planFly:SetPoint("TOPLEFT", 4, y - 192)
     f.travelNote = text(g, "GameFontHighlightSmall", "dim")
-    f.travelNote:SetPoint("TOPLEFT", 4, y - 190); f.travelNote:SetWidth(W - 50); f.travelNote:SetJustifyH("LEFT")
+    f.travelNote:SetPoint("TOPLEFT", 4, y - 232); f.travelNote:SetWidth(W - 50); f.travelNote:SetJustifyH("LEFT")
     local hold = text(g, "GameFontHighlight", "light")
-    hold:SetPoint("TOPLEFT", 4, y - 222)
+    hold:SetPoint("TOPLEFT", 4, y - 264)
     hold:SetText("Hold to stop auto quests and flights:")
     f.holdButtons = {}
     local hx = 0
@@ -338,7 +345,7 @@ local function build()
         f.holdButtons[k] = b
     end
     local holdNote = text(g, "GameFontHighlightSmall", "dim")
-    holdNote:SetPoint("TOPLEFT", 4, y - 244); holdNote:SetWidth(W - 50); holdNote:SetJustifyH("LEFT")
+    holdNote:SetPoint("TOPLEFT", 4, y - 286); holdNote:SetWidth(W - 50); holdNote:SetJustifyH("LEFT")
     holdNote:SetText("Alt always holds them back too.")
 
     -- Dungeons

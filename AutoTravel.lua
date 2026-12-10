@@ -8,9 +8,10 @@
 --  * Bind: on a Set Hearthstone step, at that step's innkeeper (within twice Codex's arrival distance of
 --    the step), it picks "Make this inn your home". The game's confirmation popup stays yours: addons
 --    may not accept it.
---  * Fly: only on a Fly step. At a flight master it opens the flight map (also on a flight path step,
---    so the path is learned); on the map it waits FLY_WAIT seconds, saying where it will fly, then takes
---    that flight. Holding the hold key (/tgc > General, Shift by default), Alt or your quest tracker's
+--  * Fly: on a Fly step, its flight; on other steps (second switch, "planFly"), the flight Codex marks on
+--    the map for the travel plan (Q.flightTarget, the one lit up). At the flight master it opens the
+--    flight map (also on a flight path step, so the path is learned); on the map it waits FLY_WAIT
+--    seconds, saying where it will fly, then takes that flight. Holding the hold key (/tgc > General, Shift by default), Alt or your quest tracker's
 --    key at any point, closing the map, or the step changing cancels it.
 -- Nothing in combat. When Codex's own "Auto-fly and bind" is on, Codex does all this its own way and
 -- this file does nothing. Each part has its own switch in /tgc > General (both on by default).
@@ -32,6 +33,8 @@ function ns.autoBindOn() return ns.db().autoBind ~= false end
 function ns.setAutoBind(on) ns.db().autoBind = on and true or false end
 function ns.autoFlyOn() return ns.db().autoFly ~= false end
 function ns.setAutoFly(on) ns.db().autoFly = on and true or false end
+function ns.planFlyOn() return ns.db().planFly ~= false end
+function ns.setPlanFly(on) ns.db().planFly = on and true or false end
 
 -- Leveling Codex's own "Auto-fly and bind" is on: it does the travel, not us
 function ns.codexTravelOn()
@@ -136,6 +139,9 @@ local function onGossip()
         if pickGossip("binder") then note("Picked the bind option (accept the popup yourself)") end
     elseif (flyStep(s) or s.type == "getfp") and ns.autoFlyOn() then
         if pickGossip("taxi") then note("Opened the flight map") end
+    elseif ns.autoFlyOn() and ns.planFlyOn() then
+        local q = Q()
+        if q and try(q.atPlannedFlightMaster) and pickGossip("taxi") then note("Opened the flight map (travel plan)") end
     end
 end
 
@@ -201,12 +207,27 @@ end
 local function onTaxiMap()
     cancel()
     local s = stepToAutomate()
-    if not (s and flyStep(s) and ns.autoFlyOn()) then return end
-    local want = plain(s.flight)
+    if not (s and ns.autoFlyOn()) then return end
+    local target
+    if flyStep(s) then
+        target = s.flight
+    elseif ns.planFlyOn() then
+        -- the flight Codex lights up on the map for this step (its travel plan), from the map's own nodes
+        local q, seen = Q(), {}
+        for n = 1, tonumber(try(NumTaxiNodes)) or 0 do
+            local name = try(TaxiNodeName, n)
+            if type(name) == "string" then seen[name] = try(TaxiNodeGetType, n) end
+        end
+        target = q and q.flightTarget and try(q.flightTarget, seen)
+        if type(target) ~= "string" then return end
+    else
+        return
+    end
+    local want = plain(target)
     local i = nodeIndex(want)
-    if not i then note("The guide's flight " .. s.flight .. " isn't on this map"); return end
+    if not i then note("The guide's flight " .. target .. " isn't on this map"); return end
     if try(TaxiNodeGetType, i) ~= "REACHABLE" then return end   -- here already, or not learned (Codex's step says so)
-    local name = try(TaxiNodeName, i) or s.flight
+    local name = try(TaxiNodeName, i) or target
     local short = name:match("^[^,]+") or name
     local T = C_Timer
     if not (T and T.NewTicker) then return end
@@ -238,6 +259,7 @@ local guideLines = ns.guideLines
 function ns.guideLines()
     local lines = guideLines and guideLines() or {}
     lines[#lines + 1] = "TrepGuides auto-bind " .. (ns.autoBindOn() and "on" or "off") .. ", auto-fly " .. (ns.autoFlyOn() and "on" or "off")
+        .. (ns.autoFlyOn() and (ns.planFlyOn() and " (Fly steps and Codex's marked flight)" or " (Fly steps only)") or "")
         .. (ns.codexTravelOn() and " (Leveling Codex's own Auto-fly and bind is on, so Codex does it)" or "")
     for _, l in ipairs(ns.travelTrace) do lines[#lines + 1] = l end
     return lines
