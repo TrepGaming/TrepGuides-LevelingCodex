@@ -192,7 +192,7 @@ G[#G+1] = {pack="TrepGuides Mage AoE (A)",faction="Alliance",id="g002-1-10-dun-m
   {k="accept",t="Accept The Troll Cave.",q=182,n="The Troll Cave",m=1426,x=25.08,y=75.71},
   {k="accept",t="Talk to Nori Pridedrift. Once accepted, a 5 minute timer will start. Relax and follow the guide.",q=3364,n="Scalding Mornbrew Delivery",m=1426,x=25,y=76},
   {k="complete",t="Go up here and kill Troggs if you're not done with them by now.",q=170,n="A New Threat",m=1426,x=28.7,y=77.5},
-  {k="note",t="Accept Scalding Mornbrew Delivery if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself. If you were too slow and failed the timed quest, go and pick it up again. Talk to Nori Pridedrift. Talk to Durnan Furcutter.",n="Scalding Mornbrew Delivery",m=1426,x=28.8,y=66.4,f={qa={3364}}},
+  {k="note",t="Accept Scalding Mornbrew Delivery if you don't have it yet. If you were too slow and failed the timed quest, go and pick it up again. Talk to Nori Pridedrift. Talk to Durnan Furcutter.",n="Scalding Mornbrew Delivery",m=1426,x=28.8,y=66.4,f={qa={3364}}},
   {k="turnin",t="Turn in Scalding Mornbrew Delivery.",q=3364,n="Scalding Mornbrew Delivery",m=1426,x=28.8,y=66.4},
   {k="turnin",t="Talk to Durnan Furcutter. vendor trash.",q=3364,n="Scalding Mornbrew Delivery",m=1426,x=28.8,y=66.4},
   {k="accept",t="Accept Bring Back the Mug.",q=3365,n="Bring Back the Mug",m=1426,x=28.8,y=66.4},

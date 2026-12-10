@@ -582,8 +582,8 @@ G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g004-1-9-zephras-i
 }}
 
 G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g008-9-13-zephras-isle",title="SpeedRun - 9-13 - Skyborne",mapID=2521,minLevel=7,summary="TrepGuides: 9-13 Skyborne",lr={9,13},mode="speed",nx={"TrepGuides SpeedRun (A)/g013-13-15-westfall"},pk="TrepGuides SpeedRun (A)", steps = {
-  {k="note",t="Accept To Valanaar if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself. Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",n="To Valanaar",m=2521,x=45.67,y=45.5,f={qa={92701}}},
-  {k="note",t="Accept Deliver the Signet if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself.",n="Deliver the Signet",m=2521,x=45.67,y=45.5,f={qa={93948}}},
+  {k="note",t="Accept To Valanaar if you don't have it yet. Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",n="To Valanaar",m=2521,x=45.67,y=45.5,f={qa={92701}}},
+  {k="note",t="Accept Deliver the Signet if you don't have it yet.",n="Deliver the Signet",m=2521,x=45.67,y=45.5,f={qa={93948}}},
   {k="goto",t="Jump off the mountain and use [Walk on Air] to fly towards the waypoint location. (Skip if you already finished Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={u=93948}},
   {k="turnin",t="Talk to Fenn Fairweather. (Only if you know the previous rank; only if you have Camping 101: Fishing; situational)",q=97967,n="Camping 101: Fishing",m=2521,x=45.03,y=48.45,f={o=97967}},
   {k="goto",t="Die at the exact waypoint location. Use the sit macro in combat to die faster. Otherwise, you may be sent to a different graveyard. Be careful if you go straight through the field; you can easily die. (Only if you have Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={o=93948}},
@@ -870,8 +870,8 @@ G[#G+1] = {pack="TrepGuides SpeedRun (A)",faction="Alliance",id="g008-9-13-zephr
 }}
 
 G[#G+1] = {pack="TrepGuides SpeedRun (H)",faction="Horde",id="g008-9-13-zephras-isle",title="SpeedRun - 9-12 - Skyborne",mapID=2521,minLevel=7,summary="TrepGuides: 9-12 Skyborne",lr={9,12},mode="speed",nx={"TrepGuides SpeedRun (H)/g011-12-14-silverpine-forest"},pk="TrepGuides SpeedRun (H)", steps = {
-  {k="note",t="Accept To Valanaar if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself. Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",n="To Valanaar",m=2521,x=45.67,y=45.5,f={qa={92579}}},
-  {k="note",t="Accept Deliver the Signet if you don't have it yet. Auto-accept won't pick it up here, so accept it yourself.",n="Deliver the Signet",m=2521,x=45.67,y=45.5,f={qa={93948}}},
+  {k="note",t="Accept To Valanaar if you don't have it yet. Complete the 1-9 Skyborne guide before continuing. This guide requires the quests from Part 1. CLICK HERE FOR THE 1-9 SKYBORNE GUIDE. Talk to Constable Aonda.",n="To Valanaar",m=2521,x=45.67,y=45.5,f={qa={92579}}},
+  {k="note",t="Accept Deliver the Signet if you don't have it yet.",n="Deliver the Signet",m=2521,x=45.67,y=45.5,f={qa={93948}}},
   {k="goto",t="Jump off the mountain and use [Walk on Air] to fly towards the waypoint location. (Skip if you already finished Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={u=93948}},
   {k="turnin",t="Talk to Fenn Fairweather. (Only if you know the previous rank; only if you have Camping 101: Fishing; situational)",q=97967,n="Camping 101: Fishing",m=2521,x=45.03,y=48.45,f={o=97967}},
   {k="goto",t="Die at the exact waypoint location. Use the sit macro in combat to die faster. Otherwise, you may be sent to a different graveyard. Be careful if you go straight through the field; you can easily die. (Only if you have Deliver the Signet; skip if you already have Crab Season)",n="Travel",m=2521,x=49.4,y=58.76,f={o=93948}},
