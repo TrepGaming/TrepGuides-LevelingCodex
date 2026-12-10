@@ -452,7 +452,7 @@ local function register()
                 end
                 for i, f in pairs(guide._checks or {}) do
                     local step = section.steps[i]
-                    if step and (step.type == "note" or (step.type == "hearth" and f.bo)) then ns.checkOf[step] = f end
+                    if step and (step.type == "note" or (step.type == "hearth" and f.bo) or (step.type == "goto" and f.zn)) then ns.checkOf[step] = f end
                 end
                 -- a step for one objective of its quest (Expedition Salvation's crate): Codex passes it
                 -- once that objective is done and shows only that objective, as its own guides do

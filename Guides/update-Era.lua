@@ -500,7 +500,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g015-33-37-
   {k="turnin",t="Talk to Phin.",q=661,n="Hints of a New Plague?",m=1424,x=50.35,y=59.04},
   {k="goto",t="Talk to Robert. Vendor Trash. Repair. (Only if you have James Hyal)",n="Travel",m=1424,x=52.42,y=55.96,f={o=1302}},
   {k="fly",t="Fly to Menethil Harbor. Talk to Darla.",n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands",fr="Southshore, Hillsbrad"},
-  {k="goto",t="Take the boat to Theramore.",n="Travel",m=1437,x=44.37,y=48.97},
+  {k="goto",t="Take the boat to Theramore.",n="Travel",m=1437,x=44.37,y=48.97,f={zn=1445}},
   {k="getfp",t="Talk to Baldruc.",n="Flight path",m=1445,x=67.47,y=51.3,fl="Theramore, Dustwallow Marsh"},
 }}
 
@@ -782,7 +782,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g020-50-51-
   {k="fly",t="Fly to Stormwind. Talk to Gryth.",n="Flight",m=1453,x=71.6,y=72.3,fl="Stormwind, Elwynn",fr="Ironforge, Dun Morogh"},
   {k="note",t="===PAY ATTENTION===. Whilst on route, follow the link below to open the website unstuck page. Be prepared to logout when you reach Searing Gorge (WHEN PROMPTED), select your current character on the website, then move them to the nearest graveyard (Thorium Point) Fly to Searing Gorge.",n="Travel",f={zn=1427}},
   {k="goto",t="Logout, select your current character on the website, then move them to the nearest graveyard (Thorium Point) If this fails, skip this step. Website Unstuck to Thorium Point.",n="Travel",m=1427,x=35.43,y=23.57},
-  {k="goto",t="Travel to Badlands, then onward to Searing Gorge.",n="Travel",m=1418,x=49.62,y=9.5},
+  {k="goto",t="Travel to Badlands, then onward to Searing Gorge.",n="Travel",m=1418,x=49.62,y=9.5,f={zn=1427}},
   {k="goto",t="Travel to Searing Gorge.",n="Travel",m=1427,x=76.28,y=56.77},
   {k="accept",t="Click the Wanted/Missing/Lost & Found board.",q=7728,n="STOLEN: Smithing Tuyere and Lookout's Spyglass",m=1427,x=37.65,y=26.47},
   {k="accept",t="Accept JOB OPPORTUNITY: Culling the Competition.",q=7729,n="JOB OPPORTUNITY: Culling the Competition",m=1427,x=37.65,y=26.47},
@@ -1167,7 +1167,7 @@ G[#G+1] = {pack="TrepGuides ADV Mage AoE (A)",faction="Alliance",id="g022-52-60-
   {k="turnin",t="Turn in A Donation of Mageweave.",q=7809,n="A Donation of Mageweave",m=1455,x=74.09,y=48.23},
   {k="turnin",t="Turn in A Donation of Runecloth.",q=7811,n="A Donation of Runecloth",m=1455,x=74.09,y=48.23},
   {k="fly",t="Fly to Menethil Harbor. Talk to Gryth.",n="Flight",m=1437,x=9.5,y=59.7,fl="Menethil Harbor, Wetlands",fr="Ironforge, Dun Morogh"},
-  {k="goto",t="Take the boat to Darkshore.",n="Travel",m=1437,x=4.25,y=57.21},
+  {k="goto",t="Take the boat to Darkshore.",n="Travel",m=1437,x=4.25,y=57.21,f={zn=1457}},
   {k="fly",t="Fly to Rut'theran Village. Talk to Caylais.",n="Flight",m=1438,x=58.4,y=93.9,fl="Rut'theran Village, Teldrassil",fr="Auberdine, Darkshore"},
   {k="note",t="Talk to Idriana, Garryeth, or Lairn. NOTE: You need 3 stacks of each cloth ([Wool Cloth], [Silk Cloth], [Mageweave Cloth], and [Runecloth]) to do the cloth turnins later. Withdraw 3 stacks of each cloth now: ([Wool Cloth], [Silk Cloth], [Mageweave Cloth], and [Runecloth])",n="Collect items",m=1457,x=39.89,y=42.14,f={it={2592,60,4306,60,4338,60,14047,60}}},
   {k="turnin",t="Talk to Raedon.",q=7792,n="A Donation of Wool",m=1457,x=64.02,y=22.99},

@@ -1073,7 +1073,7 @@ G[#G+1] = {pack="TrepGuides Dungeon Leveling (H)",faction="Horde",id="g008-9-13-
   {k="goto",t="Take the airship to Mulgore. Along the way: The Forest's Bounty, Tears of the Lady, Feathers for Binding. (Skip if you already finished Welcome to Azeroth)",n="Travel",m=2521,x=57.92,y=80.78,f={u=95350}},
   {k="accept",t="Talk to Muln Earthfury. Along the way: The Forest's Bounty, Tears of the Lady, Feathers for Binding.",q=94911,n="Child of Nature",m=1412,x=33.4,y=22.57,w={Class="DRUID",Race="Skyborne"}},
   {k="accept",t="Talk to Alaana Stormwalker. Along the way: The Forest's Bounty, Tears of the Lady, Feathers for Binding.",q=95350,n="Welcome to Azeroth",m=1412,x=33.36,y=22.54},
-  {k="goto",t="Jump off the cliff. Along the way: The Forest's Bounty, Tears of the Lady, Feathers for Binding. (Only if you have Welcome to Azeroth)",n="Travel",m=1412,x=35.03,y=24.33,f={o=95350}},
+  {k="goto",t="Jump off the cliff. Along the way: The Forest's Bounty, Tears of the Lady, Feathers for Binding. (Only if you have Welcome to Azeroth)",n="Travel",m=1412,x=35.03,y=24.33,f={o=95350,zn=1456}},
   {k="note",t="Talk to the Spirit Healer. (Only if you have Welcome to Azeroth)",n="Death skip",m=1456,x=56.68,y=18.93,f={o=95350,dk=true}},
   {k="turnin",t="Talk to Turak Runetotem. Along the way: The Forest's Bounty, Tears of the Lady, Feathers for Binding.",q=94911,n="Child of Nature",m=1456,x=76.47,y=27.29,w={Class="DRUID",Race="Skyborne"}},
   {k="accept",t="Accept Moonglade. Along the way: The Forest's Bounty, Tears of the Lady, Feathers for Binding.",q=94913,n="Moonglade",m=1456,x=76.47,y=27.29,w={Class="DRUID",Race="Skyborne"}},

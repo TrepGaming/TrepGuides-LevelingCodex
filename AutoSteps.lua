@@ -127,6 +127,14 @@ local function current()
         if not s.map then return s, HEARTH_CHECK, Q end
         return
     end
+    if s.type == "goto" then
+        -- a travel step into another zone ("Cross the Darkwhisper Gorge into Hyjal."): passed once you are in
+        -- that zone, however you got there (Codex itself only passes it within a few yards of the waypoint).
+        -- Only the zone check counts here; a goto's other checks are left to Codex.
+        local f = ns.checkOf and ns.checkOf[s]
+        if f and f.zn then return s, { zn = f.zn }, Q end
+        return
+    end
     if s.type ~= "note" then return end
     local f = ns.checkOf and ns.checkOf[s]
     if f then return s, f, Q end
